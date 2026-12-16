@@ -19,14 +19,15 @@ import {
   type SideNavGroup,
 } from "@credigit/web-ui";
 import { allNavItems, navigation, navItemFor } from "@/lib/nav";
-import { roles, canAccess } from "@/lib/rbac/roles";
+import { roles, canAccess, navLabel, navPages, navVisible } from "@/lib/rbac/roles";
 import { useRole, useSession } from "@/lib/auth/session";
 import { useApplications, useDbActions, useNotifications, useObligors, useTenant } from "@/lib/data/hooks";
 import { ago } from "@/lib/format";
 import { useRule, useRulesStore } from "@/lib/platform/rules";
 import { roleIdleTimeoutMinutes } from "@/modules/admin/rule-keys";
 import { TenantBrandSync } from "@/modules/settings/brand-store";
-import { demoAccessEnabled } from "./auth-guard";
+import { inGroup } from "@/modules/origination/params";
+import { demoAccessEnabled, demoResetOnSignIn } from "./auth-guard";
 
 /** Normalise "/origination/" → "/origination". */
 export function cleanPath(path: string) {
@@ -71,8 +72,8 @@ export function AppFrame({ children }: { children: ReactNode }) {
         .map((g) => ({
           label: g.label,
           items: g.items
-            .filter((i) => canAccess(role, i.module))
-            .map((i) => ({ href: i.href, label: i.label, icon: <i.icon aria-hidden className="size-4" />, badge: i.phase && i.phase > 1 ? `P${i.phase}` : undefined })),
+            .filter((i) => navVisible(role, i.module))
+            .map((i) => ({ href: i.href, label: navLabel(role, i.module, i.label), icon: <i.icon aria-hidden className="size-4" />, badge: i.phase && i.phase > 1 ? `P${i.phase}` : undefined })),
         }))
         .filter((g) => g.items.length > 0),
     [role],
@@ -90,17 +91,17 @@ export function AppFrame({ children }: { children: ReactNode }) {
 
   const commands: CommandItem[] = useMemo(() => {
     const pages: CommandItem[] = allNavItems
-      .filter((i) => canAccess(role, i.module))
+      .filter((i) => navVisible(role, i.module))
       .flatMap((i) => [
-        { id: `page:${i.href}`, label: i.label, group: "pages", href: i.href, icon: <i.icon aria-hidden className="size-4" />, keywords: [i.prd ?? ""] },
-        ...(i.pages ?? []).filter((p) => p.href !== i.href).map((p) => ({ id: `page:${p.href}`, label: `${i.label} › ${p.label}`, group: "pages", href: p.href })),
+        { id: `page:${i.href}`, label: navLabel(role, i.module, i.label), group: "pages", href: i.href, icon: <i.icon aria-hidden className="size-4" />, keywords: [i.prd ?? ""] },
+        ...(navPages(role, i.pages) ?? []).filter((p) => p.href !== i.href).map((p) => ({ id: `page:${p.href}`, label: `${navLabel(role, i.module, i.label)} › ${p.label}`, group: "pages", href: p.href })),
       ]);
     const records: CommandItem[] = [
       ...obligors.map((o) => ({ id: `obl:${o.id}`, label: o.name, description: `${o.id} · obligor`, group: "records", href: `/credit-analysis/assessment?id=${o.id}`, keywords: [o.id, o.rcNumber ?? ""] })),
       ...applications.map((a) => ({ id: `app:${a.id}`, label: a.id, description: `Application · ${obligors.find((o) => o.id === a.obligorId)?.name ?? ""}`, group: "records", href: `/origination/application?id=${a.id}` })),
     ];
     const actions: CommandItem[] = [
-      ...(canAccess(role, "origination", "edit") ? [{ id: "act:new-app", label: "New credit application", group: "actions", href: "/origination/new", icon: <FilePlus2 aria-hidden className="size-4" /> }] : []),
+      ...(canAccess(role, "origination", "edit") && inGroup("initiators", role?.id) ? [{ id: "act:new-app", label: "New credit application", group: "actions", href: "/origination/new", icon: <FilePlus2 aria-hidden className="size-4" /> }] : []),
       { id: "act:branding", label: "Change colours, logo or font", group: "actions", href: "/settings/branding", icon: <Palette aria-hidden className="size-4" /> },
       ...(demoAccessEnabled ? [{ id: "act:reset", label: "Reset demo data", group: "actions", icon: <RotateCcw aria-hidden className="size-4" /> }] : []),
     ];
@@ -114,6 +115,19 @@ export function AppFrame({ children }: { children: ReactNode }) {
     }
     if (item.href) router.push(item.href);
   };
+
+  // ---------- Reference demo: each sign-in starts from the seed ----------
+  const signedInAt = useSession((s) => s.signedInAt);
+  useEffect(() => {
+    if (!demoResetOnSignIn || !signedInAt) return;
+    try {
+      if (sessionStorage.getItem("credigit.ser.fresh-for") === signedInAt) return;
+      sessionStorage.setItem("credigit.ser.fresh-for", signedInAt);
+    } catch {
+      return;
+    }
+    resetAllDemoData(resetDemo);
+  }, [signedInAt, resetDemo]);
 
   // ---------- Idle session timeout (PRD §4.2: configurable per role) ----------
   const lastActivity = useRef(0);

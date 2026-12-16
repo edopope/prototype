@@ -29,7 +29,7 @@ type DbState = SeedData & {
   resetDemo: () => void;
 };
 
-const STORE_VERSION = 4;
+const STORE_VERSION = 5;
 
 export const useDb = create<DbState>()(
   persist(

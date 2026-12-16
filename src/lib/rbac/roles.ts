@@ -71,19 +71,29 @@ export type Role = {
   /** Authority statement as written in the PRD. */
   authority: string;
   modules: Partial<Record<ModuleKey, Access>>;
+  /** Menu shaping for this role (what the sidebar and tabs show; access itself comes from `modules`). */
+  nav?: RoleNav;
+};
+
+/** Sidebar / tab shaping per role (PRD §4.1 duties): menus show what the role works with. */
+export type RoleNav = {
+  /** Modules hidden from the menu although the role may reach them (e.g. approvals arrive in My tasks). */
+  hide?: ModuleKey[];
+  /** Menu / page title for a module, where the role knows it by another name. */
+  labels?: Partial<Record<ModuleKey, string>>;
+  /** Sub-page tabs (by href) not shown to this role. */
+  hidePages?: string[];
 };
 
 /** Everyone can use Operations (their approval queue and requests are user-scoped). */
 const common: Partial<Record<ModuleKey, Access>> = { dashboard: "view", inbox: "edit", settings: "edit", operations: "view" };
 /** AI analytics & NL query console is restricted (PRD §6.13): CRO, Head of Risk; platform-data scope for System Admin / IT Support. */
 const aiConsole: Partial<Record<ModuleKey, Access>> = { "ai-console": "view" };
-const riskViewAll: Partial<Record<ModuleKey, Access>> = {
+/** Credit oversight and the risk modules — the CRO's and Head of Risk's own view (no offer-letter or credit-administration screens). */
+const riskOversight: Partial<Record<ModuleKey, Access>> = {
   origination: "view",
   "credit-analysis": "view",
-  "offer-letters": "view",
-  "credit-admin": "view",
   monitoring: "view",
-  collateral: "view",
   portfolio: "view",
   ifrs9: "view",
   "market-risk": "view",
@@ -101,7 +111,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Initiates only — no approval limit",
-    modules: { ...common, origination: "edit", "credit-analysis": "view", "offer-letters": "view", collateral: "view" },
+    modules: { ...common, origination: "edit", "credit-analysis": "view", "offer-letters": "view", monitoring: "view" },
+    nav: { hide: ["operations"], labels: { monitoring: "Active facility management" } },
   },
   {
     id: "bdm",
@@ -112,7 +123,8 @@ export const roles: Role[] = [
     tier: 1,
     limitNgn: 50_000_000,
     authority: "First-line recommendation limit (tier 1)",
-    modules: { ...common, origination: "edit", "credit-analysis": "view", "offer-letters": "view", collateral: "view", portfolio: "view" },
+    modules: { ...common, origination: "edit", "credit-analysis": "view", "offer-letters": "view", monitoring: "view", portfolio: "view" },
+    nav: { hide: ["operations"], labels: { monitoring: "Active facility management" } },
   },
   {
     id: "credit-analyst",
@@ -123,7 +135,8 @@ export const roles: Role[] = [
     tier: 2,
     limitNgn: 150_000_000,
     authority: "Co-signer limit alongside Group Head",
-    modules: { ...common, origination: "edit", "credit-analysis": "edit", "offer-letters": "view", collateral: "view", monitoring: "view", portfolio: "view", connectors: "view" },
+    modules: { ...common, origination: "edit", "credit-analysis": "edit" },
+    nav: { hide: ["operations"], labels: { origination: "Loan workflow" }, hidePages: ["/origination/new", "/origination?scope=created"] },
   },
   {
     id: "credit-admin-officer",
@@ -134,7 +147,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Condition-compliance authority only",
-    modules: { ...common, "credit-admin": "edit", "offer-letters": "view", disbursement: "view", collateral: "view", origination: "view", monitoring: "view" },
+    modules: { ...common, "credit-admin": "edit", disbursement: "view", origination: "view" },
+    nav: { hide: ["operations"], labels: { origination: "Loan workflow" }, hidePages: ["/origination/new", "/origination?scope=created"] },
   },
   {
     id: "loan-review-officer",
@@ -145,7 +159,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Monitoring and escalation authority",
-    modules: { ...common, monitoring: "edit", "credit-admin": "view", collateral: "view", portfolio: "view", "credit-analysis": "view" },
+    modules: { ...common, monitoring: "edit", origination: "view", "credit-analysis": "view", portfolio: "view" },
+    nav: { hide: ["operations"], labels: { monitoring: "Loan review", origination: "Loan workflow query" }, hidePages: ["/origination/new", "/origination?scope=created"] },
   },
   {
     id: "middle-office-officer",
@@ -156,7 +171,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Independent price and valuation verification",
-    modules: { ...common, collateral: "edit", portfolio: "view", "market-risk": "view", connectors: "view" },
+    modules: { ...common, collateral: "edit", portfolio: "view" },
+    nav: { hide: ["operations"], labels: { collateral: "Middle office" }, hidePages: ["/collateral/legal", "/collateral/shares"] },
   },
   {
     id: "collateral-officer",
@@ -167,7 +183,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Perfection and registration authority",
-    modules: { ...common, collateral: "edit", "credit-admin": "view", origination: "view" },
+    modules: { ...common, collateral: "edit" },
+    nav: { hide: ["operations"], labels: { collateral: "Collateral management" }, hidePages: ["/collateral/legal", "/collateral/verification"] },
   },
   {
     id: "predictive-analytics-officer",
@@ -178,7 +195,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Model governance authority",
-    modules: { ...common, ifrs9: "edit", portfolio: "view", "enterprise-risk": "view" },
+    modules: { ...common, ifrs9: "edit", portfolio: "view" },
+    nav: { hide: ["operations"] },
   },
   {
     id: "operational-risk-analyst",
@@ -190,6 +208,7 @@ export const roles: Role[] = [
     limitNgn: null,
     authority: "Loss-event, RCSA and KRI authority",
     modules: { ...common, "operational-risk": "edit", "enterprise-risk": "view" },
+    nav: { hide: ["operations"] },
   },
   {
     id: "market-risk-analyst",
@@ -200,7 +219,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "NOP and liquidity monitoring authority",
-    modules: { ...common, "market-risk": "edit", "enterprise-risk": "view", portfolio: "view" },
+    modules: { ...common, "market-risk": "edit", "enterprise-risk": "view" },
+    nav: { hide: ["operations"] },
   },
   {
     id: "portfolio-mis-officer",
@@ -211,7 +231,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Reporting authority",
-    modules: { ...common, portfolio: "edit", monitoring: "view", ifrs9: "view", connectors: "view" },
+    modules: { ...common, portfolio: "edit", ifrs9: "view", connectors: "view" },
+    nav: { hide: ["operations"] },
   },
   {
     id: "group-head",
@@ -222,7 +243,8 @@ export const roles: Role[] = [
     tier: 2,
     limitNgn: 150_000_000,
     authority: "Tier 2 lending limit (co-signer with Credit Analyst)",
-    modules: { ...common, origination: "edit", "credit-analysis": "view", "offer-letters": "view", portfolio: "view", monitoring: "view" },
+    modules: { ...common, origination: "edit", "credit-analysis": "view", portfolio: "view", monitoring: "view" },
+    nav: { hide: ["operations"], labels: { origination: "Loan workflow", monitoring: "Active facility management" }, hidePages: ["/origination/new", "/origination?scope=created"] },
   },
   {
     id: "cco",
@@ -233,7 +255,8 @@ export const roles: Role[] = [
     tier: 3,
     limitNgn: 500_000_000,
     authority: "Tier 3 lending limit; adjudicator for GH/CA dissent",
-    modules: { ...common, ...riskViewAll, origination: "edit", "credit-admin": "edit" },
+    modules: { ...common, origination: "edit", "credit-analysis": "view", portfolio: "view", monitoring: "view" },
+    nav: { hide: ["operations"], labels: { origination: "Loan workflow", monitoring: "Active facility management" }, hidePages: ["/origination/new", "/origination?scope=created"] },
   },
   {
     id: "directorate-head",
@@ -245,6 +268,7 @@ export const roles: Role[] = [
     limitNgn: 1_000_000_000,
     authority: "Tier 4 lending limit (co-signer with CCO)",
     modules: { ...common, origination: "edit", "credit-analysis": "view", portfolio: "view", monitoring: "view" },
+    nav: { hide: ["operations"], labels: { origination: "Loan workflow", monitoring: "Active facility management" }, hidePages: ["/origination/new", "/origination?scope=created"] },
   },
   {
     id: "cro",
@@ -255,7 +279,8 @@ export const roles: Role[] = [
     tier: 5,
     limitNgn: 2_500_000_000,
     authority: "Tier 5 lending limit; adjudicator for CCO/HD dissent",
-    modules: { ...common, ...riskViewAll, ...aiConsole, executive: "edit", origination: "edit", "enterprise-risk": "edit", connectors: "view", audit: "view", operations: "edit" },
+    modules: { ...common, ...aiConsole, ...riskOversight, executive: "edit", origination: "edit", collateral: "view", "enterprise-risk": "edit", operations: "edit" },
+    nav: { hide: ["operations"], labels: { origination: "Loan workflow", monitoring: "Active facility management", collateral: "Collateral" }, hidePages: ["/origination/new", "/origination?scope=created", "/collateral/legal"] },
   },
   {
     id: "head-of-risk",
@@ -266,7 +291,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Escalation and policy sign-off (below CRO/Board)",
-    modules: { ...common, ...riskViewAll, ...aiConsole, executive: "edit", "enterprise-risk": "edit", audit: "view", operations: "edit" },
+    modules: { ...common, ...aiConsole, ...riskOversight, executive: "edit", collateral: "view", "enterprise-risk": "edit", operations: "edit" },
+    nav: { hide: ["operations"], labels: { origination: "Loan workflow query", monitoring: "Active facility management", collateral: "Collateral" }, hidePages: ["/origination/new", "/origination?scope=created", "/collateral/legal"] },
   },
   {
     id: "md",
@@ -277,7 +303,8 @@ export const roles: Role[] = [
     tier: 6,
     limitNgn: 5_000_000_000,
     authority: "Tier 6 lending limit",
-    modules: { ...common, ...riskViewAll, executive: "view", origination: "edit" },
+    modules: { ...common, origination: "edit", "credit-analysis": "view", portfolio: "view", monitoring: "view", collateral: "view", executive: "view" },
+    nav: { hide: ["operations"], labels: { origination: "Loan workflow", monitoring: "Active facility management", collateral: "Collateral" }, hidePages: ["/origination/new", "/origination?scope=created", "/collateral/legal"] },
   },
   {
     id: "mcc",
@@ -288,7 +315,8 @@ export const roles: Role[] = [
     tier: 7,
     limitNgn: 10_000_000_000,
     authority: "Tier 7 committee limit",
-    modules: { ...common, origination: "edit", "credit-analysis": "view", portfolio: "view", executive: "view" },
+    modules: { ...common, origination: "edit" },
+    nav: { hide: ["operations"], labels: { origination: "MCC workflow" }, hidePages: ["/origination/new", "/origination?scope=created"] },
   },
   {
     id: "bcc",
@@ -299,7 +327,8 @@ export const roles: Role[] = [
     tier: 8,
     limitNgn: 25_000_000_000,
     authority: "Tier 8 committee limit",
-    modules: { ...common, origination: "edit", "credit-analysis": "view", portfolio: "view", executive: "view" },
+    modules: { ...common, origination: "edit" },
+    nav: { hide: ["operations"], labels: { origination: "BCC workflow" }, hidePages: ["/origination/new", "/origination?scope=created"] },
   },
   {
     id: "board",
@@ -311,6 +340,7 @@ export const roles: Role[] = [
     limitNgn: Number.POSITIVE_INFINITY,
     authority: "Apex limit (statutory single-obligor ceiling and above)",
     modules: { ...common, origination: "edit", portfolio: "view", executive: "view" },
+    nav: { hide: ["operations"], labels: { origination: "Board workflow" }, hidePages: ["/origination/new", "/origination?scope=created"] },
   },
   {
     id: "legal-officer",
@@ -321,7 +351,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Legal sufficiency sign-off",
-    modules: { ...common, collateral: "edit", "offer-letters": "edit", "credit-admin": "view" },
+    modules: { ...common, collateral: "edit", "offer-letters": "edit" },
+    nav: { hide: ["operations"], labels: { collateral: "Legal" }, hidePages: ["/collateral/verification", "/collateral/shares"] },
   },
   {
     id: "disbursement-maker",
@@ -332,7 +363,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Execution only, within approved facility amount",
-    modules: { ...common, disbursement: "edit", "credit-admin": "view" },
+    modules: { ...common, disbursement: "edit" },
+    nav: { hide: ["operations"] },
   },
   {
     id: "disbursement-checker",
@@ -343,7 +375,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Authorises disbursements; no self-approval",
-    modules: { ...common, disbursement: "edit", "credit-admin": "view" },
+    modules: { ...common, disbursement: "edit" },
+    nav: { hide: ["operations"] },
   },
   {
     id: "system-admin",
@@ -366,6 +399,7 @@ export const roles: Role[] = [
     limitNgn: null,
     authority: "Technical only — no business data entry or approval",
     modules: { ...common, ...aiConsole, connectors: "edit", admin: "view", audit: "view" },
+    nav: { hidePages: ["/operations/requests"] },
   },
 ];
 
@@ -378,4 +412,20 @@ export function canAccess(role: Role | undefined, module: ModuleKey, level: Acce
   const access = role.modules[module];
   if (!access) return false;
   return level === "view" || access === "edit";
+}
+
+/** Whether a module appears in this role's menu. */
+export function navVisible(role: Role | undefined, module: ModuleKey): boolean {
+  return canAccess(role, module) && !role?.nav?.hide?.includes(module);
+}
+
+/** The name this role sees for a module. */
+export function navLabel(role: Role | undefined, module: ModuleKey, fallback: string): string {
+  return role?.nav?.labels?.[module] ?? fallback;
+}
+
+/** Sub-pages (tabs) this role sees for a module. */
+export function navPages<T extends { href: string }>(role: Role | undefined, pages: T[] | undefined): T[] | undefined {
+  const hidden = role?.nav?.hidePages;
+  return hidden?.length ? pages?.filter((p) => !hidden.includes(p.href)) : pages;
 }

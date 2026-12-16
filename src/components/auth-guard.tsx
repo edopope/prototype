@@ -8,6 +8,8 @@ import { roleById, type RoleId } from "@/lib/rbac/roles";
 import { useDb } from "@/lib/data/store";
 
 export const demoAccessEnabled = process.env.NEXT_PUBLIC_DEMO_ACCESS !== "false";
+/** Reference demo: every sign-in starts from the same seed data, so every reviewer on a role sees identical figures. */
+export const demoResetOnSignIn = demoAccessEnabled && process.env.NEXT_PUBLIC_DEMO_RESET_ON_SIGNIN !== "false";
 
 /** Sign a demo user in for a role (uses the seeded user for that role). */
 export function demoSignIn(roleId: RoleId) {

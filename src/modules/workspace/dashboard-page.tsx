@@ -53,7 +53,8 @@ import { ModulePage } from "@/components/module-page";
 import { useRole, useSession } from "@/lib/auth/session";
 import { canAccess, roleById, type Role } from "@/lib/rbac/roles";
 import { useApplications, useAudit, useDbActions, useLookups, useNotifications, useObligors, useTenant, useUsers } from "@/lib/data/hooks";
-import { DEMO_NOW } from "@/lib/data/seed";
+import { inGroup } from "@/modules/origination/params";
+import { DEMO_DATA_VERSION, DEMO_NOW } from "@/lib/data/seed";
 import type { Application, ApprovalStep } from "@/lib/data/types";
 import { chartFlow } from "@/lib/workflow";
 import { ago, date, moneyShort, pct } from "@/lib/format";
@@ -105,6 +106,7 @@ export function DashboardPage() {
   const nearLimitPct = useRule<number>("workspace.nearLimitPct");
   const decisionsWindowDays = useRule<number>("workspace.decisionsWindowDays");
   const activityWindowHours = useRule<number>("workspace.activityWindowHours");
+  const canInitiate = canAccess(role, "origination", "edit") && inGroup("initiators", role.id);
   const kind = audience(role);
   const firstName = user.name.split(" ")[0];
   const greeting = DEMO_NOW.getHours() < 12 ? "Good morning" : DEMO_NOW.getHours() < 17 ? "Good afternoon" : "Good evening";
@@ -208,7 +210,7 @@ export function DashboardPage() {
   // ---------------------------------------------------------------- quick actions
   const actions: ActionBlockItem[] = (
     [
-      canAccess(role, "origination", "edit") && kind !== "admin" ? { title: "New credit application", description: "Start an origination file", icon: <FilePlus2 aria-hidden />, href: "/origination/new" } : null,
+      canInitiate && kind !== "admin" ? { title: "New credit application", description: "Start an origination file", icon: <FilePlus2 aria-hidden />, href: "/origination/new" } : null,
       awaiting.length || kind === "approver" ? { title: "Review approvals", description: `${awaiting.length} awaiting you`, icon: <Inbox aria-hidden />, href: "/inbox" } : null,
       opsQueue.length ? { title: "Operations approvals", description: `${opsQueue.length} awaiting your decision`, icon: <Workflow aria-hidden />, href: "/operations" } : null,
       canAccess(role, "portfolio") ? { title: "Portfolio limits", description: "Sector and obligor limits", icon: <BarChart3 aria-hidden />, href: "/portfolio/limits" } : null,
@@ -257,7 +259,7 @@ export function DashboardPage() {
           <Button variant="tertiary" href="/inbox" as={Link} iconBefore={<Inbox aria-hidden className="size-4" />}>
             My tasks
           </Button>
-          {canAccess(role, "origination", "edit") && kind !== "admin" ? (
+          {canInitiate && kind !== "admin" ? (
             <Button href="/origination/new" as={Link} iconBefore={<FilePlus2 aria-hidden className="size-4" />}>
               New application
             </Button>
@@ -319,7 +321,7 @@ export function DashboardPage() {
           </Stack>
         </div>
         <Text variant="caption" tone="subtle">
-          Demo tenant data (fictional) as at {date(DEMO_NOW)}. Figures are computed from the shared Risk Data Spine — open any tile for the source records. {lookups.obligor.size} obligors loaded.
+          Demo tenant data (fictional) as at {date(DEMO_NOW)}. Figures are computed from the shared Risk Data Spine — open any tile for the source records. {lookups.obligor.size} obligors loaded. Data set {DEMO_DATA_VERSION}.
         </Text>
       </Stack>
     </ModulePage>

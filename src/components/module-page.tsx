@@ -5,8 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Badge, ModuleHeader, PermissionGate, Stack } from "@credigit/web-ui";
 import { allNavItems } from "@/lib/nav";
-import type { ModuleKey } from "@/lib/rbac/roles";
-import { useCan } from "@/lib/auth/session";
+import { navLabel, navPages, type ModuleKey } from "@/lib/rbac/roles";
+import { useCan, useRole } from "@/lib/auth/session";
 import { cleanPath } from "./app-frame";
 
 export type ModulePageProps = {
@@ -26,15 +26,16 @@ export function ModulePage({ module, title, description, actions, hideTabs, chil
   const pathname = cleanPath(usePathname());
   const item = allNavItems.find((i) => i.module === module);
   const allowed = useCan(module);
+  const role = useRole();
   const Icon = item?.icon;
-  const tabs = hideTabs ? undefined : item?.pages?.map((p) => ({ id: p.href, label: p.label, href: p.href, badge: p.phase && p.phase > (item.phase ?? 1) ? `P${p.phase}` : undefined }));
+  const tabs = hideTabs ? undefined : navPages(role, item?.pages)?.map((p) => ({ id: p.href, label: p.label, href: p.href, badge: p.phase && p.phase > (item?.phase ?? 1) ? `P${p.phase}` : undefined }));
   const activeTab = tabs ? [...tabs].sort((a, b) => b.id.length - a.id.length).find((t) => pathname === t.id || pathname.startsWith(`${t.id}/`))?.id : undefined;
 
   return (
     <Stack gap="large">
       <ModuleHeader
         icon={Icon ? <Icon aria-hidden /> : undefined}
-        title={title ?? item?.label}
+        title={title ?? (item ? navLabel(role, module, item.label) : undefined)}
         description={description}
         phase={item?.phase}
         badges={item?.prd ? <Badge variant="outline">PRD {item.prd}</Badge> : undefined}
