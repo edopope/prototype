@@ -1,0 +1,9423 @@
+{
+ "$comment": "Prototype dummy data: CBN CRMS code book (CRMS + NIB books merged by code) with the State and LGA codes. Mirrors credigit-ser-core-backend config/master-data.json. Changes made in the app are kept in this browser only.",
+ "lists": [
+  {
+   "code": "state",
+   "name": "States",
+   "description": "KYC: states of a country (Nigeria: 36 states and the FCT), with the CBN CRMS state codes.",
+   "module": "kyc",
+   "parentList": null,
+   "attributes": [
+    {
+     "key": "crmsCode",
+     "label": "CRMS state code",
+     "type": "Text",
+     "required": false,
+     "description": "Government code of the state in the CBN CRMS code book."
+    },
+    {
+     "key": "stateCode",
+     "label": "State code",
+     "type": "Text",
+     "required": false,
+     "description": "Numeric state code of the CRMS code book."
+    }
+   ],
+   "values": [
+    {
+     "code": "NG-AB",
+     "label": "Abia",
+     "sortOrder": 10,
+     "attributes": {
+      "crmsCode": "023",
+      "stateCode": "23"
+     }
+    },
+    {
+     "code": "NG-AD",
+     "label": "Adamawa",
+     "sortOrder": 20,
+     "attributes": {
+      "crmsCode": "004",
+      "stateCode": "04"
+     }
+    },
+    {
+     "code": "NG-AK",
+     "label": "Akwa Ibom",
+     "sortOrder": 30,
+     "attributes": {
+      "crmsCode": "001",
+      "stateCode": "01"
+     }
+    },
+    {
+     "code": "NG-AN",
+     "label": "Anambra",
+     "sortOrder": 40,
+     "attributes": {
+      "crmsCode": "002",
+      "stateCode": "02"
+     }
+    },
+    {
+     "code": "NG-BA",
+     "label": "Bauchi",
+     "sortOrder": 50,
+     "attributes": {
+      "crmsCode": "003",
+      "stateCode": "03"
+     }
+    },
+    {
+     "code": "NG-BY",
+     "label": "Bayelsa",
+     "sortOrder": 60,
+     "attributes": {
+      "crmsCode": "032",
+      "stateCode": "32"
+     }
+    },
+    {
+     "code": "NG-BE",
+     "label": "Benue",
+     "sortOrder": 70,
+     "attributes": {
+      "crmsCode": "005",
+      "stateCode": "05"
+     }
+    },
+    {
+     "code": "NG-BO",
+     "label": "Borno",
+     "sortOrder": 80,
+     "attributes": {
+      "crmsCode": "006",
+      "stateCode": "06"
+     }
+    },
+    {
+     "code": "NG-CR",
+     "label": "Cross River",
+     "sortOrder": 90,
+     "attributes": {
+      "crmsCode": "007",
+      "stateCode": "07"
+     }
+    },
+    {
+     "code": "NG-DE",
+     "label": "Delta",
+     "sortOrder": 100,
+     "attributes": {
+      "crmsCode": "009",
+      "stateCode": "09"
+     }
+    },
+    {
+     "code": "NG-EB",
+     "label": "Ebonyi",
+     "sortOrder": 110,
+     "attributes": {
+      "crmsCode": "033",
+      "stateCode": "33"
+     }
+    },
+    {
+     "code": "NG-ED",
+     "label": "Edo",
+     "sortOrder": 120,
+     "attributes": {
+      "crmsCode": "024",
+      "stateCode": "24"
+     }
+    },
+    {
+     "code": "NG-EK",
+     "label": "Ekiti",
+     "sortOrder": 130,
+     "attributes": {
+      "crmsCode": "034",
+      "stateCode": "34"
+     }
+    },
+    {
+     "code": "NG-EN",
+     "label": "Enugu",
+     "sortOrder": 140,
+     "attributes": {
+      "crmsCode": "025",
+      "stateCode": "25"
+     }
+    },
+    {
+     "code": "NG-FC",
+     "label": "Federal Capital Territory",
+     "sortOrder": 150,
+     "attributes": {
+      "crmsCode": "008",
+      "stateCode": "08"
+     }
+    },
+    {
+     "code": "NG-GO",
+     "label": "Gombe",
+     "sortOrder": 160,
+     "attributes": {
+      "crmsCode": "035",
+      "stateCode": "35"
+     }
+    },
+    {
+     "code": "NG-IM",
+     "label": "Imo",
+     "sortOrder": 170,
+     "attributes": {
+      "crmsCode": "010",
+      "stateCode": "10"
+     }
+    },
+    {
+     "code": "NG-JI",
+     "label": "Jigawa",
+     "sortOrder": 180,
+     "attributes": {
+      "crmsCode": "026",
+      "stateCode": "26"
+     }
+    },
+    {
+     "code": "NG-KD",
+     "label": "Kaduna",
+     "sortOrder": 190,
+     "attributes": {
+      "crmsCode": "011",
+      "stateCode": "11"
+     }
+    },
+    {
+     "code": "NG-KN",
+     "label": "Kano",
+     "sortOrder": 200,
+     "attributes": {
+      "crmsCode": "012",
+      "stateCode": "12"
+     }
+    },
+    {
+     "code": "NG-KT",
+     "label": "Katsina",
+     "sortOrder": 210,
+     "attributes": {
+      "crmsCode": "013",
+      "stateCode": "13"
+     }
+    },
+    {
+     "code": "NG-KE",
+     "label": "Kebbi",
+     "sortOrder": 220,
+     "attributes": {
+      "crmsCode": "027",
+      "stateCode": "27"
+     }
+    },
+    {
+     "code": "NG-KO",
+     "label": "Kogi",
+     "sortOrder": 230,
+     "attributes": {
+      "crmsCode": "028",
+      "stateCode": "28"
+     }
+    },
+    {
+     "code": "NG-KW",
+     "label": "Kwara",
+     "sortOrder": 240,
+     "attributes": {
+      "crmsCode": "014",
+      "stateCode": "14"
+     }
+    },
+    {
+     "code": "NG-LA",
+     "label": "Lagos",
+     "sortOrder": 250,
+     "attributes": {
+      "crmsCode": "015",
+      "stateCode": "15"
+     }
+    },
+    {
+     "code": "NG-NA",
+     "label": "Nasarawa",
+     "sortOrder": 260,
+     "attributes": {
+      "crmsCode": "036",
+      "stateCode": "36"
+     }
+    },
+    {
+     "code": "NG-NI",
+     "label": "Niger",
+     "sortOrder": 270,
+     "attributes": {
+      "crmsCode": "016",
+      "stateCode": "16"
+     }
+    },
+    {
+     "code": "NG-OG",
+     "label": "Ogun",
+     "sortOrder": 280,
+     "attributes": {
+      "crmsCode": "017",
+      "stateCode": "17"
+     }
+    },
+    {
+     "code": "NG-ON",
+     "label": "Ondo",
+     "sortOrder": 290,
+     "attributes": {
+      "crmsCode": "018",
+      "stateCode": "18"
+     }
+    },
+    {
+     "code": "NG-OS",
+     "label": "Osun",
+     "sortOrder": 300,
+     "attributes": {
+      "crmsCode": "029",
+      "stateCode": "29"
+     }
+    },
+    {
+     "code": "NG-OY",
+     "label": "Oyo",
+     "sortOrder": 310,
+     "attributes": {
+      "crmsCode": "019",
+      "stateCode": "19"
+     }
+    },
+    {
+     "code": "NG-PL",
+     "label": "Plateau",
+     "sortOrder": 320,
+     "attributes": {
+      "crmsCode": "020",
+      "stateCode": "20"
+     }
+    },
+    {
+     "code": "NG-RI",
+     "label": "Rivers",
+     "sortOrder": 330,
+     "attributes": {
+      "crmsCode": "021",
+      "stateCode": "21"
+     }
+    },
+    {
+     "code": "NG-SO",
+     "label": "Sokoto",
+     "sortOrder": 340,
+     "attributes": {
+      "crmsCode": "022",
+      "stateCode": "22"
+     }
+    },
+    {
+     "code": "NG-TA",
+     "label": "Taraba",
+     "sortOrder": 350,
+     "attributes": {
+      "crmsCode": "030",
+      "stateCode": "30"
+     }
+    },
+    {
+     "code": "NG-YO",
+     "label": "Yobe",
+     "sortOrder": 360,
+     "attributes": {
+      "crmsCode": "031",
+      "stateCode": "31"
+     }
+    },
+    {
+     "code": "NG-ZA",
+     "label": "Zamfara",
+     "sortOrder": 370,
+     "attributes": {
+      "crmsCode": "037",
+      "stateCode": "37"
+     }
+    }
+   ]
+  },
+  {
+   "code": "lga",
+   "name": "Local government areas",
+   "description": "KYC: LGAs of a state, coded with the CBN CRMS LGA codes.",
+   "module": "kyc",
+   "parentList": "state",
+   "attributes": [],
+   "values": [
+    {
+     "code": "AB001",
+     "label": "Aba North",
+     "sortOrder": 10,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB002",
+     "label": "Aba South",
+     "sortOrder": 20,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB003",
+     "label": "Arochukwu",
+     "sortOrder": 30,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB004",
+     "label": "Bende",
+     "sortOrder": 40,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB005",
+     "label": "Ikwauano",
+     "sortOrder": 50,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB006",
+     "label": "Isiala-Ngwa North",
+     "sortOrder": 60,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB007",
+     "label": "Isiala-Ngwa South",
+     "sortOrder": 70,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB008",
+     "label": "Isuikwuato",
+     "sortOrder": 80,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB009",
+     "label": "Obi Ngwa",
+     "sortOrder": 90,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB010",
+     "label": "Ohafia",
+     "sortOrder": 100,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB011",
+     "label": "Osisioma Ngwa",
+     "sortOrder": 110,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB012",
+     "label": "Ugwunagbo",
+     "sortOrder": 120,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB013",
+     "label": "Ukwa East",
+     "sortOrder": 130,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB014",
+     "label": "Ukwa West",
+     "sortOrder": 140,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB015",
+     "label": "Umuahia North",
+     "sortOrder": 150,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB016",
+     "label": "Umuahia South",
+     "sortOrder": 160,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AB017",
+     "label": "Umu-Nneochi",
+     "sortOrder": 170,
+     "parent": "NG-AB"
+    },
+    {
+     "code": "AD001",
+     "label": "Demsa",
+     "sortOrder": 10,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD002",
+     "label": "Fufore",
+     "sortOrder": 20,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD003",
+     "label": "Ganye",
+     "sortOrder": 30,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD004",
+     "label": "Girie",
+     "sortOrder": 40,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD005",
+     "label": "Gombi",
+     "sortOrder": 50,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD006",
+     "label": "Guyuk",
+     "sortOrder": 60,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD007",
+     "label": "Hong",
+     "sortOrder": 70,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD008",
+     "label": "Jada",
+     "sortOrder": 80,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD009",
+     "label": "Larmurde",
+     "sortOrder": 90,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD010",
+     "label": "Madagali",
+     "sortOrder": 100,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD011",
+     "label": "Maiha",
+     "sortOrder": 110,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD012",
+     "label": "Mayo-Belwa",
+     "sortOrder": 120,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD013",
+     "label": "Michika",
+     "sortOrder": 130,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD014",
+     "label": "Mubi North",
+     "sortOrder": 140,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD015",
+     "label": "Mubi South",
+     "sortOrder": 150,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD016",
+     "label": "Numan",
+     "sortOrder": 160,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD017",
+     "label": "Shelleng",
+     "sortOrder": 170,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD018",
+     "label": "Song",
+     "sortOrder": 180,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD019",
+     "label": "Teungo",
+     "sortOrder": 190,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD020",
+     "label": "Yola North",
+     "sortOrder": 200,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AD021",
+     "label": "Yola South",
+     "sortOrder": 210,
+     "parent": "NG-AD"
+    },
+    {
+     "code": "AI001",
+     "label": "Eket",
+     "sortOrder": 10,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI002",
+     "label": "Onna",
+     "sortOrder": 20,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI003",
+     "label": "Nsit Ubium",
+     "sortOrder": 30,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI004",
+     "label": "Etinan",
+     "sortOrder": 40,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI005",
+     "label": "Mkpat Enin",
+     "sortOrder": 50,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI006",
+     "label": "Uyo",
+     "sortOrder": 60,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI007",
+     "label": "Ibiono Ibom",
+     "sortOrder": 70,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI008",
+     "label": "Itu",
+     "sortOrder": 80,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI009",
+     "label": "Urue Offong/Oruko",
+     "sortOrder": 90,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI010",
+     "label": "Okobo",
+     "sortOrder": 100,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI011",
+     "label": "Oron",
+     "sortOrder": 110,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI012",
+     "label": "Etim Ekpo",
+     "sortOrder": 120,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI013",
+     "label": "Ika",
+     "sortOrder": 130,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI014",
+     "label": "Abak",
+     "sortOrder": 140,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI015",
+     "label": "Ini",
+     "sortOrder": 150,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI016",
+     "label": "Essien Udim",
+     "sortOrder": 160,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI017",
+     "label": "Ikono",
+     "sortOrder": 170,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI018",
+     "label": "Ikot Ekpene",
+     "sortOrder": 180,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI019",
+     "label": "Obot Akare",
+     "sortOrder": 190,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI020",
+     "label": "Uka Nafun",
+     "sortOrder": 200,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI021",
+     "label": "Esit Eket",
+     "sortOrder": 210,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI022",
+     "label": "Mbo",
+     "sortOrder": 220,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI023",
+     "label": "Eastern Obolo",
+     "sortOrder": 230,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI024",
+     "label": "Ibeno",
+     "sortOrder": 240,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI025",
+     "label": "Ikot Abasi",
+     "sortOrder": 250,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI026",
+     "label": "Udung Uko",
+     "sortOrder": 260,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI027",
+     "label": "Oruk Anam",
+     "sortOrder": 270,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI028",
+     "label": "Ibesikpo Asutan",
+     "sortOrder": 280,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI029",
+     "label": "Nsit Ibom",
+     "sortOrder": 290,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI030",
+     "label": "Uruan",
+     "sortOrder": 300,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AI031",
+     "label": "Nsit Atai",
+     "sortOrder": 310,
+     "parent": "NG-AK"
+    },
+    {
+     "code": "AN001",
+     "label": "Aguata",
+     "sortOrder": 10,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN002",
+     "label": "Anambra East",
+     "sortOrder": 20,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN003",
+     "label": "Anambra West",
+     "sortOrder": 30,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN004",
+     "label": "Anaocha",
+     "sortOrder": 40,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN005",
+     "label": "Awka North",
+     "sortOrder": 50,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN006",
+     "label": "Awka South",
+     "sortOrder": 60,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN007",
+     "label": "Ayamelum",
+     "sortOrder": 70,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN008",
+     "label": "Dunukofia",
+     "sortOrder": 80,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN009",
+     "label": "Ekwusigo",
+     "sortOrder": 90,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN010",
+     "label": "Idemili North",
+     "sortOrder": 100,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN011",
+     "label": "Idemili South",
+     "sortOrder": 110,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN012",
+     "label": "Ihiala",
+     "sortOrder": 120,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN013",
+     "label": "Njikoka",
+     "sortOrder": 130,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN014",
+     "label": "Nnewi North",
+     "sortOrder": 140,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN015",
+     "label": "Nnewi South",
+     "sortOrder": 150,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN016",
+     "label": "Ogbaru",
+     "sortOrder": 160,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN017",
+     "label": "Onitsha North",
+     "sortOrder": 170,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN018",
+     "label": "Onitsha South",
+     "sortOrder": 180,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN019",
+     "label": "Orumba North",
+     "sortOrder": 190,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN020",
+     "label": "Orumba South",
+     "sortOrder": 200,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "AN021",
+     "label": "Oyi",
+     "sortOrder": 210,
+     "parent": "NG-AN"
+    },
+    {
+     "code": "BA006",
+     "label": "Dass",
+     "sortOrder": 60,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA007",
+     "label": "Gamawa",
+     "sortOrder": 70,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA008",
+     "label": "Ganjuwa",
+     "sortOrder": 80,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA009",
+     "label": "Giade",
+     "sortOrder": 90,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA010",
+     "label": "Itas/Gadau",
+     "sortOrder": 100,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA011",
+     "label": "Jama'are",
+     "sortOrder": 110,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA012",
+     "label": "Katagum",
+     "sortOrder": 120,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA013",
+     "label": "Kirfi",
+     "sortOrder": 130,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA014",
+     "label": "Misau",
+     "sortOrder": 140,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA015",
+     "label": "Ningi",
+     "sortOrder": 150,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA016",
+     "label": "Shira",
+     "sortOrder": 160,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA017",
+     "label": "Tafawa-Balewa",
+     "sortOrder": 170,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA018",
+     "label": "Toro",
+     "sortOrder": 180,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA019",
+     "label": "Warji",
+     "sortOrder": 190,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA020",
+     "label": "Zaki",
+     "sortOrder": 200,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA021",
+     "label": "Bogoro",
+     "sortOrder": 210,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA022",
+     "label": "Warji",
+     "sortOrder": 220,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA023",
+     "label": "Alkaleri",
+     "sortOrder": 230,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA024",
+     "label": "Darazo",
+     "sortOrder": 240,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BA025",
+     "label": "Gamawa",
+     "sortOrder": 250,
+     "parent": "NG-BA"
+    },
+    {
+     "code": "BY006",
+     "label": "Brass",
+     "sortOrder": 60,
+     "parent": "NG-BY"
+    },
+    {
+     "code": "BY007",
+     "label": "Ekeremor",
+     "sortOrder": 70,
+     "parent": "NG-BY"
+    },
+    {
+     "code": "BY001",
+     "label": "Kolokuma/Opokuma",
+     "sortOrder": 10,
+     "parent": "NG-BY"
+    },
+    {
+     "code": "BY003",
+     "label": "Nembe",
+     "sortOrder": 30,
+     "parent": "NG-BY"
+    },
+    {
+     "code": "BY004",
+     "label": "Ogbia",
+     "sortOrder": 40,
+     "parent": "NG-BY"
+    },
+    {
+     "code": "BY009",
+     "label": "Patani",
+     "sortOrder": 90,
+     "parent": "NG-BY"
+    },
+    {
+     "code": "BY008",
+     "label": "Sagbama",
+     "sortOrder": 80,
+     "parent": "NG-BY"
+    },
+    {
+     "code": "BY005",
+     "label": "Southern Ijaw",
+     "sortOrder": 50,
+     "parent": "NG-BY"
+    },
+    {
+     "code": "BY002",
+     "label": "Yenegoa",
+     "sortOrder": 20,
+     "parent": "NG-BY"
+    },
+    {
+     "code": "BN023",
+     "label": "Ado",
+     "sortOrder": 230,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN017",
+     "label": "Agatu",
+     "sortOrder": 170,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN018",
+     "label": "Apa",
+     "sortOrder": 180,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN005",
+     "label": "Bukuru",
+     "sortOrder": 50,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN006",
+     "label": "Gboko",
+     "sortOrder": 60,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN001",
+     "label": "Guma",
+     "sortOrder": 10,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN003",
+     "label": "Gwer East",
+     "sortOrder": 30,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN019",
+     "label": "Gwer West",
+     "sortOrder": 190,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN008",
+     "label": "Katsina-Ala",
+     "sortOrder": 80,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN011",
+     "label": "Konshisha",
+     "sortOrder": 110,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN013",
+     "label": "Kwande",
+     "sortOrder": 130,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN007",
+     "label": "Logo",
+     "sortOrder": 70,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN002",
+     "label": "Makurdi",
+     "sortOrder": 20,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN010",
+     "label": "Obi",
+     "sortOrder": 100,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN021",
+     "label": "Ogbadibo",
+     "sortOrder": 210,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN016",
+     "label": "Ohimini",
+     "sortOrder": 160,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN014",
+     "label": "Oju",
+     "sortOrder": 140,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN022",
+     "label": "Okpokwu",
+     "sortOrder": 220,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN020",
+     "label": "Otukpa",
+     "sortOrder": 200,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN004",
+     "label": "Tarka",
+     "sortOrder": 40,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN009",
+     "label": "Ukum",
+     "sortOrder": 90,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN012",
+     "label": "Ushongo",
+     "sortOrder": 120,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BN015",
+     "label": "Vandeikya",
+     "sortOrder": 150,
+     "parent": "NG-BE"
+    },
+    {
+     "code": "BR001",
+     "label": "Abadam",
+     "sortOrder": 10,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR002",
+     "label": "Askira/Uba",
+     "sortOrder": 20,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR003",
+     "label": "Bama",
+     "sortOrder": 30,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR004",
+     "label": "Bayo",
+     "sortOrder": 40,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR005",
+     "label": "Biu",
+     "sortOrder": 50,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR006",
+     "label": "Chibok",
+     "sortOrder": 60,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR007",
+     "label": "Damboa",
+     "sortOrder": 70,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR008",
+     "label": "Dikwa",
+     "sortOrder": 80,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR009",
+     "label": "Gubio",
+     "sortOrder": 90,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR010",
+     "label": "Guzamala",
+     "sortOrder": 100,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR011",
+     "label": "Gwoza",
+     "sortOrder": 110,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR012",
+     "label": "Hawul",
+     "sortOrder": 120,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR013",
+     "label": "Jere",
+     "sortOrder": 130,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR014",
+     "label": "Kaga",
+     "sortOrder": 140,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR015",
+     "label": "Kala/Balge",
+     "sortOrder": 150,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR016",
+     "label": "Konduga",
+     "sortOrder": 160,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR017",
+     "label": "Kukawa",
+     "sortOrder": 170,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR018",
+     "label": "Kwaya Kusar",
+     "sortOrder": 180,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR019",
+     "label": "Mafa",
+     "sortOrder": 190,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR020",
+     "label": "Magumeri",
+     "sortOrder": 200,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR021",
+     "label": "Maiduguri",
+     "sortOrder": 210,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR022",
+     "label": "Marte",
+     "sortOrder": 220,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR023",
+     "label": "Mobbar",
+     "sortOrder": 230,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR024",
+     "label": "Monguno",
+     "sortOrder": 240,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR025",
+     "label": "Ngala",
+     "sortOrder": 250,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR026",
+     "label": "Nganzai",
+     "sortOrder": 260,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "BR027",
+     "label": "Shani",
+     "sortOrder": 270,
+     "parent": "NG-BO"
+    },
+    {
+     "code": "CR001",
+     "label": "Abi",
+     "sortOrder": 10,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR002",
+     "label": "Akamkpa",
+     "sortOrder": 20,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR003",
+     "label": "Akpabuyo",
+     "sortOrder": 30,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR004",
+     "label": "Bekwarra",
+     "sortOrder": 40,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR005",
+     "label": "Biase",
+     "sortOrder": 50,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR006",
+     "label": "Boki",
+     "sortOrder": 60,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR007",
+     "label": "Calabar Municipal",
+     "sortOrder": 70,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR008",
+     "label": "Calabar South",
+     "sortOrder": 80,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR009",
+     "label": "Etung",
+     "sortOrder": 90,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR010",
+     "label": "Ikom",
+     "sortOrder": 100,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR011",
+     "label": "Obanliku",
+     "sortOrder": 110,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR012",
+     "label": "Obubra",
+     "sortOrder": 120,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR013",
+     "label": "Obudu",
+     "sortOrder": 130,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR014",
+     "label": "Odukpani",
+     "sortOrder": 140,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR015",
+     "label": "Ogoja",
+     "sortOrder": 150,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR016",
+     "label": "Yakurr",
+     "sortOrder": 160,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "CR017",
+     "label": "Yala",
+     "sortOrder": 170,
+     "parent": "NG-CR"
+    },
+    {
+     "code": "DE001",
+     "label": "Aniocha North",
+     "sortOrder": 10,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE002",
+     "label": "Aniocha South",
+     "sortOrder": 20,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE003",
+     "label": "Bomadi",
+     "sortOrder": 30,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE004",
+     "label": "Burutu",
+     "sortOrder": 40,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE005",
+     "label": "Ethiope East",
+     "sortOrder": 50,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE006",
+     "label": "Ethiope West",
+     "sortOrder": 60,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE007",
+     "label": "Ika North East",
+     "sortOrder": 70,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE008",
+     "label": "Ika South",
+     "sortOrder": 80,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE009",
+     "label": "Isoko North",
+     "sortOrder": 90,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE010",
+     "label": "Isoko South",
+     "sortOrder": 100,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE011",
+     "label": "Ndokwa East",
+     "sortOrder": 110,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE012",
+     "label": "Ndokwa West",
+     "sortOrder": 120,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE013",
+     "label": "Okpe",
+     "sortOrder": 130,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE014",
+     "label": "Oshimili North",
+     "sortOrder": 140,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE015",
+     "label": "Oshimili South",
+     "sortOrder": 150,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE016",
+     "label": "Patani",
+     "sortOrder": 160,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE017",
+     "label": "Sapele",
+     "sortOrder": 170,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE018",
+     "label": "Udu",
+     "sortOrder": 180,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE019",
+     "label": "Ughelli North",
+     "sortOrder": 190,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE020",
+     "label": "Ughelli South",
+     "sortOrder": 200,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE021",
+     "label": "Ukwuani",
+     "sortOrder": 210,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE022",
+     "label": "Uvwie",
+     "sortOrder": 220,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE023",
+     "label": "Warri North",
+     "sortOrder": 230,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE024",
+     "label": "Warri South",
+     "sortOrder": 240,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "DE025",
+     "label": "Warri South-West",
+     "sortOrder": 250,
+     "parent": "NG-DE"
+    },
+    {
+     "code": "EB001",
+     "label": "Abakaliki",
+     "sortOrder": 10,
+     "parent": "NG-EB"
+    },
+    {
+     "code": "EB002",
+     "label": "Afikpo North",
+     "sortOrder": 20,
+     "parent": "NG-EB"
+    },
+    {
+     "code": "EB003",
+     "label": "Afikpo South",
+     "sortOrder": 30,
+     "parent": "NG-EB"
+    },
+    {
+     "code": "EB004",
+     "label": "Ebonyi",
+     "sortOrder": 40,
+     "parent": "NG-EB"
+    },
+    {
+     "code": "EB005",
+     "label": "Ezza North",
+     "sortOrder": 50,
+     "parent": "NG-EB"
+    },
+    {
+     "code": "EB006",
+     "label": "Ezza South",
+     "sortOrder": 60,
+     "parent": "NG-EB"
+    },
+    {
+     "code": "EB007",
+     "label": "Ikwo",
+     "sortOrder": 70,
+     "parent": "NG-EB"
+    },
+    {
+     "code": "EB008",
+     "label": "Ishielu",
+     "sortOrder": 80,
+     "parent": "NG-EB"
+    },
+    {
+     "code": "EB009",
+     "label": "Ivo",
+     "sortOrder": 90,
+     "parent": "NG-EB"
+    },
+    {
+     "code": "EB010",
+     "label": "Izzi",
+     "sortOrder": 100,
+     "parent": "NG-EB"
+    },
+    {
+     "code": "EB011",
+     "label": "Ohaozara",
+     "sortOrder": 110,
+     "parent": "NG-EB"
+    },
+    {
+     "code": "EB012",
+     "label": "Ohaukwu",
+     "sortOrder": 120,
+     "parent": "NG-EB"
+    },
+    {
+     "code": "EB013",
+     "label": "Onicha",
+     "sortOrder": 130,
+     "parent": "NG-EB"
+    },
+    {
+     "code": "ED001",
+     "label": "Akoko-Edo",
+     "sortOrder": 10,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED002",
+     "label": "Egor",
+     "sortOrder": 20,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED003",
+     "label": "Esan Central",
+     "sortOrder": 30,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED004",
+     "label": "Esan North-East",
+     "sortOrder": 40,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED005",
+     "label": "Esan South-East",
+     "sortOrder": 50,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED006",
+     "label": "Esan West",
+     "sortOrder": 60,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED007",
+     "label": "Etsako Central",
+     "sortOrder": 70,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED008",
+     "label": "Etsako East",
+     "sortOrder": 80,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED009",
+     "label": "Etsako West",
+     "sortOrder": 90,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED010",
+     "label": "Iguegben",
+     "sortOrder": 100,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED011",
+     "label": "Ikpoba-Okha",
+     "sortOrder": 110,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED012",
+     "label": "Oredo",
+     "sortOrder": 120,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED013",
+     "label": "Orhionmwon",
+     "sortOrder": 130,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED014",
+     "label": "Ovia North-East",
+     "sortOrder": 140,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED015",
+     "label": "Ovia South-West",
+     "sortOrder": 150,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED016",
+     "label": "Owan East",
+     "sortOrder": 160,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED017",
+     "label": "Owan West",
+     "sortOrder": 170,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "ED018",
+     "label": "Uhunmwode",
+     "sortOrder": 180,
+     "parent": "NG-ED"
+    },
+    {
+     "code": "EK001",
+     "label": "Ado Ekiti",
+     "sortOrder": 10,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK002",
+     "label": "Efon",
+     "sortOrder": 20,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK003",
+     "label": "Ekiti East",
+     "sortOrder": 30,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK004",
+     "label": "Ekiti South West",
+     "sortOrder": 40,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK005",
+     "label": "Ekiti West",
+     "sortOrder": 50,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK006",
+     "label": "Emure",
+     "sortOrder": 60,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK007",
+     "label": "Gbonyin",
+     "sortOrder": 70,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK008",
+     "label": "Ido-Osi",
+     "sortOrder": 80,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK009",
+     "label": "Ijero",
+     "sortOrder": 90,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK010",
+     "label": "Ikere",
+     "sortOrder": 100,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK011",
+     "label": "Ikole",
+     "sortOrder": 110,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK012",
+     "label": "Ilejemeje",
+     "sortOrder": 120,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK013",
+     "label": "Irepodun/Ifelodun",
+     "sortOrder": 130,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK014",
+     "label": "Ise/Orun",
+     "sortOrder": 140,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK015",
+     "label": "Moba",
+     "sortOrder": 150,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EK016",
+     "label": "Oye",
+     "sortOrder": 160,
+     "parent": "NG-EK"
+    },
+    {
+     "code": "EN001",
+     "label": "Aninri",
+     "sortOrder": 10,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN002",
+     "label": "Awgu",
+     "sortOrder": 20,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN003",
+     "label": "Enugu East",
+     "sortOrder": 30,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN004",
+     "label": "Enugu North",
+     "sortOrder": 40,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN005",
+     "label": "Enugu South",
+     "sortOrder": 50,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN006",
+     "label": "Ezeagu",
+     "sortOrder": 60,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN007",
+     "label": "Igbo-Etiti",
+     "sortOrder": 70,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN008",
+     "label": "Igbo-Eze North",
+     "sortOrder": 80,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN009",
+     "label": "Igbo-Eze South",
+     "sortOrder": 90,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN010",
+     "label": "Isi-Uzo",
+     "sortOrder": 100,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN011",
+     "label": "Nkanu East",
+     "sortOrder": 110,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN012",
+     "label": "Nkanu West",
+     "sortOrder": 120,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN013",
+     "label": "Nsukka",
+     "sortOrder": 130,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN014",
+     "label": "Oji-River",
+     "sortOrder": 140,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN015",
+     "label": "Udenu",
+     "sortOrder": 150,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN016",
+     "label": "Udi",
+     "sortOrder": 160,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "EN017",
+     "label": "Uzo-Uwani",
+     "sortOrder": 170,
+     "parent": "NG-EN"
+    },
+    {
+     "code": "FC001",
+     "label": "Abaji",
+     "sortOrder": 10,
+     "parent": "NG-FC"
+    },
+    {
+     "code": "FC002",
+     "label": "Bwari",
+     "sortOrder": 20,
+     "parent": "NG-FC"
+    },
+    {
+     "code": "FC003",
+     "label": "Gwagwalada",
+     "sortOrder": 30,
+     "parent": "NG-FC"
+    },
+    {
+     "code": "FC004",
+     "label": "Kuje",
+     "sortOrder": 40,
+     "parent": "NG-FC"
+    },
+    {
+     "code": "FC005",
+     "label": "Kwali",
+     "sortOrder": 50,
+     "parent": "NG-FC"
+    },
+    {
+     "code": "FC006",
+     "label": "Municipal Area Council",
+     "sortOrder": 60,
+     "parent": "NG-FC"
+    },
+    {
+     "code": "GB001",
+     "label": "Akko",
+     "sortOrder": 10,
+     "parent": "NG-GO"
+    },
+    {
+     "code": "GB002",
+     "label": "Balanga",
+     "sortOrder": 20,
+     "parent": "NG-GO"
+    },
+    {
+     "code": "GB003",
+     "label": "Billiri",
+     "sortOrder": 30,
+     "parent": "NG-GO"
+    },
+    {
+     "code": "GB004",
+     "label": "Dukku",
+     "sortOrder": 40,
+     "parent": "NG-GO"
+    },
+    {
+     "code": "GB005",
+     "label": "Funakaye",
+     "sortOrder": 50,
+     "parent": "NG-GO"
+    },
+    {
+     "code": "GB006",
+     "label": "Gombe",
+     "sortOrder": 60,
+     "parent": "NG-GO"
+    },
+    {
+     "code": "GB007",
+     "label": "Kaltungo",
+     "sortOrder": 70,
+     "parent": "NG-GO"
+    },
+    {
+     "code": "GB008",
+     "label": "Kwami",
+     "sortOrder": 80,
+     "parent": "NG-GO"
+    },
+    {
+     "code": "GB009",
+     "label": "Nafada",
+     "sortOrder": 90,
+     "parent": "NG-GO"
+    },
+    {
+     "code": "GB010",
+     "label": "Shomgom",
+     "sortOrder": 100,
+     "parent": "NG-GO"
+    },
+    {
+     "code": "GB011",
+     "label": "Yamaltu/Deba",
+     "sortOrder": 110,
+     "parent": "NG-GO"
+    },
+    {
+     "code": "IM001",
+     "label": "Aboh-Mbaise",
+     "sortOrder": 10,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM002",
+     "label": "Ahiazu-Mbaise",
+     "sortOrder": 20,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM003",
+     "label": "Ehime-Mbano",
+     "sortOrder": 30,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM004",
+     "label": "Ezinihitte",
+     "sortOrder": 40,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM005",
+     "label": "Ideato North",
+     "sortOrder": 50,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM006",
+     "label": "Ideato South",
+     "sortOrder": 60,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM007",
+     "label": "Ihitte/Uboma",
+     "sortOrder": 70,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM008",
+     "label": "Ikeduru",
+     "sortOrder": 80,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM009",
+     "label": "Isiala Mbano",
+     "sortOrder": 90,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM010",
+     "label": "Isu",
+     "sortOrder": 100,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM011",
+     "label": "Mbatoli",
+     "sortOrder": 110,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM012",
+     "label": "Ngor-Okpala",
+     "sortOrder": 120,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM013",
+     "label": "Njaba",
+     "sortOrder": 130,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM014",
+     "label": "Nkwerre",
+     "sortOrder": 140,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM015",
+     "label": "Nwangele",
+     "sortOrder": 150,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM016",
+     "label": "Obowo",
+     "sortOrder": 160,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM017",
+     "label": "Oguta",
+     "sortOrder": 170,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM018",
+     "label": "Ohaji/Egbema",
+     "sortOrder": 180,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM019",
+     "label": "Okigwe",
+     "sortOrder": 190,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM020",
+     "label": "Onuimo",
+     "sortOrder": 200,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM021",
+     "label": "Orlu",
+     "sortOrder": 210,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM022",
+     "label": "Orsu",
+     "sortOrder": 220,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM023",
+     "label": "Oru East",
+     "sortOrder": 230,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM024",
+     "label": "Oru West",
+     "sortOrder": 240,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM025",
+     "label": "Owerri Municipal",
+     "sortOrder": 250,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM026",
+     "label": "Owerri North",
+     "sortOrder": 260,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "IM027",
+     "label": "Owerri West",
+     "sortOrder": 270,
+     "parent": "NG-IM"
+    },
+    {
+     "code": "JI001",
+     "label": "Auyo",
+     "sortOrder": 10,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI002",
+     "label": "Babura",
+     "sortOrder": 20,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI003",
+     "label": "Biriniwa",
+     "sortOrder": 30,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI004",
+     "label": "Birnin Kudu",
+     "sortOrder": 40,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI005",
+     "label": "Buji",
+     "sortOrder": 50,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI006",
+     "label": "Dutse",
+     "sortOrder": 60,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI007",
+     "label": "Gagarawa",
+     "sortOrder": 70,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI008",
+     "label": "Garki",
+     "sortOrder": 80,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI009",
+     "label": "Gumel",
+     "sortOrder": 90,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI010",
+     "label": "Guri",
+     "sortOrder": 100,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI011",
+     "label": "Gwaram",
+     "sortOrder": 110,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI012",
+     "label": "Gwiwa",
+     "sortOrder": 120,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI013",
+     "label": "Hadejia",
+     "sortOrder": 130,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI014",
+     "label": "Jahun",
+     "sortOrder": 140,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI015",
+     "label": "Kafin Hausa",
+     "sortOrder": 150,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI016",
+     "label": "Kaugama",
+     "sortOrder": 160,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI017",
+     "label": "Kazaure",
+     "sortOrder": 170,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI018",
+     "label": "Kiri Kasama",
+     "sortOrder": 180,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI019",
+     "label": "Kiyawa",
+     "sortOrder": 190,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI020",
+     "label": "Maigatari",
+     "sortOrder": 200,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI021",
+     "label": "Malam Madori",
+     "sortOrder": 210,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI022",
+     "label": "Miga",
+     "sortOrder": 220,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI023",
+     "label": "Ringim",
+     "sortOrder": 230,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI024",
+     "label": "Roni",
+     "sortOrder": 240,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI025",
+     "label": "Sule Tankarkar",
+     "sortOrder": 250,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI026",
+     "label": "Taura",
+     "sortOrder": 260,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "JI027",
+     "label": "Yankwashi",
+     "sortOrder": 270,
+     "parent": "NG-JI"
+    },
+    {
+     "code": "KD001",
+     "label": "Birnin Gwari",
+     "sortOrder": 10,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD002",
+     "label": "Chikun",
+     "sortOrder": 20,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD003",
+     "label": "Giwa",
+     "sortOrder": 30,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD004",
+     "label": "Igabi",
+     "sortOrder": 40,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD005",
+     "label": "Ikara",
+     "sortOrder": 50,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD006",
+     "label": "Jaba",
+     "sortOrder": 60,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD007",
+     "label": "Jema'a",
+     "sortOrder": 70,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD008",
+     "label": "Kachia",
+     "sortOrder": 80,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD009",
+     "label": "Kaduna North",
+     "sortOrder": 90,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD010",
+     "label": "Kaduna South",
+     "sortOrder": 100,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD011",
+     "label": "Kagarko",
+     "sortOrder": 110,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD012",
+     "label": "Kajuru",
+     "sortOrder": 120,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD013",
+     "label": "Kaura",
+     "sortOrder": 130,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD014",
+     "label": "kauru",
+     "sortOrder": 140,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD015",
+     "label": "Kubau",
+     "sortOrder": 150,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD016",
+     "label": "Kudan",
+     "sortOrder": 160,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD017",
+     "label": "Lere",
+     "sortOrder": 170,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD018",
+     "label": "Makarfi",
+     "sortOrder": 180,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD019",
+     "label": "Sabon Gari",
+     "sortOrder": 190,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD020",
+     "label": "Sanga",
+     "sortOrder": 200,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD021",
+     "label": "Soba",
+     "sortOrder": 210,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD022",
+     "label": "Zangon Kataf",
+     "sortOrder": 220,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KD023",
+     "label": "Zaria",
+     "sortOrder": 230,
+     "parent": "NG-KD"
+    },
+    {
+     "code": "KN001",
+     "label": "Ajingi",
+     "sortOrder": 10,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN002",
+     "label": "Albasu",
+     "sortOrder": 20,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN003",
+     "label": "Bagwai",
+     "sortOrder": 30,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN004",
+     "label": "Bebeji",
+     "sortOrder": 40,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN005",
+     "label": "Bichi",
+     "sortOrder": 50,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN006",
+     "label": "Bunkure",
+     "sortOrder": 60,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN007",
+     "label": "Dala",
+     "sortOrder": 70,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN008",
+     "label": "Dambatta",
+     "sortOrder": 80,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN009",
+     "label": "Dawakin Kudu",
+     "sortOrder": 90,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN010",
+     "label": "Dawakin Tofa",
+     "sortOrder": 100,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN011",
+     "label": "Doguwa",
+     "sortOrder": 110,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN012",
+     "label": "Fagge",
+     "sortOrder": 120,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN013",
+     "label": "Gabasawa",
+     "sortOrder": 130,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN014",
+     "label": "Garko",
+     "sortOrder": 140,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN015",
+     "label": "Garum Mallam",
+     "sortOrder": 150,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN016",
+     "label": "Gaya",
+     "sortOrder": 160,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN017",
+     "label": "Gezawa",
+     "sortOrder": 170,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN018",
+     "label": "Gwale",
+     "sortOrder": 180,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN019",
+     "label": "Gwarzo",
+     "sortOrder": 190,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN020",
+     "label": "Kabo",
+     "sortOrder": 200,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN021",
+     "label": "Kano Municipal",
+     "sortOrder": 210,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN022",
+     "label": "Karaye",
+     "sortOrder": 220,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN023",
+     "label": "Kibiya",
+     "sortOrder": 230,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN024",
+     "label": "Kiru",
+     "sortOrder": 240,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN025",
+     "label": "Kumbotso",
+     "sortOrder": 250,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN026",
+     "label": "Kunchi",
+     "sortOrder": 260,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN027",
+     "label": "Kura",
+     "sortOrder": 270,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN028",
+     "label": "Madobi",
+     "sortOrder": 280,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN029",
+     "label": "Makoda",
+     "sortOrder": 290,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN030",
+     "label": "Minjibir",
+     "sortOrder": 300,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN031",
+     "label": "Nassarawa, Kano",
+     "sortOrder": 310,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN032",
+     "label": "Rano",
+     "sortOrder": 320,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN033",
+     "label": "Rimin Gado",
+     "sortOrder": 330,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN034",
+     "label": "Rogo",
+     "sortOrder": 340,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN035",
+     "label": "Shanono",
+     "sortOrder": 350,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN036",
+     "label": "Sumaila",
+     "sortOrder": 360,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN037",
+     "label": "Takai",
+     "sortOrder": 370,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN038",
+     "label": "Tarauni",
+     "sortOrder": 380,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN039",
+     "label": "Tofa",
+     "sortOrder": 390,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN040",
+     "label": "Tsanyawa",
+     "sortOrder": 400,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN041",
+     "label": "Tudun Wada",
+     "sortOrder": 410,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN042",
+     "label": "Ungongo",
+     "sortOrder": 420,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN043",
+     "label": "Warawa",
+     "sortOrder": 430,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KN044",
+     "label": "Wudil",
+     "sortOrder": 440,
+     "parent": "NG-KN"
+    },
+    {
+     "code": "KT001",
+     "label": "Bakori",
+     "sortOrder": 10,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT002",
+     "label": "Batagarawa",
+     "sortOrder": 20,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT003",
+     "label": "Batsari",
+     "sortOrder": 30,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT004",
+     "label": "Baure",
+     "sortOrder": 40,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT005",
+     "label": "Bindawa",
+     "sortOrder": 50,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT006",
+     "label": "Charanchi",
+     "sortOrder": 60,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT007",
+     "label": "Dan Musa",
+     "sortOrder": 70,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT008",
+     "label": "Dandume",
+     "sortOrder": 80,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT009",
+     "label": "Danja",
+     "sortOrder": 90,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT010",
+     "label": "Daura",
+     "sortOrder": 100,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT011",
+     "label": "Dutsi",
+     "sortOrder": 110,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT012",
+     "label": "Dutsin Ma",
+     "sortOrder": 120,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT013",
+     "label": "Faskari",
+     "sortOrder": 130,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT014",
+     "label": "Funtua",
+     "sortOrder": 140,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT015",
+     "label": "Ingawa",
+     "sortOrder": 150,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT016",
+     "label": "Jibia",
+     "sortOrder": 160,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT017",
+     "label": "Kafur",
+     "sortOrder": 170,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT018",
+     "label": "Kaita",
+     "sortOrder": 180,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT019",
+     "label": "Kankara",
+     "sortOrder": 190,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT020",
+     "label": "Kankia",
+     "sortOrder": 200,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT021",
+     "label": "Katsina",
+     "sortOrder": 210,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT022",
+     "label": "Kurfi",
+     "sortOrder": 220,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT023",
+     "label": "Kusada",
+     "sortOrder": 230,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT024",
+     "label": "Mai'adua",
+     "sortOrder": 240,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT025",
+     "label": "Malumfashi",
+     "sortOrder": 250,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT026",
+     "label": "Mani",
+     "sortOrder": 260,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT027",
+     "label": "Mashi",
+     "sortOrder": 270,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT028",
+     "label": "Matazu",
+     "sortOrder": 280,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT029",
+     "label": "Musawa",
+     "sortOrder": 290,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT030",
+     "label": "Rimi",
+     "sortOrder": 300,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT031",
+     "label": "Sabuwa",
+     "sortOrder": 310,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT032",
+     "label": "Safana",
+     "sortOrder": 320,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT033",
+     "label": "Sandamu",
+     "sortOrder": 330,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KT034",
+     "label": "Zango",
+     "sortOrder": 340,
+     "parent": "NG-KT"
+    },
+    {
+     "code": "KB001",
+     "label": "Aleiro",
+     "sortOrder": 10,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB002",
+     "label": "Arewa Dandi",
+     "sortOrder": 20,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB003",
+     "label": "Argungu",
+     "sortOrder": 30,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB004",
+     "label": "Augie",
+     "sortOrder": 40,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB005",
+     "label": "Bagudo",
+     "sortOrder": 50,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB006",
+     "label": "Birnin Kebbi",
+     "sortOrder": 60,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB007",
+     "label": "Bunza",
+     "sortOrder": 70,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB008",
+     "label": "Dandi",
+     "sortOrder": 80,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB009",
+     "label": "Fakai",
+     "sortOrder": 90,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB010",
+     "label": "Gwandu",
+     "sortOrder": 100,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB011",
+     "label": "Jega",
+     "sortOrder": 110,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB012",
+     "label": "Kalgo",
+     "sortOrder": 120,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB013",
+     "label": "Koko/Besse",
+     "sortOrder": 130,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB014",
+     "label": "Maiyama",
+     "sortOrder": 140,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB015",
+     "label": "Ngaski",
+     "sortOrder": 150,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB016",
+     "label": "Sakaba",
+     "sortOrder": 160,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB017",
+     "label": "Shanga",
+     "sortOrder": 170,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB018",
+     "label": "Suru (Zuru)",
+     "sortOrder": 180,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB019",
+     "label": "Wasagu/Danko",
+     "sortOrder": 190,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB020",
+     "label": "Yauri",
+     "sortOrder": 200,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KB021",
+     "label": "Zuru",
+     "sortOrder": 210,
+     "parent": "NG-KE"
+    },
+    {
+     "code": "KG001",
+     "label": "Adavi",
+     "sortOrder": 10,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG002",
+     "label": "Ajaokuta",
+     "sortOrder": 20,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG003",
+     "label": "Ankpa",
+     "sortOrder": 30,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG004",
+     "label": "Bassa",
+     "sortOrder": 40,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG005",
+     "label": "Dekina",
+     "sortOrder": 50,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG006",
+     "label": "Ibaji",
+     "sortOrder": 60,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG007",
+     "label": "Idah",
+     "sortOrder": 70,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG008",
+     "label": "Igalamela-Odolu",
+     "sortOrder": 80,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG009",
+     "label": "Ijumu",
+     "sortOrder": 90,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG010",
+     "label": "Kabba/Bunu",
+     "sortOrder": 100,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG011",
+     "label": "Kogi",
+     "sortOrder": 110,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG012",
+     "label": "Lokoja",
+     "sortOrder": 120,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG013",
+     "label": "Mopa-Muro",
+     "sortOrder": 130,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG014",
+     "label": "Ofu",
+     "sortOrder": 140,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG015",
+     "label": "Ogori/Magongo",
+     "sortOrder": 150,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG016",
+     "label": "Okehi",
+     "sortOrder": 160,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG017",
+     "label": "Okene",
+     "sortOrder": 170,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG018",
+     "label": "Olamaboro",
+     "sortOrder": 180,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG019",
+     "label": "Omala",
+     "sortOrder": 190,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG020",
+     "label": "Yagba East",
+     "sortOrder": 200,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KG021",
+     "label": "Yagba West",
+     "sortOrder": 210,
+     "parent": "NG-KO"
+    },
+    {
+     "code": "KW001",
+     "label": "Asa",
+     "sortOrder": 10,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW002",
+     "label": "Baruten",
+     "sortOrder": 20,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW003",
+     "label": "Edu",
+     "sortOrder": 30,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW004",
+     "label": "Ekiti",
+     "sortOrder": 40,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW005",
+     "label": "Ifelodun, Kwara",
+     "sortOrder": 50,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW006",
+     "label": "Ilorin East",
+     "sortOrder": 60,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW007",
+     "label": "Ilorin South",
+     "sortOrder": 70,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW008",
+     "label": "Ilorin West",
+     "sortOrder": 80,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW009",
+     "label": "Irepodun, Kwara",
+     "sortOrder": 90,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW010",
+     "label": "Isin",
+     "sortOrder": 100,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW011",
+     "label": "Kaiama",
+     "sortOrder": 110,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW012",
+     "label": "Moro",
+     "sortOrder": 120,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW013",
+     "label": "Offa",
+     "sortOrder": 130,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW014",
+     "label": "Oke Ero",
+     "sortOrder": 140,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW015",
+     "label": "Oyun",
+     "sortOrder": 150,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "KW016",
+     "label": "Pategi",
+     "sortOrder": 160,
+     "parent": "NG-KW"
+    },
+    {
+     "code": "LA012",
+     "label": "Agege",
+     "sortOrder": 120,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA007",
+     "label": "Ajeromi/Ifelodun",
+     "sortOrder": 70,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA011",
+     "label": "Alimosho",
+     "sortOrder": 110,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA005",
+     "label": "Amuwo Odofin",
+     "sortOrder": 50,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA006",
+     "label": "Apapa",
+     "sortOrder": 60,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA008",
+     "label": "Badagry",
+     "sortOrder": 80,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA001",
+     "label": "Epe",
+     "sortOrder": 10,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA003",
+     "label": "Eti Osa",
+     "sortOrder": 30,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA002",
+     "label": "Ibeju Lekki",
+     "sortOrder": 20,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA013",
+     "label": "Ifako/Ijaye",
+     "sortOrder": 130,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA015",
+     "label": "Ikeja",
+     "sortOrder": 150,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA019",
+     "label": "Ikorodu",
+     "sortOrder": 190,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA020",
+     "label": "Kosofe",
+     "sortOrder": 200,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA004",
+     "label": "Lagos Island",
+     "sortOrder": 40,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA018",
+     "label": "Lagos Mainland",
+     "sortOrder": 180,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA014",
+     "label": "Mushin",
+     "sortOrder": 140,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA009",
+     "label": "Ojo",
+     "sortOrder": 90,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA010",
+     "label": "Oshodi/Isolo",
+     "sortOrder": 100,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA017",
+     "label": "Shomolu",
+     "sortOrder": 170,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "LA016",
+     "label": "Surulere",
+     "sortOrder": 160,
+     "parent": "NG-LA"
+    },
+    {
+     "code": "NA001",
+     "label": "Akwanga",
+     "sortOrder": 10,
+     "parent": "NG-NA"
+    },
+    {
+     "code": "NA012",
+     "label": "Awe",
+     "sortOrder": 120,
+     "parent": "NG-NA"
+    },
+    {
+     "code": "NA007",
+     "label": "Doma",
+     "sortOrder": 70,
+     "parent": "NG-NA"
+    },
+    {
+     "code": "NA004",
+     "label": "Karu",
+     "sortOrder": 40,
+     "parent": "NG-NA"
+    },
+    {
+     "code": "NA011",
+     "label": "Keana",
+     "sortOrder": 110,
+     "parent": "NG-NA"
+    },
+    {
+     "code": "NA005",
+     "label": "Keffi",
+     "sortOrder": 50,
+     "parent": "NG-NA"
+    },
+    {
+     "code": "NA006",
+     "label": "Kokona",
+     "sortOrder": 60,
+     "parent": "NG-NA"
+    },
+    {
+     "code": "NA008",
+     "label": "Lafia",
+     "sortOrder": 80,
+     "parent": "NG-NA"
+    },
+    {
+     "code": "NA009",
+     "label": "Nassarawa",
+     "sortOrder": 90,
+     "parent": "NG-NA"
+    },
+    {
+     "code": "NA002",
+     "label": "Nassarawa Egon",
+     "sortOrder": 20,
+     "parent": "NG-NA"
+    },
+    {
+     "code": "NA013",
+     "label": "Obi",
+     "sortOrder": 130,
+     "parent": "NG-NA"
+    },
+    {
+     "code": "NA010",
+     "label": "Toto",
+     "sortOrder": 100,
+     "parent": "NG-NA"
+    },
+    {
+     "code": "NA003",
+     "label": "Wamba",
+     "sortOrder": 30,
+     "parent": "NG-NA"
+    },
+    {
+     "code": "NG001",
+     "label": "Agaie",
+     "sortOrder": 10,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG002",
+     "label": "Agwara",
+     "sortOrder": 20,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG003",
+     "label": "Bida",
+     "sortOrder": 30,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG004",
+     "label": "Borgu",
+     "sortOrder": 40,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG005",
+     "label": "Bosso",
+     "sortOrder": 50,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG006",
+     "label": "Chanchaga",
+     "sortOrder": 60,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG007",
+     "label": "Edati",
+     "sortOrder": 70,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG008",
+     "label": "Gbako",
+     "sortOrder": 80,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG009",
+     "label": "Gurara",
+     "sortOrder": 90,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG010",
+     "label": "Katcha",
+     "sortOrder": 100,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG011",
+     "label": "Kontagora",
+     "sortOrder": 110,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG012",
+     "label": "Lapai",
+     "sortOrder": 120,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG013",
+     "label": "Lavun",
+     "sortOrder": 130,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG014",
+     "label": "Magama",
+     "sortOrder": 140,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG015",
+     "label": "Mairiga",
+     "sortOrder": 150,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG016",
+     "label": "Mashegu",
+     "sortOrder": 160,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG017",
+     "label": "Mokwa",
+     "sortOrder": 170,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG018",
+     "label": "Muya",
+     "sortOrder": 180,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG019",
+     "label": "Paikoro",
+     "sortOrder": 190,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG020",
+     "label": "Rafi",
+     "sortOrder": 200,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG021",
+     "label": "Rijau",
+     "sortOrder": 210,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG022",
+     "label": "Shiroro",
+     "sortOrder": 220,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG023",
+     "label": "Suleja",
+     "sortOrder": 230,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG024",
+     "label": "Tafa",
+     "sortOrder": 240,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "NG025",
+     "label": "Wushishi",
+     "sortOrder": 250,
+     "parent": "NG-NI"
+    },
+    {
+     "code": "OG001",
+     "label": "Imeko Afon",
+     "sortOrder": 10,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG002",
+     "label": "Abeokuta South",
+     "sortOrder": 20,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG003",
+     "label": "Abeokuta North",
+     "sortOrder": 30,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG004",
+     "label": "Egbado North",
+     "sortOrder": 40,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG005",
+     "label": "Egbado South",
+     "sortOrder": 50,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG006",
+     "label": "Ikenne",
+     "sortOrder": 60,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG007",
+     "label": "Shagamu",
+     "sortOrder": 70,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG008",
+     "label": "Ipokia",
+     "sortOrder": 80,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG009",
+     "label": "Ado Odo/Otta",
+     "sortOrder": 90,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG010",
+     "label": "Ewekoro",
+     "sortOrder": 100,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG011",
+     "label": "Ifo",
+     "sortOrder": 110,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG012",
+     "label": "Odeda",
+     "sortOrder": 120,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG013",
+     "label": "Obafemi Owode",
+     "sortOrder": 130,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG014",
+     "label": "Ogun waterside",
+     "sortOrder": 140,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG015",
+     "label": "Ijebu East",
+     "sortOrder": 150,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG016",
+     "label": "Ijebu ode",
+     "sortOrder": 160,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG017",
+     "label": "Remo North",
+     "sortOrder": 170,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG018",
+     "label": "Ijebu North",
+     "sortOrder": 180,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG019",
+     "label": "Ijebu North East",
+     "sortOrder": 190,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OG020",
+     "label": "Odogbolu",
+     "sortOrder": 200,
+     "parent": "NG-OG"
+    },
+    {
+     "code": "OD008",
+     "label": "Akoko North East",
+     "sortOrder": 80,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD007",
+     "label": "Akoko North West",
+     "sortOrder": 70,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD009",
+     "label": "Akoko South East",
+     "sortOrder": 90,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD010",
+     "label": "Akoko South West",
+     "sortOrder": 100,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD003",
+     "label": "Akure North",
+     "sortOrder": 30,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD004",
+     "label": "Akure South",
+     "sortOrder": 40,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD015",
+     "label": "Ese Odo",
+     "sortOrder": 150,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD011",
+     "label": "Idanre",
+     "sortOrder": 110,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD001",
+     "label": "Ifedore",
+     "sortOrder": 10,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD016",
+     "label": "Ilaje",
+     "sortOrder": 160,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD002",
+     "label": "Ile Oluji/Okeigbo",
+     "sortOrder": 20,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD018",
+     "label": "Irele",
+     "sortOrder": 180,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD014",
+     "label": "Odigbo",
+     "sortOrder": 140,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD017",
+     "label": "Okitipupa",
+     "sortOrder": 170,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD012",
+     "label": "Ondo East",
+     "sortOrder": 120,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD013",
+     "label": "Ondo West",
+     "sortOrder": 130,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD005",
+     "label": "Ose",
+     "sortOrder": 50,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OD006",
+     "label": "Owo",
+     "sortOrder": 60,
+     "parent": "NG-ON"
+    },
+    {
+     "code": "OS001",
+     "label": "Aiyedaade",
+     "sortOrder": 10,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS002",
+     "label": "Aiyedire",
+     "sortOrder": 20,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS003",
+     "label": "Atakunmosa East",
+     "sortOrder": 30,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS004",
+     "label": "Atakunmosa West",
+     "sortOrder": 40,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS005",
+     "label": "Boluwaduro",
+     "sortOrder": 50,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS006",
+     "label": "Boripe",
+     "sortOrder": 60,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS007",
+     "label": "Ede North",
+     "sortOrder": 70,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS008",
+     "label": "Ede South",
+     "sortOrder": 80,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS009",
+     "label": "Egbedore",
+     "sortOrder": 90,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS010",
+     "label": "Ejigbo",
+     "sortOrder": 100,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS011",
+     "label": "Ife Central",
+     "sortOrder": 110,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS012",
+     "label": "Ife East",
+     "sortOrder": 120,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS013",
+     "label": "Ife North",
+     "sortOrder": 130,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS014",
+     "label": "Ife South",
+     "sortOrder": 140,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS015",
+     "label": "Ifedayo",
+     "sortOrder": 150,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS016",
+     "label": "Ifelodun",
+     "sortOrder": 160,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS017",
+     "label": "Ila",
+     "sortOrder": 170,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS018",
+     "label": "Ilesha East",
+     "sortOrder": 180,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS019",
+     "label": "Ilesha West",
+     "sortOrder": 190,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS020",
+     "label": "Irepodun",
+     "sortOrder": 200,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS021",
+     "label": "Irewole",
+     "sortOrder": 210,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS022",
+     "label": "Isokan",
+     "sortOrder": 220,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS023",
+     "label": "Iwo",
+     "sortOrder": 230,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS024",
+     "label": "Obokun",
+     "sortOrder": 240,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS025",
+     "label": "Odo Otin",
+     "sortOrder": 250,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS026",
+     "label": "Ola oluwa",
+     "sortOrder": 260,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS027",
+     "label": "Olorunda",
+     "sortOrder": 270,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS028",
+     "label": "Oriade",
+     "sortOrder": 280,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS029",
+     "label": "Orolu",
+     "sortOrder": 290,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OS030",
+     "label": "Osogbo",
+     "sortOrder": 300,
+     "parent": "NG-OS"
+    },
+    {
+     "code": "OY005",
+     "label": "Afijio",
+     "sortOrder": 50,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY006",
+     "label": "Akinyele",
+     "sortOrder": 60,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY020",
+     "label": "Atiba",
+     "sortOrder": 200,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY015",
+     "label": "Atisbo",
+     "sortOrder": 150,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY007",
+     "label": "Egbeda",
+     "sortOrder": 70,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY001",
+     "label": "Ibadan North East",
+     "sortOrder": 10,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY003",
+     "label": "Ibadan South East",
+     "sortOrder": 30,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY002",
+     "label": "Ibadan South West",
+     "sortOrder": 20,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY026",
+     "label": "Ibarapa Central",
+     "sortOrder": 260,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY027",
+     "label": "Ibarapa East",
+     "sortOrder": 270,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY028",
+     "label": "Ibarapa North",
+     "sortOrder": 280,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY004",
+     "label": "Ido",
+     "sortOrder": 40,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY016",
+     "label": "Irepo",
+     "sortOrder": 160,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY029",
+     "label": "Iseyin",
+     "sortOrder": 290,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY023",
+     "label": "Itesiwaju",
+     "sortOrder": 230,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY021",
+     "label": "Iwajowa",
+     "sortOrder": 210,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY022",
+     "label": "Kajola",
+     "sortOrder": 220,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY010",
+     "label": "Lagelu",
+     "sortOrder": 100,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY013",
+     "label": "Ogbomosho North",
+     "sortOrder": 130,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY014",
+     "label": "Ogbomosho South",
+     "sortOrder": 140,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY011",
+     "label": "Ogo Oluwa",
+     "sortOrder": 110,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY025",
+     "label": "Olorunsogo",
+     "sortOrder": 250,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY008",
+     "label": "Oluyole",
+     "sortOrder": 80,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY009",
+     "label": "Ona ara",
+     "sortOrder": 90,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY017",
+     "label": "Orelope",
+     "sortOrder": 170,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY024",
+     "label": "Ori Ire",
+     "sortOrder": 240,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY030",
+     "label": "Oyo East",
+     "sortOrder": 300,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY031",
+     "label": "Oyo West",
+     "sortOrder": 310,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY019",
+     "label": "Saki East",
+     "sortOrder": 190,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY018",
+     "label": "Saki West",
+     "sortOrder": 180,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY012",
+     "label": "Surulere",
+     "sortOrder": 120,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "OY032",
+     "label": "Ibadan North West",
+     "sortOrder": 320,
+     "parent": "NG-OY"
+    },
+    {
+     "code": "PL001",
+     "label": "Mangu",
+     "sortOrder": 10,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL002",
+     "label": "Qua'an Pan",
+     "sortOrder": 20,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL003",
+     "label": "Bokkos",
+     "sortOrder": 30,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL004",
+     "label": "Riyom",
+     "sortOrder": 40,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL005",
+     "label": "Barkin Ladi",
+     "sortOrder": 50,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL006",
+     "label": "Pankshin",
+     "sortOrder": 60,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL007",
+     "label": "Kanam",
+     "sortOrder": 70,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL008",
+     "label": "Kanke",
+     "sortOrder": 80,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL009",
+     "label": "Jos North",
+     "sortOrder": 90,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL010",
+     "label": "Jos South",
+     "sortOrder": 100,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL011",
+     "label": "Jos East",
+     "sortOrder": 110,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL012",
+     "label": "Bassa",
+     "sortOrder": 120,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL013",
+     "label": "Mikang",
+     "sortOrder": 130,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL014",
+     "label": "Shendam",
+     "sortOrder": 140,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL015",
+     "label": "Langtang North",
+     "sortOrder": 150,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL016",
+     "label": "Langtang South",
+     "sortOrder": 160,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "PL017",
+     "label": "Wase",
+     "sortOrder": 170,
+     "parent": "NG-PL"
+    },
+    {
+     "code": "RV001",
+     "label": "Abua/Odual",
+     "sortOrder": 10,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV002",
+     "label": "Ahoada East",
+     "sortOrder": 20,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV003",
+     "label": "Ahoada West",
+     "sortOrder": 30,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV004",
+     "label": "Akuku Toru",
+     "sortOrder": 40,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV005",
+     "label": "Andoni",
+     "sortOrder": 50,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV006",
+     "label": "Asari-Toru",
+     "sortOrder": 60,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV007",
+     "label": "Bonny",
+     "sortOrder": 70,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV008",
+     "label": "Degema",
+     "sortOrder": 80,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV009",
+     "label": "Eleme",
+     "sortOrder": 90,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV010",
+     "label": "Emuoha",
+     "sortOrder": 100,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV011",
+     "label": "Etche",
+     "sortOrder": 110,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV012",
+     "label": "Gokana",
+     "sortOrder": 120,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV013",
+     "label": "Ikwerre",
+     "sortOrder": 130,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV014",
+     "label": "Khana",
+     "sortOrder": 140,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV015",
+     "label": "Obio/Akpor",
+     "sortOrder": 150,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV016",
+     "label": "Ogba/Egbema/Ndoni",
+     "sortOrder": 160,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV017",
+     "label": "Ogu Bolo",
+     "sortOrder": 170,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV018",
+     "label": "Okrika",
+     "sortOrder": 180,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV019",
+     "label": "Omumma",
+     "sortOrder": 190,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV020",
+     "label": "Opobo/Nkoro",
+     "sortOrder": 200,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV021",
+     "label": "Oyigbo",
+     "sortOrder": 210,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV022",
+     "label": "Port Harcourt",
+     "sortOrder": 220,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "RV023",
+     "label": "Tai",
+     "sortOrder": 230,
+     "parent": "NG-RI"
+    },
+    {
+     "code": "SK001",
+     "label": "Binji",
+     "sortOrder": 10,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK002",
+     "label": "Bodinga",
+     "sortOrder": 20,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK003",
+     "label": "Dange-Shuni",
+     "sortOrder": 30,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK004",
+     "label": "Gada",
+     "sortOrder": 40,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK005",
+     "label": "Goronyo",
+     "sortOrder": 50,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK006",
+     "label": "Gudu",
+     "sortOrder": 60,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK007",
+     "label": "Gwadabawa",
+     "sortOrder": 70,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK008",
+     "label": "Illela",
+     "sortOrder": 80,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK009",
+     "label": "Isa",
+     "sortOrder": 90,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK010",
+     "label": "Kebbe",
+     "sortOrder": 100,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK011",
+     "label": "Kware",
+     "sortOrder": 110,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK012",
+     "label": "Rabah",
+     "sortOrder": 120,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK013",
+     "label": "Sabon Birni",
+     "sortOrder": 130,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK014",
+     "label": "Shagari",
+     "sortOrder": 140,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK015",
+     "label": "Silame",
+     "sortOrder": 150,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK016",
+     "label": "Sokoto North",
+     "sortOrder": 160,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK017",
+     "label": "Sokoto South",
+     "sortOrder": 170,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK018",
+     "label": "Tambuwal",
+     "sortOrder": 180,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK019",
+     "label": "Tangaza",
+     "sortOrder": 190,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK020",
+     "label": "Tureta",
+     "sortOrder": 200,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK021",
+     "label": "Wamako",
+     "sortOrder": 210,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK022",
+     "label": "Wurno",
+     "sortOrder": 220,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "SK023",
+     "label": "Yabo",
+     "sortOrder": 230,
+     "parent": "NG-SO"
+    },
+    {
+     "code": "TR001",
+     "label": "Ardo-Kola",
+     "sortOrder": 10,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR002",
+     "label": "Bali",
+     "sortOrder": 20,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR003",
+     "label": "Donga",
+     "sortOrder": 30,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR004",
+     "label": "Gashaka",
+     "sortOrder": 40,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR005",
+     "label": "Gassol",
+     "sortOrder": 50,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR006",
+     "label": "Ibi",
+     "sortOrder": 60,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR007",
+     "label": "Jalingo",
+     "sortOrder": 70,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR008",
+     "label": "Karim Lamido",
+     "sortOrder": 80,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR009",
+     "label": "Kurmi",
+     "sortOrder": 90,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR010",
+     "label": "Lau",
+     "sortOrder": 100,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR011",
+     "label": "Sardauna",
+     "sortOrder": 110,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR012",
+     "label": "Takum",
+     "sortOrder": 120,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR013",
+     "label": "Ussa",
+     "sortOrder": 130,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR014",
+     "label": "Wukari",
+     "sortOrder": 140,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR015",
+     "label": "Yorro",
+     "sortOrder": 150,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "TR016",
+     "label": "Zing",
+     "sortOrder": 160,
+     "parent": "NG-TA"
+    },
+    {
+     "code": "YB001",
+     "label": "Barde",
+     "sortOrder": 10,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB002",
+     "label": "Bursari",
+     "sortOrder": 20,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB003",
+     "label": "Damaturu",
+     "sortOrder": 30,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB004",
+     "label": "Fika",
+     "sortOrder": 40,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB005",
+     "label": "Fune",
+     "sortOrder": 50,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB006",
+     "label": "Geidam",
+     "sortOrder": 60,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB007",
+     "label": "Gujba",
+     "sortOrder": 70,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB008",
+     "label": "Gulani",
+     "sortOrder": 80,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB009",
+     "label": "Jakusko",
+     "sortOrder": 90,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB010",
+     "label": "Karasuwa",
+     "sortOrder": 100,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB011",
+     "label": "Machina",
+     "sortOrder": 110,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB012",
+     "label": "Nangere",
+     "sortOrder": 120,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB013",
+     "label": "Nguru",
+     "sortOrder": 130,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB014",
+     "label": "Potiskum",
+     "sortOrder": 140,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB015",
+     "label": "Tarmuwa",
+     "sortOrder": 150,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB016",
+     "label": "Yunusari",
+     "sortOrder": 160,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "YB017",
+     "label": "Yusufari",
+     "sortOrder": 170,
+     "parent": "NG-YO"
+    },
+    {
+     "code": "ZM001",
+     "label": "Anka",
+     "sortOrder": 10,
+     "parent": "NG-ZA"
+    },
+    {
+     "code": "ZM002",
+     "label": "Bakura",
+     "sortOrder": 20,
+     "parent": "NG-ZA"
+    },
+    {
+     "code": "ZM003",
+     "label": "Birnin Magaji/Kiyaw",
+     "sortOrder": 30,
+     "parent": "NG-ZA"
+    },
+    {
+     "code": "ZM004",
+     "label": "Bukkuyum",
+     "sortOrder": 40,
+     "parent": "NG-ZA"
+    },
+    {
+     "code": "ZM005",
+     "label": "Bungudu",
+     "sortOrder": 50,
+     "parent": "NG-ZA"
+    },
+    {
+     "code": "ZM006",
+     "label": "Gummi",
+     "sortOrder": 60,
+     "parent": "NG-ZA"
+    },
+    {
+     "code": "ZM007",
+     "label": "Gusau",
+     "sortOrder": 70,
+     "parent": "NG-ZA"
+    },
+    {
+     "code": "ZM008",
+     "label": "Kaura Namoda",
+     "sortOrder": 80,
+     "parent": "NG-ZA"
+    },
+    {
+     "code": "ZM009",
+     "label": "Maradun",
+     "sortOrder": 90,
+     "parent": "NG-ZA"
+    },
+    {
+     "code": "ZM010",
+     "label": "Maru",
+     "sortOrder": 100,
+     "parent": "NG-ZA"
+    },
+    {
+     "code": "ZM011",
+     "label": "Shinkafi",
+     "sortOrder": 110,
+     "parent": "NG-ZA"
+    },
+    {
+     "code": "ZM012",
+     "label": "Talata Mafara",
+     "sortOrder": 120,
+     "parent": "NG-ZA"
+    },
+    {
+     "code": "ZM013",
+     "label": "Tsafe",
+     "sortOrder": 130,
+     "parent": "NG-ZA"
+    },
+    {
+     "code": "ZM014",
+     "label": "Zurmi",
+     "sortOrder": 140,
+     "parent": "NG-ZA"
+    }
+   ]
+  },
+  {
+   "code": "crms-loan-type",
+   "name": "CRMS credit types",
+   "description": "CBN CRMS loan / credit type codes reported for every facility.",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [],
+   "values": [
+    {
+     "code": "40030",
+     "label": "Personal Loan",
+     "sortOrder": 10
+    },
+    {
+     "code": "40031",
+     "label": "Cash backed & asset backed Loans",
+     "sortOrder": 20
+    },
+    {
+     "code": "40032",
+     "label": "Advance Payment Guarantee/Bid Bond/Performance Bond/Bank Gttee",
+     "sortOrder": 30
+    },
+    {
+     "code": "40033",
+     "label": "Cheque Discounting/Drawing Against Uncleared Cheques",
+     "sortOrder": 40
+    },
+    {
+     "code": "40034",
+     "label": "Credit Card",
+     "sortOrder": 50
+    },
+    {
+     "code": "40035",
+     "label": "Export Finance",
+     "sortOrder": 60
+    },
+    {
+     "code": "40036",
+     "label": "Import Finance Facility (IFF)",
+     "sortOrder": 70
+    },
+    {
+     "code": "40037",
+     "label": "Indemnity",
+     "sortOrder": 80
+    },
+    {
+     "code": "40038",
+     "label": "Invoice Discounting/LPO Finance",
+     "sortOrder": 90
+    },
+    {
+     "code": "40039",
+     "label": "Mortgage Loan",
+     "sortOrder": 100
+    },
+    {
+     "code": "40040",
+     "label": "Leases (Operating, Finance, Wet, Equipment etc etc)",
+     "sortOrder": 110
+    },
+    {
+     "code": "40041",
+     "label": "Overdraft & Working Capital",
+     "sortOrder": 120
+    },
+    {
+     "code": "40042",
+     "label": "Project/Contract Finance",
+     "sortOrder": 130
+    },
+    {
+     "code": "40043",
+     "label": "Share Purchase Loan",
+     "sortOrder": 140
+    },
+    {
+     "code": "40044",
+     "label": "Term Loan",
+     "sortOrder": 150
+    },
+    {
+     "code": "40045",
+     "label": "Asset/Stock Financing",
+     "sortOrder": 160
+    },
+    {
+     "code": "40046",
+     "label": "Foreign Currency Loan",
+     "sortOrder": 170
+    },
+    {
+     "code": "40047",
+     "label": "Bankers Acceptance/Commercial Paper (NOT FOR SYNDICATION)",
+     "sortOrder": 180
+    }
+   ]
+  },
+  {
+   "code": "crms-nib-product",
+   "name": "CRMS non-interest products",
+   "description": "Non-interest (Islamic) credit products of the NIB code book, with the conventional CRMS credit type each is reported against.",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [
+    {
+     "key": "loanType",
+     "label": "CRMS credit type",
+     "type": "Text",
+     "required": false,
+     "description": "Code of the associated CRMS credit type (crms-loan-type); empty when the product is an investment security."
+    },
+    {
+     "key": "associatedType",
+     "label": "Associated type (as published)",
+     "type": "Text",
+     "required": false,
+     "description": null
+    }
+   ],
+   "values": [
+    {
+     "code": "40050",
+     "label": "Musharakah",
+     "sortOrder": 10,
+     "attributes": {
+      "associatedType": "Investment Securities"
+     }
+    },
+    {
+     "code": "40051",
+     "label": "Mudarabah",
+     "sortOrder": 20,
+     "attributes": {
+      "associatedType": "Investment Securities"
+     }
+    },
+    {
+     "code": "40052",
+     "label": "Ijarah (Leases)",
+     "sortOrder": 30,
+     "attributes": {
+      "loanType": "40040",
+      "associatedType": "Leases (Operating, Finance, Wet, Equipment etc etc)"
+     }
+    },
+    {
+     "code": "40053",
+     "label": "Ijarah (Asset)",
+     "sortOrder": 40,
+     "attributes": {
+      "loanType": "40045",
+      "associatedType": "Asset/Stock Financing"
+     }
+    },
+    {
+     "code": "40054",
+     "label": "Sukuk",
+     "sortOrder": 50,
+     "attributes": {
+      "associatedType": "Investment Securities"
+     }
+    },
+    {
+     "code": "40055",
+     "label": "Murabaha",
+     "sortOrder": 60,
+     "attributes": {
+      "loanType": "40030",
+      "associatedType": "Personal Loan"
+     }
+    },
+    {
+     "code": "40056",
+     "label": "Salam",
+     "sortOrder": 70,
+     "attributes": {
+      "loanType": "40044",
+      "associatedType": "Term Loan"
+     }
+    },
+    {
+     "code": "40057",
+     "label": "Istisna",
+     "sortOrder": 80,
+     "attributes": {
+      "loanType": "40042",
+      "associatedType": "Project/Contract Finance"
+     }
+    },
+    {
+     "code": "40058",
+     "label": "QARD",
+     "sortOrder": 90,
+     "attributes": {
+      "loanType": "40030",
+      "associatedType": "Personal Loan"
+     }
+    }
+   ]
+  },
+  {
+   "code": "crms-business-line",
+   "name": "CRMS business lines",
+   "description": "CBN classification of facilities by business line (sector).",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [],
+   "values": [
+    {
+     "code": "40100",
+     "label": "AGRICULTURE",
+     "sortOrder": 10
+    },
+    {
+     "code": "40200",
+     "label": "MINING AND QUARRYING",
+     "sortOrder": 20
+    },
+    {
+     "code": "40300",
+     "label": "MANUFACTURING",
+     "sortOrder": 30
+    },
+    {
+     "code": "40500",
+     "label": "REAL ESTATE",
+     "sortOrder": 40
+    },
+    {
+     "code": "40600",
+     "label": "PUBLIC UTILITIES",
+     "sortOrder": 50
+    },
+    {
+     "code": "40700",
+     "label": "GENERAL COMMERCE",
+     "sortOrder": 60
+    },
+    {
+     "code": "40800",
+     "label": "TRANSPORTATION AND STORAGE",
+     "sortOrder": 70
+    },
+    {
+     "code": "40900",
+     "label": "FINANCE AND INSURANCE",
+     "sortOrder": 80
+    },
+    {
+     "code": "41000",
+     "label": "GENERAL",
+     "sortOrder": 90
+    },
+    {
+     "code": "41200",
+     "label": "GOVERNMENT",
+     "sortOrder": 100
+    },
+    {
+     "code": "41300",
+     "label": "WATER SUPPLY; SEWERAGE, WASTE MANAGEMENT AND REMEDIATION ACTIVITIES",
+     "sortOrder": 110
+    },
+    {
+     "code": "41400",
+     "label": "CONSTRUCTION",
+     "sortOrder": 120
+    },
+    {
+     "code": "41500",
+     "label": "INFORMATION AND COMMUNICATION",
+     "sortOrder": 130
+    },
+    {
+     "code": "41600",
+     "label": "PROFESSIONAL, SCIENTIFIC AND TECHNICAL ACTIVITIES",
+     "sortOrder": 140
+    },
+    {
+     "code": "41700",
+     "label": "ADMINISTRATIVE AND SUPPORT SERVICE ACTIVITIES",
+     "sortOrder": 150
+    },
+    {
+     "code": "41800",
+     "label": "EDUCATION",
+     "sortOrder": 160
+    },
+    {
+     "code": "41900",
+     "label": "HUMAN HEALTH AND SOCIAL WORK ACTIVITIES",
+     "sortOrder": 170
+    },
+    {
+     "code": "42000",
+     "label": "ARTS, ENTERTAINMENT AND RECREATION",
+     "sortOrder": 180
+    },
+    {
+     "code": "42100",
+     "label": "ACTIVITIES OF EXTRATERRITORIAL ORGANIZATIONS AND BODIES",
+     "sortOrder": 190
+    },
+    {
+     "code": "42200",
+     "label": "POWER AND ENERGY",
+     "sortOrder": 200
+    },
+    {
+     "code": "42300",
+     "label": "CAPITAL MARKET",
+     "sortOrder": 210
+    },
+    {
+     "code": "42400",
+     "label": "OIL AND GAS",
+     "sortOrder": 220
+    }
+   ]
+  },
+  {
+   "code": "crms-subsector",
+   "name": "CRMS sub-sectors",
+   "description": "CBN sub-sectors, each under its business line.",
+   "module": "crms",
+   "parentList": "crms-business-line",
+   "attributes": [],
+   "values": [
+    {
+     "code": "40110",
+     "label": "Crop Production",
+     "sortOrder": 10,
+     "parent": "40100"
+    },
+    {
+     "code": "40120",
+     "label": "Poultry and livestock",
+     "sortOrder": 20,
+     "parent": "40100"
+    },
+    {
+     "code": "40130",
+     "label": "Fishing",
+     "sortOrder": 30,
+     "parent": "40100"
+    },
+    {
+     "code": "40140",
+     "label": "Plantation",
+     "sortOrder": 40,
+     "parent": "40100"
+    },
+    {
+     "code": "40150",
+     "label": "Agro Services",
+     "sortOrder": 50,
+     "parent": "40100"
+    },
+    {
+     "code": "40160",
+     "label": "Cash Crop",
+     "sortOrder": 60,
+     "parent": "40100"
+    },
+    {
+     "code": "40210",
+     "label": "Metal: Tin, Iron, etc",
+     "sortOrder": 70,
+     "parent": "40200"
+    },
+    {
+     "code": "40220",
+     "label": "Non-metal Quarrying",
+     "sortOrder": 80,
+     "parent": "40200"
+    },
+    {
+     "code": "40230",
+     "label": "Others",
+     "sortOrder": 90,
+     "parent": "40200"
+    },
+    {
+     "code": "40301",
+     "label": "Flourmills and Bakeries",
+     "sortOrder": 100,
+     "parent": "40300"
+    },
+    {
+     "code": "40302",
+     "label": "Food manufacturing",
+     "sortOrder": 110,
+     "parent": "40300"
+    },
+    {
+     "code": "40303",
+     "label": "Beverages",
+     "sortOrder": 120,
+     "parent": "40300"
+    },
+    {
+     "code": "40304",
+     "label": "Aluminium and allied products",
+     "sortOrder": 130,
+     "parent": "40300"
+    },
+    {
+     "code": "40305",
+     "label": "Basic Metal Products",
+     "sortOrder": 140,
+     "parent": "40300"
+    },
+    {
+     "code": "40306",
+     "label": "Breweries",
+     "sortOrder": 150,
+     "parent": "40300"
+    },
+    {
+     "code": "40307",
+     "label": "Building materials",
+     "sortOrder": 160,
+     "parent": "40300"
+    },
+    {
+     "code": "40308",
+     "label": "Cement",
+     "sortOrder": 170,
+     "parent": "40300"
+    },
+    {
+     "code": "40309",
+     "label": "Chemicals and Allied products",
+     "sortOrder": 180,
+     "parent": "40300"
+    },
+    {
+     "code": "40310",
+     "label": "Footwear",
+     "sortOrder": 190,
+     "parent": "40300"
+    },
+    {
+     "code": "40311",
+     "label": "Hides and Skin",
+     "sortOrder": 200,
+     "parent": "40300"
+    },
+    {
+     "code": "40312",
+     "label": "Household Equipment",
+     "sortOrder": 210,
+     "parent": "40300"
+    },
+    {
+     "code": "40313",
+     "label": "Pharmaceuticals",
+     "sortOrder": 220,
+     "parent": "40300"
+    },
+    {
+     "code": "40314",
+     "label": "Paints and Allied products",
+     "sortOrder": 230,
+     "parent": "40300"
+    },
+    {
+     "code": "40315",
+     "label": "Miscellaneous Manufacturing",
+     "sortOrder": 240,
+     "parent": "40300"
+    },
+    {
+     "code": "40316",
+     "label": "Paper and Paper products",
+     "sortOrder": 250,
+     "parent": "40300"
+    },
+    {
+     "code": "40317",
+     "label": "Printing and Publishing",
+     "sortOrder": 260,
+     "parent": "40300"
+    },
+    {
+     "code": "40318",
+     "label": "Personal care",
+     "sortOrder": 270,
+     "parent": "40300"
+    },
+    {
+     "code": "40319",
+     "label": "Plastics",
+     "sortOrder": 280,
+     "parent": "40300"
+    },
+    {
+     "code": "40320",
+     "label": "Rubber and Allied products",
+     "sortOrder": 290,
+     "parent": "40300"
+    },
+    {
+     "code": "40321",
+     "label": "Steel Rolling Mills",
+     "sortOrder": 300,
+     "parent": "40300"
+    },
+    {
+     "code": "40322",
+     "label": "Soft Drinks",
+     "sortOrder": 310,
+     "parent": "40300"
+    },
+    {
+     "code": "40323",
+     "label": "Cables and Mines",
+     "sortOrder": 320,
+     "parent": "40300"
+    },
+    {
+     "code": "40324",
+     "label": "Textiles and Apparel",
+     "sortOrder": 330,
+     "parent": "40300"
+    },
+    {
+     "code": "40325",
+     "label": "Tyre",
+     "sortOrder": 340,
+     "parent": "40300"
+    },
+    {
+     "code": "40326",
+     "label": "Conglomerate",
+     "sortOrder": 350,
+     "parent": "40300"
+    },
+    {
+     "code": "40510",
+     "label": "Residential Mortgage Loans",
+     "sortOrder": 360,
+     "parent": "40500"
+    },
+    {
+     "code": "40520",
+     "label": "Commercial Property",
+     "sortOrder": 370,
+     "parent": "40500"
+    },
+    {
+     "code": "40530",
+     "label": "Home Equity",
+     "sortOrder": 380,
+     "parent": "40500"
+    },
+    {
+     "code": "40540",
+     "label": "Real estate Construction/ Home Developers",
+     "sortOrder": 390,
+     "parent": "40500"
+    },
+    {
+     "code": "40550",
+     "label": "Real estate (Income-Producing)",
+     "sortOrder": 400,
+     "parent": "40500"
+    },
+    {
+     "code": "40560",
+     "label": "High-volatility Commercial real estate",
+     "sortOrder": 410,
+     "parent": "40500"
+    },
+    {
+     "code": "40610",
+     "label": "Utility (Public)",
+     "sortOrder": 420,
+     "parent": "40600"
+    },
+    {
+     "code": "40620",
+     "label": "Utility (Private)",
+     "sortOrder": 430,
+     "parent": "40600"
+    },
+    {
+     "code": "40710",
+     "label": "Automotive parts",
+     "sortOrder": 440,
+     "parent": "40700"
+    },
+    {
+     "code": "40720",
+     "label": "Domestic trade",
+     "sortOrder": 450,
+     "parent": "40700"
+    },
+    {
+     "code": "40730",
+     "label": "Automobile (Motor Vehicles)",
+     "sortOrder": 460,
+     "parent": "40700"
+    },
+    {
+     "code": "40740",
+     "label": "Food Processing",
+     "sortOrder": 470,
+     "parent": "40700"
+    },
+    {
+     "code": "40750",
+     "label": "Chemicals and Allied Products",
+     "sortOrder": 480,
+     "parent": "40700"
+    },
+    {
+     "code": "40760",
+     "label": "Trading (Rice)",
+     "sortOrder": 490,
+     "parent": "40700"
+    },
+    {
+     "code": "40770",
+     "label": "Trading (Cocoa)",
+     "sortOrder": 500,
+     "parent": "40700"
+    },
+    {
+     "code": "40780",
+     "label": "Generator set (sales and services)",
+     "sortOrder": 510,
+     "parent": "40700"
+    },
+    {
+     "code": "40810",
+     "label": "Road transport",
+     "sortOrder": 520,
+     "parent": "40800"
+    },
+    {
+     "code": "40820",
+     "label": "Water transport",
+     "sortOrder": 530,
+     "parent": "40800"
+    },
+    {
+     "code": "40830",
+     "label": "Air transport",
+     "sortOrder": 540,
+     "parent": "40800"
+    },
+    {
+     "code": "40840",
+     "label": "Warehousing and support activities for transportation",
+     "sortOrder": 550,
+     "parent": "40800"
+    },
+    {
+     "code": "40850",
+     "label": "Postal and courier activities",
+     "sortOrder": 560,
+     "parent": "40800"
+    },
+    {
+     "code": "40910",
+     "label": "Commercial and Merchant Banks",
+     "sortOrder": 570,
+     "parent": "40900"
+    },
+    {
+     "code": "40920",
+     "label": "Microfinance bank",
+     "sortOrder": 580,
+     "parent": "40900"
+    },
+    {
+     "code": "40930",
+     "label": "Asset management",
+     "sortOrder": 590,
+     "parent": "40900"
+    },
+    {
+     "code": "40940",
+     "label": "Mortgage institutions",
+     "sortOrder": 600,
+     "parent": "40900"
+    },
+    {
+     "code": "40950",
+     "label": "Insurance companies",
+     "sortOrder": 610,
+     "parent": "40900"
+    },
+    {
+     "code": "40960",
+     "label": "Pension Fund custodians",
+     "sortOrder": 620,
+     "parent": "40900"
+    },
+    {
+     "code": "40970",
+     "label": "Pension Fund administrators",
+     "sortOrder": 630,
+     "parent": "40900"
+    },
+    {
+     "code": "40980",
+     "label": "Stock broking firms",
+     "sortOrder": 640,
+     "parent": "40900"
+    },
+    {
+     "code": "40990",
+     "label": "Other financial institutions",
+     "sortOrder": 650,
+     "parent": "40900"
+    },
+    {
+     "code": "41010",
+     "label": "Hotel and leisure",
+     "sortOrder": 660,
+     "parent": "41000"
+    },
+    {
+     "code": "41020",
+     "label": "Personal",
+     "sortOrder": 670,
+     "parent": "41000"
+    },
+    {
+     "code": "41030",
+     "label": "Religious bodies",
+     "sortOrder": 680,
+     "parent": "41000"
+    },
+    {
+     "code": "41040",
+     "label": "Retail (others)",
+     "sortOrder": 690,
+     "parent": "41000"
+    },
+    {
+     "code": "41050",
+     "label": "Logistics",
+     "sortOrder": 700,
+     "parent": "41000"
+    },
+    {
+     "code": "41210",
+     "label": "Federal (Direct)",
+     "sortOrder": 710,
+     "parent": "41200"
+    },
+    {
+     "code": "41220",
+     "label": "Federal (Parastatal)",
+     "sortOrder": 720,
+     "parent": "41200"
+    },
+    {
+     "code": "41230",
+     "label": "State (Direct)",
+     "sortOrder": 730,
+     "parent": "41200"
+    },
+    {
+     "code": "41240",
+     "label": "State (Parastatal)",
+     "sortOrder": 740,
+     "parent": "41200"
+    },
+    {
+     "code": "41250",
+     "label": "Local (Direct)",
+     "sortOrder": 750,
+     "parent": "41200"
+    },
+    {
+     "code": "41260",
+     "label": "Local (Parastatal)",
+     "sortOrder": 760,
+     "parent": "41200"
+    },
+    {
+     "code": "41310",
+     "label": "Water collection, treatment and supply",
+     "sortOrder": 770,
+     "parent": "41300"
+    },
+    {
+     "code": "41320",
+     "label": "Sewerage",
+     "sortOrder": 780,
+     "parent": "41300"
+    },
+    {
+     "code": "41330",
+     "label": "Waste collection, treatment and disposal activities; materials recovery",
+     "sortOrder": 790,
+     "parent": "41300"
+    },
+    {
+     "code": "41340",
+     "label": "Remediation activities and other waste management services",
+     "sortOrder": 800,
+     "parent": "41300"
+    },
+    {
+     "code": "41410",
+     "label": "Civil engineering",
+     "sortOrder": 810,
+     "parent": "41400"
+    },
+    {
+     "code": "41420",
+     "label": "Specialized construction activities",
+     "sortOrder": 820,
+     "parent": "41400"
+    },
+    {
+     "code": "41510",
+     "label": "Publishing activities",
+     "sortOrder": 830,
+     "parent": "41500"
+    },
+    {
+     "code": "41520",
+     "label": "Motion picture, video and television programme production, sound recording and music publishing activities",
+     "sortOrder": 840,
+     "parent": "41500"
+    },
+    {
+     "code": "41530",
+     "label": "Programming and broadcasting activities",
+     "sortOrder": 850,
+     "parent": "41500"
+    },
+    {
+     "code": "41540",
+     "label": "Telecommunications",
+     "sortOrder": 860,
+     "parent": "41500"
+    },
+    {
+     "code": "41550",
+     "label": "Computer programming, consultancy and related activities",
+     "sortOrder": 870,
+     "parent": "41500"
+    },
+    {
+     "code": "41560",
+     "label": "Information service activities",
+     "sortOrder": 880,
+     "parent": "41500"
+    },
+    {
+     "code": "41610",
+     "label": "Legal and accounting activities",
+     "sortOrder": 890,
+     "parent": "41600"
+    },
+    {
+     "code": "41620",
+     "label": "Activities of head offices; management consultancy activities",
+     "sortOrder": 900,
+     "parent": "41600"
+    },
+    {
+     "code": "41630",
+     "label": "Architectural and engineering activities; technical testing and analysis",
+     "sortOrder": 910,
+     "parent": "41600"
+    },
+    {
+     "code": "41640",
+     "label": "Scientific research and development",
+     "sortOrder": 920,
+     "parent": "41600"
+    },
+    {
+     "code": "41650",
+     "label": "Advertising and market research",
+     "sortOrder": 930,
+     "parent": "41600"
+    },
+    {
+     "code": "41660",
+     "label": "Other professional, scientific and technical activities",
+     "sortOrder": 940,
+     "parent": "41600"
+    },
+    {
+     "code": "41670",
+     "label": "Veterinary activities",
+     "sortOrder": 950,
+     "parent": "41600"
+    },
+    {
+     "code": "41710",
+     "label": "Rental and leasing activities",
+     "sortOrder": 960,
+     "parent": "41700"
+    },
+    {
+     "code": "41720",
+     "label": "Employment activities",
+     "sortOrder": 970,
+     "parent": "41700"
+    },
+    {
+     "code": "41730",
+     "label": "Travel agency, tour operator, reservation service and related activities",
+     "sortOrder": 980,
+     "parent": "41700"
+    },
+    {
+     "code": "41740",
+     "label": "Security and investigation activities",
+     "sortOrder": 990,
+     "parent": "41700"
+    },
+    {
+     "code": "41750",
+     "label": "Services to buildings and landscape activities",
+     "sortOrder": 1000,
+     "parent": "41700"
+    },
+    {
+     "code": "41760",
+     "label": "Office administrative, office support and other business support activities",
+     "sortOrder": 1010,
+     "parent": "41700"
+    },
+    {
+     "code": "41810",
+     "label": "Pre Primary and primary education",
+     "sortOrder": 1020,
+     "parent": "41800"
+    },
+    {
+     "code": "41820",
+     "label": "Post primary education",
+     "sortOrder": 1030,
+     "parent": "41800"
+    },
+    {
+     "code": "41830",
+     "label": "Tertiary education",
+     "sortOrder": 1040,
+     "parent": "41800"
+    },
+    {
+     "code": "41840",
+     "label": "Other education",
+     "sortOrder": 1050,
+     "parent": "41800"
+    },
+    {
+     "code": "41850",
+     "label": "Educational support services",
+     "sortOrder": 1060,
+     "parent": "41800"
+    },
+    {
+     "code": "41910",
+     "label": "Human health activities",
+     "sortOrder": 1070,
+     "parent": "41900"
+    },
+    {
+     "code": "41920",
+     "label": "Residential care activities",
+     "sortOrder": 1080,
+     "parent": "41900"
+    },
+    {
+     "code": "41930",
+     "label": "Social work activities without accommodation",
+     "sortOrder": 1090,
+     "parent": "41900"
+    },
+    {
+     "code": "42010",
+     "label": "Creative, arts and entertainment activities",
+     "sortOrder": 1100,
+     "parent": "42000"
+    },
+    {
+     "code": "42020",
+     "label": "Libraries, archives, museums and other cultural activities",
+     "sortOrder": 1110,
+     "parent": "42000"
+    },
+    {
+     "code": "42030",
+     "label": "Gambling and betting activities",
+     "sortOrder": 1120,
+     "parent": "42000"
+    },
+    {
+     "code": "42040",
+     "label": "Sports activities and amusement and recreation activities",
+     "sortOrder": 1130,
+     "parent": "42000"
+    },
+    {
+     "code": "42110",
+     "label": "Activities of Extraterritorial Organizations and Bodies",
+     "sortOrder": 1140,
+     "parent": "42100"
+    },
+    {
+     "code": "42210",
+     "label": "Independent Power Projects (IPP)",
+     "sortOrder": 1150,
+     "parent": "42200"
+    },
+    {
+     "code": "42220",
+     "label": "Power generation/power plants",
+     "sortOrder": 1160,
+     "parent": "42200"
+    },
+    {
+     "code": "42230",
+     "label": "Power transmission",
+     "sortOrder": 1170,
+     "parent": "42200"
+    },
+    {
+     "code": "42240",
+     "label": "Power distribution",
+     "sortOrder": 1180,
+     "parent": "42200"
+    },
+    {
+     "code": "42310",
+     "label": "Margin lending",
+     "sortOrder": 1190,
+     "parent": "42300"
+    },
+    {
+     "code": "42320",
+     "label": "Proprietary trading",
+     "sortOrder": 1200,
+     "parent": "42300"
+    },
+    {
+     "code": "42330",
+     "label": "Share loans",
+     "sortOrder": 1210,
+     "parent": "42300"
+    },
+    {
+     "code": "42340",
+     "label": "Share underwriting",
+     "sortOrder": 1220,
+     "parent": "42300"
+    },
+    {
+     "code": "42350",
+     "label": "Bonds/ debt obligations",
+     "sortOrder": 1230,
+     "parent": "42300"
+    },
+    {
+     "code": "42410",
+     "label": "Oil - downstream",
+     "sortOrder": 1240,
+     "parent": "42400"
+    },
+    {
+     "code": "42420",
+     "label": "Oil - upstream",
+     "sortOrder": 1250,
+     "parent": "42400"
+    },
+    {
+     "code": "42430",
+     "label": "Natural gas",
+     "sortOrder": 1260,
+     "parent": "42400"
+    },
+    {
+     "code": "42440",
+     "label": "Crude oil refining",
+     "sortOrder": 1270,
+     "parent": "42400"
+    },
+    {
+     "code": "42450",
+     "label": "Oil & Gas Services",
+     "sortOrder": 1280,
+     "parent": "42400"
+    }
+   ]
+  },
+  {
+   "code": "crms-fee-type",
+   "name": "CRMS fee types",
+   "description": "Fee type codes reported to CRMS (F... facility fees, FCL... syndicated / club facility fees, as published).",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [],
+   "values": [
+    {
+     "code": "F0001",
+     "label": "CREDIT REFERENCE REPORTS",
+     "sortOrder": 10
+    },
+    {
+     "code": "F0002",
+     "label": "FACILITY RESTRUCTURING FEE",
+     "sortOrder": 20
+    },
+    {
+     "code": "F0003",
+     "label": "MANAGEMENT FEE",
+     "sortOrder": 30
+    },
+    {
+     "code": "F0004",
+     "label": "RENEWAL FEE",
+     "sortOrder": 40
+    },
+    {
+     "code": "F0005",
+     "label": "PROCESSING FEE FOR CONSENT FOR SHARE SECURITY",
+     "sortOrder": 50
+    },
+    {
+     "code": "F0006",
+     "label": "PENAL RATE FOR LATE REPAYMENT OF LOANS/ADVANCES",
+     "sortOrder": 60
+    },
+    {
+     "code": "F0007",
+     "label": "COMMITMENT FEE",
+     "sortOrder": 70
+    },
+    {
+     "code": "F0008",
+     "label": "ADVISORY/CONSULTANCY FEE",
+     "sortOrder": 80
+    },
+    {
+     "code": "F0009",
+     "label": "WAREHOUSING FACILITY",
+     "sortOrder": 90
+    },
+    {
+     "code": "FCL01",
+     "label": "AGENCY FEE",
+     "sortOrder": 100
+    },
+    {
+     "code": "FCL02",
+     "label": "MANAGEMENT FEE",
+     "sortOrder": 110
+    },
+    {
+     "code": "FCL03",
+     "label": "COMMITMENT/NON DRAWING FEE",
+     "sortOrder": 120
+    },
+    {
+     "code": "FCL04",
+     "label": "APPRAISAL/RENEWAL FEE",
+     "sortOrder": 130
+    },
+    {
+     "code": "FCL05",
+     "label": "COMMISSION CHARGES FOR UNDERWRITING SERVICES",
+     "sortOrder": 140
+    },
+    {
+     "code": "FCL06",
+     "label": "PARTICIPATION FEE",
+     "sortOrder": 150
+    },
+    {
+     "code": "FCL07",
+     "label": "NON-DRAWING FEES",
+     "sortOrder": 160
+    }
+   ]
+  },
+  {
+   "code": "crms-repayment-status",
+   "name": "CRMS repayment status codes",
+   "description": "One code set for two CRMS fields: the repayment agreement captured at booking and the performance repayment status reported each month (the two sheets are identical in both code books).",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [
+    {
+     "key": "frequency",
+     "label": "Repayment frequency",
+     "type": "Text",
+     "required": false,
+     "description": "Monthly, Quarterly, Yearly, Other periodical or Other (from the code's first digit)."
+    }
+   ],
+   "values": [
+    {
+     "code": "100",
+     "label": "Monthly repayment of loan principal and/or loan interest made according to arrangements.",
+     "sortOrder": 10,
+     "attributes": {
+      "frequency": "Monthly"
+     }
+    },
+    {
+     "code": "101",
+     "label": "More than one and up to three monthly repayments of loan principal and/or loan interest remain unpaid.",
+     "sortOrder": 20,
+     "attributes": {
+      "frequency": "Monthly"
+     }
+    },
+    {
+     "code": "102",
+     "label": "More than three and up to six monthly repayments of loan principal and/or loan interest remain unpaid.",
+     "sortOrder": 30,
+     "attributes": {
+      "frequency": "Monthly"
+     }
+    },
+    {
+     "code": "103",
+     "label": "More than six and up to twelve monthly repayments of loan principal and/or loan interest remain unpaid.",
+     "sortOrder": 40,
+     "attributes": {
+      "frequency": "Monthly"
+     }
+    },
+    {
+     "code": "104",
+     "label": "More than twelve monthly repayments of loan principal and/or loan interest remain unpaid.",
+     "sortOrder": 50,
+     "attributes": {
+      "frequency": "Monthly"
+     }
+    },
+    {
+     "code": "105",
+     "label": "Monthly repayment of loan principal and/or loan interest ceased on account of litigation for reasons other than default in repayment.",
+     "sortOrder": 60,
+     "attributes": {
+      "frequency": "Monthly"
+     }
+    },
+    {
+     "code": "200",
+     "label": "Quarterly repayment of loan principal and/or loan interest made according to arrangement.",
+     "sortOrder": 70,
+     "attributes": {
+      "frequency": "Quarterly"
+     }
+    },
+    {
+     "code": "201",
+     "label": "One quarterly repayment of loan principal and/or loan interest remains unpaid.",
+     "sortOrder": 80,
+     "attributes": {
+      "frequency": "Quarterly"
+     }
+    },
+    {
+     "code": "202",
+     "label": "Two quarterly repayment of loan principal and/or loan interest remains unpaid.",
+     "sortOrder": 90,
+     "attributes": {
+      "frequency": "Quarterly"
+     }
+    },
+    {
+     "code": "203",
+     "label": "Three or more quarterly repayment of loan principal and/or loan interest remains unpaid.",
+     "sortOrder": 100,
+     "attributes": {
+      "frequency": "Quarterly"
+     }
+    },
+    {
+     "code": "204",
+     "label": "Quarterly repayment of loan ceased on account of litigation for reasons other than default in repayment.",
+     "sortOrder": 110,
+     "attributes": {
+      "frequency": "Quarterly"
+     }
+    },
+    {
+     "code": "300",
+     "label": "Yearly repayment of loan principal and/or loan interest made according to arrangements.",
+     "sortOrder": 120,
+     "attributes": {
+      "frequency": "Yearly"
+     }
+    },
+    {
+     "code": "301",
+     "label": "One yearly repayment of loan principal and/or loan interest remain unpaid.",
+     "sortOrder": 130,
+     "attributes": {
+      "frequency": "Yearly"
+     }
+    },
+    {
+     "code": "302",
+     "label": "Two or more yearly repayment of loan principal and/or loan interest remain unpaid.",
+     "sortOrder": 140,
+     "attributes": {
+      "frequency": "Yearly"
+     }
+    },
+    {
+     "code": "400",
+     "label": "Other periodical repayments of loan principal and/or loan interest made according to arrangements, or up to one other periodical repayment of loan principal and/or loan interest remains unpaid.",
+     "sortOrder": 150,
+     "attributes": {
+      "frequency": "Other periodical"
+     }
+    },
+    {
+     "code": "401",
+     "label": "More than one and up to three other periodical repayments of loan principal and/or loan interest remain unpaid.",
+     "sortOrder": 160,
+     "attributes": {
+      "frequency": "Other periodical"
+     }
+    },
+    {
+     "code": "402",
+     "label": "More than three and up to six other periodical repayments of loan principal and/or loan interest remain unpaid",
+     "sortOrder": 170,
+     "attributes": {
+      "frequency": "Other periodical"
+     }
+    },
+    {
+     "code": "403",
+     "label": "More than six and up to twelve other periodical repayments of loan principal and/or loan interest remain unpaid",
+     "sortOrder": 180,
+     "attributes": {
+      "frequency": "Other periodical"
+     }
+    },
+    {
+     "code": "404",
+     "label": "More than twelve other periodical repayments of loan principal and/or loan interest remain unpaid.",
+     "sortOrder": 190,
+     "attributes": {
+      "frequency": "Other periodical"
+     }
+    },
+    {
+     "code": "405",
+     "label": "Loan expired but remains unpaid",
+     "sortOrder": 200,
+     "attributes": {
+      "frequency": "Other periodical"
+     }
+    },
+    {
+     "code": "406",
+     "label": "Other periodical repayments of loan principal and/or loan interest ceased on account of litigation for reasons other than default in repayment.",
+     "sortOrder": 210,
+     "attributes": {
+      "frequency": "Other periodical"
+     }
+    },
+    {
+     "code": "500",
+     "label": "Any other loan principal and/or loan interest repayment status not repaid as agreed.",
+     "sortOrder": 220,
+     "attributes": {
+      "frequency": "Other"
+     }
+    },
+    {
+     "code": "600",
+     "label": "Litigation pending for reasons of default in repayment",
+     "sortOrder": 230,
+     "attributes": {
+      "frequency": "Other"
+     }
+    },
+    {
+     "code": "601",
+     "label": "Judgement debtor",
+     "sortOrder": 240,
+     "attributes": {
+      "frequency": "Other"
+     }
+    },
+    {
+     "code": "700",
+     "label": "Below CRMS Bench-Mark",
+     "sortOrder": 250,
+     "attributes": {
+      "frequency": "Other"
+     }
+    },
+    {
+     "code": "800",
+     "label": "New Credits",
+     "sortOrder": 260,
+     "attributes": {
+      "frequency": "Other"
+     }
+    },
+    {
+     "code": "810",
+     "label": "Write-Off",
+     "sortOrder": 270,
+     "attributes": {
+      "frequency": "Other"
+     }
+    }
+   ]
+  },
+  {
+   "code": "crms-security-type",
+   "name": "CRMS security types",
+   "description": "Security type codes: SEC... for secured facilities, UNSEC... for unsecured facilities (the same description exists in both).",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [
+    {
+     "key": "secured",
+     "label": "Secured",
+     "type": "Boolean",
+     "required": true,
+     "description": "Yes for SEC... codes, No for UNSEC... codes."
+    }
+   ],
+   "values": [
+    {
+     "code": "SEC001",
+     "label": "All assets debenture",
+     "sortOrder": 10,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC001",
+     "label": "All assets debenture",
+     "sortOrder": 20,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC002",
+     "label": "Assignment of rights",
+     "sortOrder": 30,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC002",
+     "label": "Assignment of rights",
+     "sortOrder": 40,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC003",
+     "label": "Authority-to-Collect",
+     "sortOrder": 50,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC003",
+     "label": "Authority-to-Collect",
+     "sortOrder": 60,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC004",
+     "label": "Bank Guarantee",
+     "sortOrder": 70,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC004",
+     "label": "Bank Guarantee",
+     "sortOrder": 80,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC005",
+     "label": "Cash",
+     "sortOrder": 90,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC005",
+     "label": "Cash",
+     "sortOrder": 100,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC006",
+     "label": "Chattel mortgage",
+     "sortOrder": 110,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC006",
+     "label": "Chattel mortgage",
+     "sortOrder": 120,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC007",
+     "label": "Corporate Guarantee",
+     "sortOrder": 130,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC007",
+     "label": "Corporate Guarantee",
+     "sortOrder": 140,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC008",
+     "label": "Counter Indemnity",
+     "sortOrder": 150,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC008",
+     "label": "Counter Indemnity",
+     "sortOrder": 160,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC009",
+     "label": "Domiciliation of account receivables",
+     "sortOrder": 170,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC009",
+     "label": "Domiciliation of account receivables",
+     "sortOrder": 180,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC010",
+     "label": "Domiciliation of contract proceeds",
+     "sortOrder": 190,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC010",
+     "label": "Domiciliation of contract proceeds",
+     "sortOrder": 200,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC011",
+     "label": "Domiciliation of Salaries, Allowances and other benefits",
+     "sortOrder": 210,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC011",
+     "label": "Domiciliation of Salaries, Allowances and other benefits",
+     "sortOrder": 220,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC012",
+     "label": "Equitable mortgage",
+     "sortOrder": 230,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC012",
+     "label": "Equitable mortgage",
+     "sortOrder": 240,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC013",
+     "label": "Insurance bond",
+     "sortOrder": 250,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC013",
+     "label": "Insurance bond",
+     "sortOrder": 260,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC014",
+     "label": "Irrevocable Standing Payment Order (ISPO)",
+     "sortOrder": 270,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC014",
+     "label": "Irrevocable Standing Payment Order (ISPO)",
+     "sortOrder": 280,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC015",
+     "label": "Legal mortgage",
+     "sortOrder": 290,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC015",
+     "label": "Legal mortgage",
+     "sortOrder": 300,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC016",
+     "label": "Letter of undertaking",
+     "sortOrder": 310,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC016",
+     "label": "Letter of undertaking",
+     "sortOrder": 320,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC017",
+     "label": "Lien on shipping documents",
+     "sortOrder": 330,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC017",
+     "label": "Lien on shipping documents",
+     "sortOrder": 340,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC018",
+     "label": "Life Assurance Policy",
+     "sortOrder": 350,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC018",
+     "label": "Life Assurance Policy",
+     "sortOrder": 360,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC019",
+     "label": "Quoted Securities",
+     "sortOrder": 370,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC019",
+     "label": "Quoted Securities",
+     "sortOrder": 380,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC020",
+     "label": "Unquoted Securities",
+     "sortOrder": 390,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC020",
+     "label": "Unquoted Securities",
+     "sortOrder": 400,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC021",
+     "label": "Mortgage debenture",
+     "sortOrder": 410,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC021",
+     "label": "Mortgage debenture",
+     "sortOrder": 420,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC022",
+     "label": "Negative pledge",
+     "sortOrder": 430,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC022",
+     "label": "Negative pledge",
+     "sortOrder": 440,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC023",
+     "label": "Personal Guarantee",
+     "sortOrder": 450,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC023",
+     "label": "Personal Guarantee",
+     "sortOrder": 460,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC024",
+     "label": "Post dated cheque",
+     "sortOrder": 470,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC024",
+     "label": "Post dated cheque",
+     "sortOrder": 480,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC025",
+     "label": "Stock hypothecation",
+     "sortOrder": 490,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC025",
+     "label": "Stock hypothecation",
+     "sortOrder": 500,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "SEC026",
+     "label": "Trust Receipt or Warehouse Warrants",
+     "sortOrder": 510,
+     "attributes": {
+      "secured": "true"
+     }
+    },
+    {
+     "code": "UNSEC026",
+     "label": "Trust Receipt or Warehouse Warrants",
+     "sortOrder": 520,
+     "attributes": {
+      "secured": "false"
+     }
+    },
+    {
+     "code": "UNSEC027",
+     "label": "Clean (No Collateral)",
+     "sortOrder": 530,
+     "attributes": {
+      "secured": "false"
+     }
+    }
+   ]
+  },
+  {
+   "code": "crms-repayment-source",
+   "name": "CRMS government repayment sources",
+   "description": "Repayment source codes for facilities to government and government agencies.",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [],
+   "values": [
+    {
+     "code": "GRS001",
+     "label": "Bond proceeds",
+     "sortOrder": 10
+    },
+    {
+     "code": "GRS002",
+     "label": "Counterpart funding (e.g. MDG, UBE, etc)",
+     "sortOrder": 20
+    },
+    {
+     "code": "GRS003",
+     "label": "Domiciliation of FAAC account",
+     "sortOrder": 30
+    },
+    {
+     "code": "GRS004",
+     "label": "JAAC receipt",
+     "sortOrder": 40
+    },
+    {
+     "code": "GRS005",
+     "label": "Proceeds of Internally Generated Revenue collections",
+     "sortOrder": 50
+    },
+    {
+     "code": "GRS006",
+     "label": "VAT receipt",
+     "sortOrder": 60
+    },
+    {
+     "code": "GRS007",
+     "label": "Subvention Account",
+     "sortOrder": 70
+    },
+    {
+     "code": "GRS008",
+     "label": "Sovereign Guarantees/ debt note",
+     "sortOrder": 80
+    },
+    {
+     "code": "GRS009",
+     "label": "irrevocable standing order payment",
+     "sortOrder": 90
+    },
+    {
+     "code": "GRS010",
+     "label": "Cash",
+     "sortOrder": 100
+    },
+    {
+     "code": "GRS011",
+     "label": "Guarantees",
+     "sortOrder": 110
+    },
+    {
+     "code": "GRS012",
+     "label": "Investment Certificates",
+     "sortOrder": 120
+    },
+    {
+     "code": "GRS013",
+     "label": "Statutory allocation",
+     "sortOrder": 130
+    },
+    {
+     "code": "GRS014",
+     "label": "IGR",
+     "sortOrder": 140
+    },
+    {
+     "code": "GRS015",
+     "label": "proceeds from export",
+     "sortOrder": 150
+    },
+    {
+     "code": "GRS016",
+     "label": "custom and excise duty",
+     "sortOrder": 160
+    },
+    {
+     "code": "GRS017",
+     "label": "Bank guarantee",
+     "sortOrder": 170
+    },
+    {
+     "code": "GRS018",
+     "label": "charge of asset of SPV",
+     "sortOrder": 180
+    },
+    {
+     "code": "GRS019",
+     "label": "Crude Oil Proceeds",
+     "sortOrder": 190
+    },
+    {
+     "code": "GRS020",
+     "label": "Royalties",
+     "sortOrder": 200
+    },
+    {
+     "code": "GRS021",
+     "label": "VAT/Tax account",
+     "sortOrder": 210
+    },
+    {
+     "code": "GRS022",
+     "label": "Appropriate clearance of the DMO and compliance with the Fiscal Responsibilities Act",
+     "sortOrder": 220
+    },
+    {
+     "code": "GRS023",
+     "label": "Inflows from specific project financed",
+     "sortOrder": 230
+    },
+    {
+     "code": "GRS024",
+     "label": "Project receipts for project related lending",
+     "sortOrder": 240
+    },
+    {
+     "code": "GRS025",
+     "label": "Project certificates based on performance and milestone payment",
+     "sortOrder": 250
+    }
+   ]
+  },
+  {
+   "code": "crms-legal-status",
+   "name": "CRMS legal status",
+   "description": "Legal status of the borrower reported to CRMS.",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [],
+   "values": [
+    {
+     "code": "40001",
+     "label": "Individual Nigerian",
+     "sortOrder": 10
+    },
+    {
+     "code": "40002",
+     "label": "Sole Proprietor",
+     "sortOrder": 20
+    },
+    {
+     "code": "40003",
+     "label": "Partnership",
+     "sortOrder": 30
+    },
+    {
+     "code": "40004",
+     "label": "Private Limited",
+     "sortOrder": 40
+    },
+    {
+     "code": "40005",
+     "label": "Public Limited",
+     "sortOrder": 50
+    },
+    {
+     "code": "40006",
+     "label": "Joint Account",
+     "sortOrder": 60
+    },
+    {
+     "code": "40007",
+     "label": "Individual (Nigerian/Expatriate)",
+     "sortOrder": 70
+    },
+    {
+     "code": "40008",
+     "label": "Government",
+     "sortOrder": 80
+    },
+    {
+     "code": "40009",
+     "label": "Parastatals/MDA",
+     "sortOrder": 90
+    },
+    {
+     "code": "40010",
+     "label": "Trade Union",
+     "sortOrder": 100
+    },
+    {
+     "code": "40011",
+     "label": "Society/Association",
+     "sortOrder": 110
+    },
+    {
+     "code": "40012",
+     "label": "Cooperative",
+     "sortOrder": 120
+    }
+   ]
+  },
+  {
+   "code": "crms-investment-security-type",
+   "name": "CRMS investment security types",
+   "description": "Investment security codes; the NIB code book adds the non-interest instruments.",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [
+    {
+     "key": "scheme",
+     "label": "Code book",
+     "type": "Text",
+     "required": false,
+     "description": "Conventional (CRMS), Non-interest (NIB) or Both."
+    }
+   ],
+   "values": [
+    {
+     "code": "INVS001",
+     "label": "Corporate Bond",
+     "sortOrder": 10,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS002",
+     "label": "Federal Government Bond",
+     "sortOrder": 20,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS003",
+     "label": "Shares",
+     "sortOrder": 30,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS004",
+     "label": "State Government Bond",
+     "sortOrder": 40,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS005",
+     "label": "Treasury Bills",
+     "sortOrder": 50,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS006",
+     "label": "regular equity",
+     "sortOrder": 60,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS007",
+     "label": "Euro bonds",
+     "sortOrder": 70,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS008",
+     "label": "Unquoted equities investment",
+     "sortOrder": 80,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS009",
+     "label": "SMEIES bonds",
+     "sortOrder": 90,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS010",
+     "label": "Equities",
+     "sortOrder": 100,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS011",
+     "label": "sub-national bond",
+     "sortOrder": 110,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS012",
+     "label": "supernational bond",
+     "sortOrder": 120,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS013",
+     "label": "Commercial Papers",
+     "sortOrder": 130,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS014",
+     "label": "agency bond",
+     "sortOrder": 140,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS015",
+     "label": "mutual funds",
+     "sortOrder": 150,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS016",
+     "label": "Fixed income securities",
+     "sortOrder": 160,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS017",
+     "label": "CBN Registered Certificates",
+     "sortOrder": 170,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS018",
+     "label": "Other Soverign Bonds",
+     "sortOrder": 180,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS019",
+     "label": "Promissory Notes",
+     "sortOrder": 190,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS020",
+     "label": "AMCON Bonds",
+     "sortOrder": 200,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS021",
+     "label": "Bills Discounted",
+     "sortOrder": 210,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS022",
+     "label": "Certificates of Deposits",
+     "sortOrder": 220,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS023",
+     "label": "Supranational Bonds - AfDB & IFC Bonds",
+     "sortOrder": 230,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS024",
+     "label": "Fixed deposit",
+     "sortOrder": 240,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS025",
+     "label": "Stocks",
+     "sortOrder": 250,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS026",
+     "label": "Dividends",
+     "sortOrder": 260,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS027",
+     "label": "Hybrid Instruments",
+     "sortOrder": 270,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS028",
+     "label": "Bankers’ Acceptance (BAs)",
+     "sortOrder": 280,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS029",
+     "label": "Strips",
+     "sortOrder": 290,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS030",
+     "label": "Certificates of Deposits (CDs)",
+     "sortOrder": 300,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS031",
+     "label": "Medium Term Notes (MTN)",
+     "sortOrder": 310,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS032",
+     "label": "Floating Rate Notes (FRN)",
+     "sortOrder": 320,
+     "attributes": {
+      "scheme": "Both"
+     }
+    },
+    {
+     "code": "INVS010A",
+     "label": "Equity-Musharakah",
+     "sortOrder": 330,
+     "attributes": {
+      "scheme": "Non-interest"
+     }
+    },
+    {
+     "code": "INVS010B",
+     "label": "Equity-Mudarabah",
+     "sortOrder": 340,
+     "attributes": {
+      "scheme": "Non-interest"
+     }
+    },
+    {
+     "code": "INVS033",
+     "label": "Sukuk",
+     "sortOrder": 350,
+     "attributes": {
+      "scheme": "Non-interest"
+     }
+    }
+   ]
+  },
+  {
+   "code": "crms-beneficiary-location",
+   "name": "CRMS beneficiary locations",
+   "description": "CRMS city codes of the beneficiary's location, with their state.",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [
+    {
+     "key": "state",
+     "label": "State",
+     "type": "Text",
+     "required": false,
+     "description": "Code of the state (master data state); blank where the code book gives none."
+    }
+   ],
+   "values": [
+    {
+     "code": "038",
+     "label": "ABA",
+     "sortOrder": 10,
+     "attributes": {
+      "state": "NG-AB"
+     }
+    },
+    {
+     "code": "043",
+     "label": "ABAGANA",
+     "sortOrder": 20,
+     "attributes": {
+      "state": "NG-AN"
+     }
+    },
+    {
+     "code": "248",
+     "label": "ABAK",
+     "sortOrder": 30,
+     "attributes": {
+      "state": "NG-AK"
+     }
+    },
+    {
+     "code": "033",
+     "label": "ABAKALIKI",
+     "sortOrder": 40,
+     "attributes": {
+      "state": "NG-EB"
+     }
+    },
+    {
+     "code": "168",
+     "label": "ABEOKUTA",
+     "sortOrder": 50,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "047",
+     "label": "ABOH MBAISE",
+     "sortOrder": 60,
+     "attributes": {
+      "state": "NG-IM"
+     }
+    },
+    {
+     "code": "169",
+     "label": "ABONEMA",
+     "sortOrder": 70,
+     "attributes": {
+      "state": "NG-RI"
+     }
+    },
+    {
+     "code": "044",
+     "label": "ABRAKA",
+     "sortOrder": 80,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "170",
+     "label": "ABUDU",
+     "sortOrder": 90,
+     "attributes": {
+      "state": "NG-ED"
+     }
+    },
+    {
+     "code": "008",
+     "label": "ABUJA",
+     "sortOrder": 100,
+     "attributes": {
+      "state": "NG-FC"
+     }
+    },
+    {
+     "code": "034",
+     "label": "ADO EKETI",
+     "sortOrder": 110,
+     "attributes": {
+      "state": "NG-EK"
+     }
+    },
+    {
+     "code": "048",
+     "label": "AFIKPO",
+     "sortOrder": 120,
+     "attributes": {
+      "state": "NG-EB"
+     }
+    },
+    {
+     "code": "049",
+     "label": "AGBARA",
+     "sortOrder": 130,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "171",
+     "label": "AGBOR",
+     "sortOrder": 140,
+     "attributes": {
+      "state": "NG-ED"
+     }
+    },
+    {
+     "code": "172",
+     "label": "AGO-IWOYE",
+     "sortOrder": 150,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "062",
+     "label": "AGWU",
+     "sortOrder": 160,
+     "attributes": {
+      "state": "NG-EN"
+     }
+    },
+    {
+     "code": "173",
+     "label": "AHOADA",
+     "sortOrder": 170,
+     "attributes": {
+      "state": "NG-RI"
+     }
+    },
+    {
+     "code": "073",
+     "label": "AJAGBODUDU",
+     "sortOrder": 180,
+     "attributes": {
+      "state": "NG-KO"
+     }
+    },
+    {
+     "code": "174",
+     "label": "AJAOKUTA",
+     "sortOrder": 190,
+     "attributes": {
+      "state": "NG-KO"
+     }
+    },
+    {
+     "code": "120",
+     "label": "AKAMKPA",
+     "sortOrder": 200,
+     "attributes": {
+      "state": "NG-KO"
+     }
+    },
+    {
+     "code": "018",
+     "label": "AKURE",
+     "sortOrder": 210,
+     "attributes": {
+      "state": "NG-ON"
+     }
+    },
+    {
+     "code": "175",
+     "label": "AKWANGA",
+     "sortOrder": 220,
+     "attributes": {
+      "state": "NG-NA"
+     }
+    },
+    {
+     "code": "176",
+     "label": "ALADJA",
+     "sortOrder": 230,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "177",
+     "label": "ANKPA",
+     "sortOrder": 240,
+     "attributes": {
+      "state": "NG-KO"
+     }
+    },
+    {
+     "code": "178",
+     "label": "ARAMOKO-EKITI",
+     "sortOrder": 250,
+     "attributes": {
+      "state": "NG-EK"
+     }
+    },
+    {
+     "code": "179",
+     "label": "ARGUNGU",
+     "sortOrder": 260,
+     "attributes": {
+      "state": "NG-KE"
+     }
+    },
+    {
+     "code": "180",
+     "label": "AROCHUKWU",
+     "sortOrder": 270,
+     "attributes": {
+      "state": "NG-AB"
+     }
+    },
+    {
+     "code": "009",
+     "label": "ASABA",
+     "sortOrder": 280,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "181",
+     "label": "ASHAKA",
+     "sortOrder": 290,
+     "attributes": {
+      "state": "NG-BE"
+     }
+    },
+    {
+     "code": "061",
+     "label": "AUCHI",
+     "sortOrder": 300,
+     "attributes": {
+      "state": "NG-ED"
+     }
+    },
+    {
+     "code": "002",
+     "label": "AWKA",
+     "sortOrder": 310,
+     "attributes": {
+      "state": "NG-IM"
+     }
+    },
+    {
+     "code": "646",
+     "label": "AZARE",
+     "sortOrder": 320,
+     "attributes": {
+      "state": "NG-BA"
+     }
+    },
+    {
+     "code": "099",
+     "label": "BACITA",
+     "sortOrder": 330,
+     "attributes": {
+      "state": "NG-NI"
+     }
+    },
+    {
+     "code": "184",
+     "label": "BADAGRY",
+     "sortOrder": 340,
+     "attributes": {
+      "state": "NG-LA"
+     }
+    },
+    {
+     "code": "185",
+     "label": "BAMA",
+     "sortOrder": 350,
+     "attributes": {
+      "state": "NG-BO"
+     }
+    },
+    {
+     "code": "186",
+     "label": "BARKIN-LADI",
+     "sortOrder": 360,
+     "attributes": {
+      "state": "NG-PL"
+     }
+    },
+    {
+     "code": "003",
+     "label": "BAUCHI",
+     "sortOrder": 370,
+     "attributes": {
+      "state": "NG-BA"
+     }
+    },
+    {
+     "code": "187",
+     "label": "BENDE",
+     "sortOrder": 380,
+     "attributes": {
+      "state": "NG-BE"
+     }
+    },
+    {
+     "code": "188",
+     "label": "BENIN-CITY",
+     "sortOrder": 390,
+     "attributes": {
+      "state": "NG-ED"
+     }
+    },
+    {
+     "code": "682",
+     "label": "BIDA",
+     "sortOrder": 400,
+     "attributes": {
+      "state": "NG-NI"
+     }
+    },
+    {
+     "code": "678",
+     "label": "BILLIRI",
+     "sortOrder": 410,
+     "attributes": {
+      "state": "NG-GO"
+     }
+    },
+    {
+     "code": "027",
+     "label": "BIRNIN KEBBI",
+     "sortOrder": 420,
+     "attributes": {
+      "state": "NG-KE"
+     }
+    },
+    {
+     "code": "100",
+     "label": "BIRNIN KUDU",
+     "sortOrder": 430,
+     "attributes": {
+      "state": "NG-KE"
+     }
+    },
+    {
+     "code": "189",
+     "label": "BIU",
+     "sortOrder": 440,
+     "attributes": {
+      "state": "NG-BO"
+     }
+    },
+    {
+     "code": "190",
+     "label": "BORI-OGONI",
+     "sortOrder": 450,
+     "attributes": {
+      "state": "NG-RI"
+     }
+    },
+    {
+     "code": "191",
+     "label": "BUKURU",
+     "sortOrder": 460,
+     "attributes": {
+      "state": "NG-PL"
+     }
+    },
+    {
+     "code": "192",
+     "label": "BURUTU",
+     "sortOrder": 470,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "007",
+     "label": "CALABAR",
+     "sortOrder": 480,
+     "attributes": {
+      "state": "NG-CR"
+     }
+    },
+    {
+     "code": "031",
+     "label": "DAMATURU",
+     "sortOrder": 490,
+     "attributes": {
+      "state": "NG-YO"
+     }
+    },
+    {
+     "code": "193",
+     "label": "DAURA",
+     "sortOrder": 500,
+     "attributes": {
+      "state": "NG-KT"
+     }
+    },
+    {
+     "code": "026",
+     "label": "DUTSE",
+     "sortOrder": 510,
+     "attributes": {
+      "state": "NG-JI"
+     }
+    },
+    {
+     "code": "042",
+     "label": "EBHOHIMI",
+     "sortOrder": 520,
+     "attributes": {
+      "state": "NG-ED"
+     }
+    },
+    {
+     "code": "077",
+     "label": "EDE",
+     "sortOrder": 530,
+     "attributes": {
+      "state": "NG-OS"
+     }
+    },
+    {
+     "code": "080",
+     "label": "EDJEBA",
+     "sortOrder": 540,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "074",
+     "label": "EFFURUN",
+     "sortOrder": 550,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "083",
+     "label": "EHERE",
+     "sortOrder": 560
+    },
+    {
+     "code": "024",
+     "label": "EHOR",
+     "sortOrder": 570,
+     "attributes": {
+      "state": "NG-KO"
+     }
+    },
+    {
+     "code": "117",
+     "label": "EKET",
+     "sortOrder": 580,
+     "attributes": {
+      "state": "NG-AK"
+     }
+    },
+    {
+     "code": "078",
+     "label": "EKPOMA",
+     "sortOrder": 590,
+     "attributes": {
+      "state": "NG-ED"
+     }
+    },
+    {
+     "code": "075",
+     "label": "EKU",
+     "sortOrder": 600,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "076",
+     "label": "EKULU",
+     "sortOrder": 610,
+     "attributes": {
+      "state": "NG-EN"
+     }
+    },
+    {
+     "code": "025",
+     "label": "ENUGU",
+     "sortOrder": 620,
+     "attributes": {
+      "state": "NG-EN"
+     }
+    },
+    {
+     "code": "082",
+     "label": "ERINLE",
+     "sortOrder": 630,
+     "attributes": {
+      "state": "NG-OS"
+     }
+    },
+    {
+     "code": "081",
+     "label": "ERUWA",
+     "sortOrder": 640,
+     "attributes": {
+      "state": "NG-OY"
+     }
+    },
+    {
+     "code": "116",
+     "label": "ETINAN",
+     "sortOrder": 650,
+     "attributes": {
+      "state": "NG-AK"
+     }
+    },
+    {
+     "code": "079",
+     "label": "EWU",
+     "sortOrder": 660,
+     "attributes": {
+      "state": "NG-ED"
+     }
+    },
+    {
+     "code": "085",
+     "label": "FUNTUA",
+     "sortOrder": 670,
+     "attributes": {
+      "state": "NG-KT"
+     }
+    },
+    {
+     "code": "194",
+     "label": "GANYE",
+     "sortOrder": 680,
+     "attributes": {
+      "state": "NG-AD"
+     }
+    },
+    {
+     "code": "086",
+     "label": "GASHUA",
+     "sortOrder": 690,
+     "attributes": {
+      "state": "NG-YO"
+     }
+    },
+    {
+     "code": "087",
+     "label": "GBOGAN",
+     "sortOrder": 700,
+     "attributes": {
+      "state": "NG-OY"
+     }
+    },
+    {
+     "code": "066",
+     "label": "GBOKO",
+     "sortOrder": 710,
+     "attributes": {
+      "state": "NG-BE"
+     }
+    },
+    {
+     "code": "035",
+     "label": "GOMBE",
+     "sortOrder": 720,
+     "attributes": {
+      "state": "NG-GO"
+     }
+    },
+    {
+     "code": "195",
+     "label": "GUMEL",
+     "sortOrder": 730,
+     "attributes": {
+      "state": "NG-JI"
+     }
+    },
+    {
+     "code": "037",
+     "label": "GUSSAU",
+     "sortOrder": 740,
+     "attributes": {
+      "state": "NG-ZA"
+     }
+    },
+    {
+     "code": "196",
+     "label": "GWARZO",
+     "sortOrder": 750,
+     "attributes": {
+      "state": "NG-KN"
+     }
+    },
+    {
+     "code": "089",
+     "label": "HADEJIA",
+     "sortOrder": 760,
+     "attributes": {
+      "state": "NG-JI"
+     }
+    },
+    {
+     "code": "019",
+     "label": "IBADAN",
+     "sortOrder": 770,
+     "attributes": {
+      "state": "NG-OY"
+     }
+    },
+    {
+     "code": "065",
+     "label": "IDAH",
+     "sortOrder": 780,
+     "attributes": {
+      "state": "NG-KO"
+     }
+    },
+    {
+     "code": "162",
+     "label": "IDANRE",
+     "sortOrder": 790,
+     "attributes": {
+      "state": "NG-ON"
+     }
+    },
+    {
+     "code": "197",
+     "label": "IDO-ANI",
+     "sortOrder": 800,
+     "attributes": {
+      "state": "NG-ON"
+     }
+    },
+    {
+     "code": "135",
+     "label": "IFO",
+     "sortOrder": 810,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "198",
+     "label": "IFON",
+     "sortOrder": 820,
+     "attributes": {
+      "state": "NG-ON"
+     }
+    },
+    {
+     "code": "199",
+     "label": "IGARRA",
+     "sortOrder": 830,
+     "attributes": {
+      "state": "NG-ED"
+     }
+    },
+    {
+     "code": "151",
+     "label": "IHIALA",
+     "sortOrder": 840,
+     "attributes": {
+      "state": "NG-AN"
+     }
+    },
+    {
+     "code": "201",
+     "label": "IJEBU IFE",
+     "sortOrder": 850,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "202",
+     "label": "IJEBU IGBO",
+     "sortOrder": 860,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "124",
+     "label": "IJEBU IJESHA",
+     "sortOrder": 870,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "204",
+     "label": "IJEBU ODE",
+     "sortOrder": 880,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "203",
+     "label": "IJEBU-MUSHIN",
+     "sortOrder": 890,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "126",
+     "label": "IKARE",
+     "sortOrder": 900,
+     "attributes": {
+      "state": "NG-ON"
+     }
+    },
+    {
+     "code": "106",
+     "label": "IKENNE",
+     "sortOrder": 910,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "205",
+     "label": "IKERE-EKITI",
+     "sortOrder": 920,
+     "attributes": {
+      "state": "NG-EK"
+     }
+    },
+    {
+     "code": "125",
+     "label": "IKIRUN",
+     "sortOrder": 930,
+     "attributes": {
+      "state": "NG-OS"
+     }
+    },
+    {
+     "code": "206",
+     "label": "IKOLE-EKITI",
+     "sortOrder": 940,
+     "attributes": {
+      "state": "NG-EK"
+     }
+    },
+    {
+     "code": "207",
+     "label": "IKOM",
+     "sortOrder": 950,
+     "attributes": {
+      "state": "NG-CR"
+     }
+    },
+    {
+     "code": "046",
+     "label": "IKOT ABASI",
+     "sortOrder": 960,
+     "attributes": {
+      "state": "NG-AK"
+     }
+    },
+    {
+     "code": "118",
+     "label": "IKOT EPENE",
+     "sortOrder": 970,
+     "attributes": {
+      "state": "NG-AK"
+     }
+    },
+    {
+     "code": "119",
+     "label": "IKOT IBIOK",
+     "sortOrder": 980,
+     "attributes": {
+      "state": "NG-AK"
+     }
+    },
+    {
+     "code": "131",
+     "label": "ILA-ORAGUN",
+     "sortOrder": 990,
+     "attributes": {
+      "state": "NG-OS"
+     }
+    },
+    {
+     "code": "127",
+     "label": "ILARA",
+     "sortOrder": 1000,
+     "attributes": {
+      "state": "NG-ON"
+     }
+    },
+    {
+     "code": "129",
+     "label": "ILARA-REMO",
+     "sortOrder": 1010,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "121",
+     "label": "ILE-IFE",
+     "sortOrder": 1020,
+     "attributes": {
+      "state": "NG-OS"
+     }
+    },
+    {
+     "code": "122",
+     "label": "ILESHA",
+     "sortOrder": 1030,
+     "attributes": {
+      "state": "NG-OS"
+     }
+    },
+    {
+     "code": "123",
+     "label": "ILISHAN-REMO",
+     "sortOrder": 1040,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "130",
+     "label": "ILLAH-OSHIMILLI",
+     "sortOrder": 1050,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "208",
+     "label": "ILORIN",
+     "sortOrder": 1060,
+     "attributes": {
+      "state": "NG-KW"
+     }
+    },
+    {
+     "code": "128",
+     "label": "ILUPEJU-EKITI",
+     "sortOrder": 1070,
+     "attributes": {
+      "state": "NG-EK"
+     }
+    },
+    {
+     "code": "097",
+     "label": "IPEE",
+     "sortOrder": 1080,
+     "attributes": {
+      "state": "NG-KW"
+     }
+    },
+    {
+     "code": "134",
+     "label": "IPERU",
+     "sortOrder": 1090,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "136",
+     "label": "IPOTI-EKITI",
+     "sortOrder": 1100,
+     "attributes": {
+      "state": "NG-EK"
+     }
+    },
+    {
+     "code": "133",
+     "label": "IRRI",
+     "sortOrder": 1110,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "209",
+     "label": "IRRUA",
+     "sortOrder": 1120,
+     "attributes": {
+      "state": "NG-ED"
+     }
+    },
+    {
+     "code": "210",
+     "label": "ISEYIN",
+     "sortOrder": 1130,
+     "attributes": {
+      "state": "NG-OY"
+     }
+    },
+    {
+     "code": "156",
+     "label": "ISIOKPO",
+     "sortOrder": 1140,
+     "attributes": {
+      "state": "NG-RI"
+     }
+    },
+    {
+     "code": "160",
+     "label": "ITA-OGBOLU",
+     "sortOrder": 1150,
+     "attributes": {
+      "state": "NG-ON"
+     }
+    },
+    {
+     "code": "211",
+     "label": "ITU",
+     "sortOrder": 1160,
+     "attributes": {
+      "state": "NG-AK"
+     }
+    },
+    {
+     "code": "132",
+     "label": "IWO",
+     "sortOrder": 1170,
+     "attributes": {
+      "state": "NG-OS"
+     }
+    },
+    {
+     "code": "090",
+     "label": "JAJI",
+     "sortOrder": 1180,
+     "attributes": {
+      "state": "NG-KD"
+     }
+    },
+    {
+     "code": "030",
+     "label": "JALINGO",
+     "sortOrder": 1190,
+     "attributes": {
+      "state": "NG-JI"
+     }
+    },
+    {
+     "code": "091",
+     "label": "JEGA",
+     "sortOrder": 1200,
+     "attributes": {
+      "state": "NG-KE"
+     }
+    },
+    {
+     "code": "020",
+     "label": "JOS",
+     "sortOrder": 1210,
+     "attributes": {
+      "state": "NG-PL"
+     }
+    },
+    {
+     "code": "212",
+     "label": "KABBA",
+     "sortOrder": 1220,
+     "attributes": {
+      "state": "NG-KO"
+     }
+    },
+    {
+     "code": "011",
+     "label": "KADUNA",
+     "sortOrder": 1230,
+     "attributes": {
+      "state": "NG-KD"
+     }
+    },
+    {
+     "code": "092",
+     "label": "KAFANCHAN",
+     "sortOrder": 1240,
+     "attributes": {
+      "state": "NG-KD"
+     }
+    },
+    {
+     "code": "213",
+     "label": "KAGARA",
+     "sortOrder": 1250,
+     "attributes": {
+      "state": "NG-NI"
+     }
+    },
+    {
+     "code": "012",
+     "label": "KANO",
+     "sortOrder": 1260,
+     "attributes": {
+      "state": "NG-KN"
+     }
+    },
+    {
+     "code": "013",
+     "label": "KATSINA",
+     "sortOrder": 1270,
+     "attributes": {
+      "state": "NG-KT"
+     }
+    },
+    {
+     "code": "214",
+     "label": "KATSINA-ALA",
+     "sortOrder": 1280,
+     "attributes": {
+      "state": "NG-BE"
+     }
+    },
+    {
+     "code": "215",
+     "label": "KAZAURE",
+     "sortOrder": 1290,
+     "attributes": {
+      "state": "NG-JI"
+     }
+    },
+    {
+     "code": "216",
+     "label": "KEFFI",
+     "sortOrder": 1300,
+     "attributes": {
+      "state": "NG-NA"
+     }
+    },
+    {
+     "code": "093",
+     "label": "KONTAGORA",
+     "sortOrder": 1310,
+     "attributes": {
+      "state": "NG-NI"
+     }
+    },
+    {
+     "code": "094",
+     "label": "KWALE",
+     "sortOrder": 1320,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "095",
+     "label": "KWANDE",
+     "sortOrder": 1330,
+     "attributes": {
+      "state": "NG-BE"
+     }
+    },
+    {
+     "code": "036",
+     "label": "LAFIA",
+     "sortOrder": 1340,
+     "attributes": {
+      "state": "NG-NA"
+     }
+    },
+    {
+     "code": "217",
+     "label": "LAFIAJI",
+     "sortOrder": 1350,
+     "attributes": {
+      "state": "NG-ON"
+     }
+    },
+    {
+     "code": "015",
+     "label": "LAGOS",
+     "sortOrder": 1360,
+     "attributes": {
+      "state": "NG-LA"
+     }
+    },
+    {
+     "code": "028",
+     "label": "LOKOJA",
+     "sortOrder": 1370,
+     "attributes": {
+      "state": "NG-KO"
+     }
+    },
+    {
+     "code": "674",
+     "label": "MAIDUGURI",
+     "sortOrder": 1380,
+     "attributes": {
+      "state": "NG-BO"
+     }
+    },
+    {
+     "code": "005",
+     "label": "MAKURDI",
+     "sortOrder": 1390,
+     "attributes": {
+      "state": "NG-BE"
+     }
+    },
+    {
+     "code": "102",
+     "label": "MBIDI",
+     "sortOrder": 1400,
+     "attributes": {
+      "state": "NG-IM"
+     }
+    },
+    {
+     "code": "103",
+     "label": "MBIDI-ORU",
+     "sortOrder": 1410,
+     "attributes": {
+      "state": "NG-IM"
+     }
+    },
+    {
+     "code": "016",
+     "label": "MINNA",
+     "sortOrder": 1420,
+     "attributes": {
+      "state": "NG-NI"
+     }
+    },
+    {
+     "code": "218",
+     "label": "MISSAU",
+     "sortOrder": 1430,
+     "attributes": {
+      "state": "NG-BA"
+     }
+    },
+    {
+     "code": "219",
+     "label": "MUBI",
+     "sortOrder": 1440,
+     "attributes": {
+      "state": "NG-AD"
+     }
+    },
+    {
+     "code": "220",
+     "label": "NASSARAWA",
+     "sortOrder": 1450,
+     "attributes": {
+      "state": "NG-NA"
+     }
+    },
+    {
+     "code": "104",
+     "label": "NASSARAWA KANO",
+     "sortOrder": 1460,
+     "attributes": {
+      "state": "NG-KN"
+     }
+    },
+    {
+     "code": "088",
+     "label": "NEW BUSSA",
+     "sortOrder": 1470,
+     "attributes": {
+      "state": "NG-NI"
+     }
+    },
+    {
+     "code": "221",
+     "label": "NGURU",
+     "sortOrder": 1480,
+     "attributes": {
+      "state": "NG-NI"
+     }
+    },
+    {
+     "code": "108",
+     "label": "NGWA",
+     "sortOrder": 1490,
+     "attributes": {
+      "state": "NG-AB"
+     }
+    },
+    {
+     "code": "222",
+     "label": "NIMO",
+     "sortOrder": 1500,
+     "attributes": {
+      "state": "NG-AN"
+     }
+    },
+    {
+     "code": "105",
+     "label": "NKALAGU",
+     "sortOrder": 1510,
+     "attributes": {
+      "state": "NG-EB"
+     }
+    },
+    {
+     "code": "045",
+     "label": "NNEWI",
+     "sortOrder": 1520,
+     "attributes": {
+      "state": "NG-AN"
+     }
+    },
+    {
+     "code": "107",
+     "label": "NNOBI",
+     "sortOrder": 1530,
+     "attributes": {
+      "state": "NG-AN"
+     }
+    },
+    {
+     "code": "084",
+     "label": "NSUKKA",
+     "sortOrder": 1540,
+     "attributes": {
+      "state": "NG-EN"
+     }
+    },
+    {
+     "code": "109",
+     "label": "NTEJE",
+     "sortOrder": 1550,
+     "attributes": {
+      "state": "NG-AN"
+     }
+    },
+    {
+     "code": "223",
+     "label": "OBIARUKU",
+     "sortOrder": 1560,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "224",
+     "label": "OBUDU",
+     "sortOrder": 1570,
+     "attributes": {
+      "state": "NG-CR"
+     }
+    },
+    {
+     "code": "225",
+     "label": "ODE-REMO",
+     "sortOrder": 1580,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "139",
+     "label": "ODOGBOLU",
+     "sortOrder": 1590,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "096",
+     "label": "OFFA",
+     "sortOrder": 1600,
+     "attributes": {
+      "state": "NG-KW"
+     }
+    },
+    {
+     "code": "138",
+     "label": "OGBERE",
+     "sortOrder": 1610,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "226",
+     "label": "OGBOMOSO",
+     "sortOrder": 1620,
+     "attributes": {
+      "state": "NG-OY"
+     }
+    },
+    {
+     "code": "227",
+     "label": "OGHARA",
+     "sortOrder": 1630,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "150",
+     "label": "OGIDI",
+     "sortOrder": 1640,
+     "attributes": {
+      "state": "NG-AN"
+     }
+    },
+    {
+     "code": "152",
+     "label": "OGOJA",
+     "sortOrder": 1650,
+     "attributes": {
+      "state": "NG-CR"
+     }
+    },
+    {
+     "code": "155",
+     "label": "OGUTA",
+     "sortOrder": 1660,
+     "attributes": {
+      "state": "NG-IM"
+     }
+    },
+    {
+     "code": "153",
+     "label": "OGWASHIKWU",
+     "sortOrder": 1670,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "165",
+     "label": "OJI RIVER",
+     "sortOrder": 1680,
+     "attributes": {
+      "state": "NG-EN"
+     }
+    },
+    {
+     "code": "167",
+     "label": "OKENE",
+     "sortOrder": 1690,
+     "attributes": {
+      "state": "NG-KO"
+     }
+    },
+    {
+     "code": "158",
+     "label": "OKIGWE",
+     "sortOrder": 1700,
+     "attributes": {
+      "state": "NG-IM"
+     }
+    },
+    {
+     "code": "161",
+     "label": "OKITIPUPA",
+     "sortOrder": 1710,
+     "attributes": {
+      "state": "NG-ON"
+     }
+    },
+    {
+     "code": "072",
+     "label": "OLEH",
+     "sortOrder": 1720,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "228",
+     "label": "OMU",
+     "sortOrder": 1730,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "098",
+     "label": "OMUARAN",
+     "sortOrder": 1740,
+     "attributes": {
+      "state": "NG-KW"
+     }
+    },
+    {
+     "code": "163",
+     "label": "ONDO",
+     "sortOrder": 1750,
+     "attributes": {
+      "state": "NG-ON"
+     }
+    },
+    {
+     "code": "041",
+     "label": "ONITSHA",
+     "sortOrder": 1760,
+     "attributes": {
+      "state": "NG-AN"
+     }
+    },
+    {
+     "code": "229",
+     "label": "ONNE",
+     "sortOrder": 1770,
+     "attributes": {
+      "state": "NG-RI"
+     }
+    },
+    {
+     "code": "154",
+     "label": "OREROKPE",
+     "sortOrder": 1780,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "157",
+     "label": "ORLU",
+     "sortOrder": 1790,
+     "attributes": {
+      "state": "NG-IM"
+     }
+    },
+    {
+     "code": "029",
+     "label": "OSHOGBO",
+     "sortOrder": 1800,
+     "attributes": {
+      "state": "NG-OS"
+     }
+    },
+    {
+     "code": "137",
+     "label": "OTTA",
+     "sortOrder": 1810,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "230",
+     "label": "OTURKPO",
+     "sortOrder": 1820,
+     "attributes": {
+      "state": "NG-BE"
+     }
+    },
+    {
+     "code": "164",
+     "label": "OWAN",
+     "sortOrder": 1830,
+     "attributes": {
+      "state": "NG-ED"
+     }
+    },
+    {
+     "code": "010",
+     "label": "OWERRI",
+     "sortOrder": 1840,
+     "attributes": {
+      "state": "NG-IM"
+     }
+    },
+    {
+     "code": "159",
+     "label": "OWO",
+     "sortOrder": 1850,
+     "attributes": {
+      "state": "NG-ON"
+     }
+    },
+    {
+     "code": "063",
+     "label": "OYO",
+     "sortOrder": 1860,
+     "attributes": {
+      "state": "NG-OY"
+     }
+    },
+    {
+     "code": "231",
+     "label": "OZORO",
+     "sortOrder": 1870,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "232",
+     "label": "PANKSHIN",
+     "sortOrder": 1880,
+     "attributes": {
+      "state": "NG-PL"
+     }
+    },
+    {
+     "code": "233",
+     "label": "PATEGI",
+     "sortOrder": 1890,
+     "attributes": {
+      "state": "NG-KW"
+     }
+    },
+    {
+     "code": "021",
+     "label": "PORT-HARCOURT",
+     "sortOrder": 1900,
+     "attributes": {
+      "state": "NG-RI"
+     }
+    },
+    {
+     "code": "234",
+     "label": "POTISKUM",
+     "sortOrder": 1910,
+     "attributes": {
+      "state": "NG-YO"
+     }
+    },
+    {
+     "code": "235",
+     "label": "RIJAU",
+     "sortOrder": 1920,
+     "attributes": {
+      "state": "NG-NI"
+     }
+    },
+    {
+     "code": "236",
+     "label": "SABONGIDA-ORA",
+     "sortOrder": 1930,
+     "attributes": {
+      "state": "NG-ED"
+     }
+    },
+    {
+     "code": "112",
+     "label": "SAGAMU",
+     "sortOrder": 1940,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "111",
+     "label": "SANGO-OTA",
+     "sortOrder": 1950,
+     "attributes": {
+      "state": "NG-OG"
+     }
+    },
+    {
+     "code": "070",
+     "label": "SAPELE",
+     "sortOrder": 1960,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "113",
+     "label": "SHAKI",
+     "sortOrder": 1970,
+     "attributes": {
+      "state": "NG-OY"
+     }
+    },
+    {
+     "code": "114",
+     "label": "SHARADA",
+     "sortOrder": 1980,
+     "attributes": {
+      "state": "NG-KN"
+     }
+    },
+    {
+     "code": "237",
+     "label": "SHENDAM",
+     "sortOrder": 1990,
+     "attributes": {
+      "state": "NG-PL"
+     }
+    },
+    {
+     "code": "022",
+     "label": "SOKOTO",
+     "sortOrder": 2000,
+     "attributes": {
+      "state": "NG-SO"
+     }
+    },
+    {
+     "code": "115",
+     "label": "SULEJA",
+     "sortOrder": 2010,
+     "attributes": {
+      "state": "NG-NI"
+     }
+    },
+    {
+     "code": "238",
+     "label": "TALATA-MAFARA",
+     "sortOrder": 2020,
+     "attributes": {
+      "state": "NG-ZA"
+     }
+    },
+    {
+     "code": "239",
+     "label": "UBIAJI",
+     "sortOrder": 2030,
+     "attributes": {
+      "state": "NG-ED"
+     }
+    },
+    {
+     "code": "240",
+     "label": "UDI",
+     "sortOrder": 2040,
+     "attributes": {
+      "state": "NG-EN"
+     }
+    },
+    {
+     "code": "071",
+     "label": "UGHELLI",
+     "sortOrder": 2050,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "023",
+     "label": "UMUAHIA",
+     "sortOrder": 2060,
+     "attributes": {
+      "state": "NG-AB"
+     }
+    },
+    {
+     "code": "241",
+     "label": "UMUNEDE",
+     "sortOrder": 2070,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "242",
+     "label": "UROMI",
+     "sortOrder": 2080,
+     "attributes": {
+      "state": "NG-ED"
+     }
+    },
+    {
+     "code": "166",
+     "label": "UWANI",
+     "sortOrder": 2090,
+     "attributes": {
+      "state": "NG-EN"
+     }
+    },
+    {
+     "code": "001",
+     "label": "UYO",
+     "sortOrder": 2100,
+     "attributes": {
+      "state": "NG-AK"
+     }
+    },
+    {
+     "code": "243",
+     "label": "UZUAKOLI",
+     "sortOrder": 2110,
+     "attributes": {
+      "state": "NG-AB"
+     }
+    },
+    {
+     "code": "110",
+     "label": "VOM",
+     "sortOrder": 2120,
+     "attributes": {
+      "state": "NG-PL"
+     }
+    },
+    {
+     "code": "039",
+     "label": "WARRI",
+     "sortOrder": 2130,
+     "attributes": {
+      "state": "NG-DE"
+     }
+    },
+    {
+     "code": "101",
+     "label": "WUKARI",
+     "sortOrder": 2140,
+     "attributes": {
+      "state": "NG-TA"
+     }
+    },
+    {
+     "code": "245",
+     "label": "YABO",
+     "sortOrder": 2150,
+     "attributes": {
+      "state": "NG-SO"
+     }
+    },
+    {
+     "code": "246",
+     "label": "YELWA",
+     "sortOrder": 2160,
+     "attributes": {
+      "state": "NG-KE"
+     }
+    },
+    {
+     "code": "032",
+     "label": "YENOGOA",
+     "sortOrder": 2170,
+     "attributes": {
+      "state": "NG-BY"
+     }
+    },
+    {
+     "code": "004",
+     "label": "YOLA",
+     "sortOrder": 2180,
+     "attributes": {
+      "state": "NG-AD"
+     }
+    },
+    {
+     "code": "069",
+     "label": "ZARIA",
+     "sortOrder": 2190,
+     "attributes": {
+      "state": "NG-KD"
+     }
+    },
+    {
+     "code": "247",
+     "label": "ZURU",
+     "sortOrder": 2200,
+     "attributes": {
+      "state": "NG-KE"
+     }
+    },
+    {
+     "code": "249",
+     "label": "FOREIGN",
+     "sortOrder": 2210
+    }
+   ]
+  },
+  {
+   "code": "crms-relationship-type",
+   "name": "CRMS relationship types",
+   "description": "The borrower's relationship with the bank reported to CRMS (insider-related, PEP, FEP). Not the KYC relationship types (director, guarantor ...).",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [],
+   "values": [
+    {
+     "code": "RT001",
+     "label": "Regular Client",
+     "sortOrder": 10
+    },
+    {
+     "code": "RT002",
+     "label": "Insider Related - Directors",
+     "sortOrder": 20
+    },
+    {
+     "code": "RT003",
+     "label": "Insider Related - Executive Mgt",
+     "sortOrder": 30
+    },
+    {
+     "code": "RT004",
+     "label": "Insider Related - Non-Exec Staff",
+     "sortOrder": 40
+    },
+    {
+     "code": "RT005",
+     "label": "Subsidiaries/Affiliates",
+     "sortOrder": 50
+    },
+    {
+     "code": "RT006",
+     "label": "Politically Exposed Person (PEP)",
+     "sortOrder": 60
+    },
+    {
+     "code": "RT007",
+     "label": "Financially Exposed Person (FEP)",
+     "sortOrder": 70
+    }
+   ]
+  },
+  {
+   "code": "crms-company-size",
+   "name": "CRMS company sizes",
+   "description": "Size of a non-individual borrower, with the criteria published in the CRMS code book (employees and any other criterion shall be met). Classifying a borrower stays a user decision.",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [
+    {
+     "key": "employees",
+     "label": "Employees (full time)",
+     "type": "Text",
+     "required": false,
+     "description": null
+    },
+    {
+     "key": "totalAssets",
+     "label": "Total assets (excl. land & buildings)",
+     "type": "Text",
+     "required": false,
+     "description": null
+    },
+    {
+     "key": "annualTurnover",
+     "label": "Annual turnover",
+     "type": "Text",
+     "required": false,
+     "description": null
+    }
+   ],
+   "values": [
+    {
+     "code": "CS001",
+     "label": "Micro",
+     "sortOrder": 10,
+     "attributes": {
+      "employees": "< 10",
+      "totalAssets": "< N10m",
+      "annualTurnover": "< N20m"
+     }
+    },
+    {
+     "code": "CS002",
+     "label": "Small",
+     "sortOrder": 20,
+     "attributes": {
+      "employees": "10 - 49",
+      "totalAssets": "N10m - N100m",
+      "annualTurnover": "N20m - N200m"
+     }
+    },
+    {
+     "code": "CS003",
+     "label": "Medium",
+     "sortOrder": 30,
+     "attributes": {
+      "employees": "50 - 199",
+      "totalAssets": "N101m - N500m",
+      "annualTurnover": "N201m - N1bn"
+     }
+    },
+    {
+     "code": "CS004",
+     "label": "Large",
+     "sortOrder": 40,
+     "attributes": {
+      "employees": "200 and above",
+      "totalAssets": "> N500m",
+      "annualTurnover": "> N1bn"
+     }
+    },
+    {
+     "code": "CS005",
+     "label": "Multi National",
+     "sortOrder": 50,
+     "attributes": {
+      "employees": "200 and above",
+      "totalAssets": "> N500m",
+      "annualTurnover": "> N1bn"
+     }
+    }
+   ]
+  },
+  {
+   "code": "crms-funding-source",
+   "name": "CRMS funding sources",
+   "description": "Source of the funds lent (balance sheet, CBN / government intervention funds, NGOs, foreign lines).",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [],
+   "values": [
+    {
+     "code": "FS1000",
+     "label": "Balance Sheet",
+     "sortOrder": 10
+    },
+    {
+     "code": "FS2001",
+     "label": "CBN Intervention Funds - Agriculture Credit Guarantee Scheme Fund (ACGSF)",
+     "sortOrder": 20
+    },
+    {
+     "code": "FS2002",
+     "label": "CBN Intervention Funds - Commercial Agriculture Credit Scheme (CACS)",
+     "sortOrder": 30
+    },
+    {
+     "code": "FS2003",
+     "label": "CBN Intervention Funds - Nigeria Incentive-based Risk sharing System for Agricultural Lending (NIRSAL)",
+     "sortOrder": 40
+    },
+    {
+     "code": "FS2004",
+     "label": "CBN Intervention Funds - Power & Airline Intervention Fund (PAIF)",
+     "sortOrder": 50
+    },
+    {
+     "code": "FS2005",
+     "label": "CBN Intervention Funds - Nigeria Electricity Market Stabilization Fund (NEMSF)",
+     "sortOrder": 60
+    },
+    {
+     "code": "FS2006",
+     "label": "CBN Intervention Funds - Real Sector Support Facility (RSSF)",
+     "sortOrder": 70
+    },
+    {
+     "code": "FS2007",
+     "label": "CBN Intervention Funds - SME Credit Guarantee Scheme (SMECGS)",
+     "sortOrder": 80
+    },
+    {
+     "code": "FS2008",
+     "label": "CBN Intervention Funds - SME Re-structuring and Refinancing Facility (SMERRF)",
+     "sortOrder": 90
+    },
+    {
+     "code": "FS2009",
+     "label": "CBN Intervention Funds - Micro Small and Medium Enterprises Development Fund (MSMEDF)",
+     "sortOrder": 100
+    },
+    {
+     "code": "FS2010",
+     "label": "CBN Intervention Funds - Anchor Borrowers’ Programme (ABP)",
+     "sortOrder": 110
+    },
+    {
+     "code": "FS2011",
+     "label": "CBN Intervention Funds - Nigeria Textile Intervention Fund",
+     "sortOrder": 120
+    },
+    {
+     "code": "FS2012",
+     "label": "CBN Intervention Funds - Non-Oil Export Stimulation Facility (ESF)",
+     "sortOrder": 130
+    },
+    {
+     "code": "FS2013",
+     "label": "CBN Intervention Funds - Youth Entrepreneurship Development Programme (YEDP)",
+     "sortOrder": 140
+    },
+    {
+     "code": "FS3000",
+     "label": "Federal Govt. Intervention Funds",
+     "sortOrder": 150
+    },
+    {
+     "code": "FS4000",
+     "label": "State Govt. Intervention Funds",
+     "sortOrder": 160
+    },
+    {
+     "code": "FS5000",
+     "label": "NGO - Local",
+     "sortOrder": 170
+    },
+    {
+     "code": "FS6001",
+     "label": "NGO - International",
+     "sortOrder": 180
+    },
+    {
+     "code": "FS6000",
+     "label": "Foreign Credit Line",
+     "sortOrder": 190
+    }
+   ]
+  },
+  {
+   "code": "crms-dishonoured-cheque",
+   "name": "CRMS dishonoured cheque reasons",
+   "description": "Reasons a cheque was dishonoured, reported to CRMS.",
+   "module": "crms",
+   "parentList": null,
+   "attributes": [],
+   "values": [
+    {
+     "code": "IF",
+     "label": "Insufficient funds",
+     "sortOrder": 10
+    },
+    {
+     "code": "DCR",
+     "label": "Drawers Confirmation Required",
+     "sortOrder": 20
+    },
+    {
+     "code": "MI",
+     "label": "Mandate Irregular",
+     "sortOrder": 30
+    },
+    {
+     "code": "SC",
+     "label": "Stop Cheque",
+     "sortOrder": 40
+    }
+   ]
+  }
+ ]
+}
