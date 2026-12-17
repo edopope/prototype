@@ -5,6 +5,7 @@ import { NAV } from "./auth-helpers";
 const denied = /you don't have access to this/i;
 
 test("Account Officer: no Admin, no AI console, Operations is view-only, direct URLs are gated @mobile", async ({ page, isMobile }) => {
+  test.setTimeout(180_000); // first-time dev-server route compiles (admin, ai, operations) are slow
   await signInAs(page, "account-officer");
   const nav = page.getByRole("navigation", { name: "Main" }).first();
   if (!isMobile) {
