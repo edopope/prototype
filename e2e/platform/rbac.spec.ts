@@ -10,7 +10,8 @@ test("Account Officer: no Admin, no AI console, Operations is view-only, direct 
   if (!isMobile) {
     await expect(nav.getByText("Users & roles", { exact: true })).toHaveCount(0);
     await expect(nav.getByText("AI analytics", { exact: true })).toHaveCount(0);
-    await expect(nav.getByText("Operations", { exact: true }).first()).toBeVisible();
+    // Operations is hidden from the Account Officer menu (role nav); the page stays reachable by URL, view-only.
+    await expect(nav.getByText("Operations", { exact: true })).toHaveCount(0);
   }
 
   await page.goto("/admin/");
