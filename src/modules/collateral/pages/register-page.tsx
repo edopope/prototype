@@ -40,6 +40,8 @@ import { useRule } from "@/lib/platform/rules";
 import { useScope } from "@/lib/platform/scope";
 import { daysBetween } from "@/modules/monitoring/logic";
 import { moTones } from "../data";
+import { insuranceLabel, insuranceTones } from "./insurance-page";
+import { insuranceStatus, revaluationDue, revaluationOverdue } from "../cover";
 import { buildCollateralAlerts, collateralAbilities, haircutFor, perfectionTones } from "../logic";
 import { registerCollateral, requestVerification, sendReminders } from "../service";
 import { useCollateralView, type CollateralView } from "../store";
@@ -71,6 +73,7 @@ export function CollateralRegisterPage() {
   const queue = useMyApprovalQueue(actor);
   const insWarn = useRule<number>("collateral.insurance.warningDays");
   const minCoverPct = useRule<number>("collateral.margin.minCoverPct");
+  const cycleMonths = useRule<number>("collateral.revaluation.cycleMonths");
   const [scope, setScope] = useState<"all" | "mine">("all");
   const [message, setMessage] = useState<string | null>(null);
 
@@ -167,7 +170,44 @@ export function CollateralRegisterPage() {
     { id: "cover", header: "Cover", accessor: "cover", numeric: true, sortable: true, cell: (r) => (r.exposure > 0 ? pct(r.cover * 100, 0) : "—") },
     { id: "perfection", header: "Perfection", accessor: "perfection", sortable: true, cell: (r) => <StatusBadge status={r.perfection} tones={perfectionTones} /> },
     { id: "mo", header: "MO verification", accessor: (r) => r.verification.status, sortable: true, cell: (r) => <StatusBadge status={r.verification.status} tones={moTones} /> },
-    { id: "reval", header: "Next revaluation", accessor: "nextRevaluation", hidden: true, cell: (r) => (r.type === "Quoted shares" ? "Daily (CSCS)" : date(r.nextRevaluation)) },
+    {
+      id: "insurance",
+      header: "Insurance",
+      accessor: (r) => insuranceLabel[insuranceStatus(r.insuranceExpiryEffective, DEMO_NOW, insWarn)],
+      sortable: true,
+      cell: (r) => {
+        const label = insuranceLabel[insuranceStatus(r.insuranceExpiryEffective, DEMO_NOW, insWarn)];
+        return r.insuranceExpiryEffective ? (
+          <Tooltip content={`Policy expires ${date(r.insuranceExpiryEffective)}`}>
+            <span>
+              <StatusBadge status={label} tones={insuranceTones} />
+            </span>
+          </Tooltip>
+        ) : (
+          <Text variant="small" tone="subtle">
+            —
+          </Text>
+        );
+      },
+    },
+    {
+      id: "reval",
+      header: "Revaluation",
+      accessor: (r) => (r.type === "Quoted shares" || r.type === "Cash / lien on deposit" ? "Not applicable" : revaluationOverdue(r.valuedAt, cycleMonths, DEMO_NOW) ? "Overdue" : "Current"),
+      sortable: true,
+      cell: (r) =>
+        r.type === "Quoted shares" || r.type === "Cash / lien on deposit" ? (
+          <Text variant="small" tone="subtle">
+            {r.type === "Quoted shares" ? "Daily (CSCS)" : "—"}
+          </Text>
+        ) : (
+          <Tooltip content={`Due ${date(revaluationDue(r.valuedAt, cycleMonths).toISOString())} (${cycleMonths}-month cycle)`}>
+            <span>
+              <StatusBadge status={revaluationOverdue(r.valuedAt, cycleMonths, DEMO_NOW) ? "Overdue" : "Current"} tones={{ Overdue: "danger", Current: "success" }} />
+            </span>
+          </Tooltip>
+        ),
+    },
     { id: "alert", header: "Alert", accessor: "alert", sortable: true, cell: (r) => (r.alert === "None" ? <Text variant="small" tone="subtle">—</Text> : <StatusBadge status={r.alert} tones={{ [r.alert]: r.alert.includes("expiring") ? "warning" : "danger" }} />) },
   ];
 

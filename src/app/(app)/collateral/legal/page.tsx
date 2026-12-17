@@ -1,7 +1,11 @@
 "use client";
 
-import { LegalReviewPage } from "@/modules/collateral/pages/legal-page";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
+/** COL-2: legal review moved out of Collateral. */
 export default function Page() {
-  return <LegalReviewPage />;
+  const router = useRouter();
+  useEffect(() => router.replace("/legal"), [router]);
+  return null;
 }

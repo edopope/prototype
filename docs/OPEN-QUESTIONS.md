@@ -127,3 +127,4 @@ none should be treated as a product decision until confirmed. Agents: append new
 | ERM1 | §6.10 / §4.3 | Approval route for Risk Appetite Statement limit changes. | CRO review, then Board approval. |
 | ERM2 | §6.10 | Who approves risk acceptance (Tolerate). | CRO, or MD when the CRO requested it. |
 | AI1 | §6.12 | Whether an AI output sign-off needs a second person. | The accountable role's sign-off is final (`ai.output.sign-off` has no steps by default; tenants may add one). Scheduled AI reports need Head of Risk / CRO approval (data distribution). |
+| COL3 | §6.5, §6.7.3 | Minimum collateral coverage (haircut-adjusted perfected collateral over facility amount) per credit request, and whether it varies by product. | Rule `collateral.coverage.minCoverPct`, demo default 100%; coverage counts perfected collateral only (CBN 12.13(a)(1)). Revaluation overdue flag on the register uses valuation date plus `collateral.revaluation.cycleMonths`. |
