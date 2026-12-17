@@ -110,7 +110,7 @@ export function HouseTemplatePage() {
           <Stack direction="horizontal" gap="small" wrap>
             {canEdit && !working ? (
               <Button iconBefore={<FilePen aria-hidden className="size-4" />} onClick={createDraft}>
-                Edit as new version
+                Upload new template
               </Button>
             ) : null}
             {editable ? (
@@ -326,7 +326,6 @@ function VersionList({ versions }: { versions: HouseTemplate[] }) {
       getRowId={(t) => t.id}
       paginate={false}
       columns={[
-        { id: "version", header: "Version", accessor: "version", cell: (t) => <span className="font-mono">v{t.version}</span> },
         { id: "status", header: "Status", accessor: "status", cell: (t) => <StatusBadge status={t.status} tones={templateTones} /> },
         { id: "note", header: "Change", accessor: "changeNote", cell: (t) => <span className="text-sm">{t.changeNote || "—"}</span> },
         { id: "approved", header: "Approved", accessor: (t) => t.approvedAt ?? "", cell: (t) => (t.approvedAt ? <span className="text-sm">{date(t.approvedAt)} · {t.approvedByName}</span> : "—") },
@@ -335,7 +334,7 @@ function VersionList({ versions }: { versions: HouseTemplate[] }) {
       mobileCard={(t) => (
         <Stack gap="xsmall">
           <div className="flex items-center justify-between">
-            <span className="font-mono">v{t.version}</span>
+            <span className="text-sm">{t.changeNote || "Template"}</span>
             <StatusBadge status={t.status} tones={templateTones} />
           </div>
           <span className="text-sm text-fg-muted">{t.changeNote}</span>

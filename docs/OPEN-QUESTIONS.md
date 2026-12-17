@@ -127,3 +127,5 @@ none should be treated as a product decision until confirmed. Agents: append new
 | ERM1 | §6.10 / §4.3 | Approval route for Risk Appetite Statement limit changes. | CRO review, then Board approval. |
 | ERM2 | §6.10 | Who approves risk acceptance (Tolerate). | CRO, or MD when the CRO requested it. |
 | AI1 | §6.12 | Whether an AI output sign-off needs a second person. | The accountable role's sign-off is final (`ai.output.sign-off` has no steps by default; tenants may add one). Scheduled AI reports need Head of Risk / CRO approval (data distribution). |
+| LBL1 | §6 | Past-due threshold for covenant tests (10 or 30 days discussed); demo default 10, set by rule `monitoring.covenant.dueSoonDays`. | Rule-driven; bank decides. |
+| LBL2 | §6 | Whether CAD keeps an Obligors tab; kept only if it is a search. | Not changed yet. |

@@ -161,7 +161,7 @@ export function NextStepCard({ c, onOpenTab }: { c: AppCtx; onOpenTab: (tab: str
     case "Booked":
       tone = "success";
       title = "Booked on the core banking system";
-      body = "The facility is live and now monitored in Loan review & monitoring.";
+      body = "The facility is live and now monitored in Active Facility Management.";
       break;
     case "Declined":
       tone = "danger";

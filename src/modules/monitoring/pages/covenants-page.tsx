@@ -206,7 +206,7 @@ export function CovenantsPage() {
               <Stack gap="large">
                 <Grid columns={{ base: 2, lg: 4 }} gap="medium">
                   <StatCard label="Covenants tracked" value={number(counts.total)} hint={`${pct((counts.compliant / counts.total) * 100, 0)} compliant`} />
-                  <StatCard label={`Test due ≤ ${dueSoon} days`} value={number(counts.due)} tone="info" />
+                  <StatCard label={`Past due ≤ ${dueSoon} days`} value={number(counts.due)} tone="info" />
                   <StatCard label="Overdue evidence" value={number(counts.overdue)} tone="warning" />
                   <StatCard label="Breached" value={number(counts.breached)} tone="danger" hint="Enter the escalation protocol" />
                 </Grid>
