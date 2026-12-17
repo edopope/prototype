@@ -730,6 +730,7 @@ function NewApplicationWizard({ meId }: { meId: string }) {
 
   return (
     <Wizard
+      stepperLayout="full"
       steps={[
         {
           id: "obligor",
