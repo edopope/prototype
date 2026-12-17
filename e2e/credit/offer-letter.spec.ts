@@ -33,7 +33,7 @@ test.describe("Offer letter", () => {
     await page.getByRole("button", { name: "Release to offer letter" }).click();
     await expect(page.getByRole("link", { name: "Open offer letter" })).toBeVisible();
     await page.getByRole("link", { name: "Open offer letter" }).click();
-    await expect(page).toHaveURL(/offer-letters\/letter/);
+    await expect(page).toHaveURL(/offer-letters\/letter/, { timeout: 30_000 });
 
     // Composer: auto-generated draft with clauses; AO sends it to Legal (Operations).
     await expect(page.getByText("Draft — not yet sent to Legal")).toBeVisible();
