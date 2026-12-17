@@ -127,3 +127,9 @@ none should be treated as a product decision until confirmed. Agents: append new
 | ERM1 | §6.10 / §4.3 | Approval route for Risk Appetite Statement limit changes. | CRO review, then Board approval. |
 | ERM2 | §6.10 | Who approves risk acceptance (Tolerate). | CRO, or MD when the CRO requested it. |
 | AI1 | §6.12 | Whether an AI output sign-off needs a second person. | The accountable role's sign-off is final (`ai.output.sign-off` has no steps by default; tenants may add one). Scheduled AI reports need Head of Risk / CRO approval (data distribution). |
+
+## Middle office (review MOO-1, AO-2)
+
+- **MOO-1** Exposure and limit utilisation verification: the PRD (§4.1) names it but gives no thresholds. Demo values: warning 90%, breach 100% of the single-obligor limit (shareholders funds x origination.singleObligorPct), stale after 30 days (rules `middle-office.exposure.*`). Confirm the limit basis (single-obligor only, or sector and group too).
+- **MOO-2** CMO / MOO gate definitions and the "Sits with" precedence (Legal, then Collateral management, then Middle office, then Analyst) are derived from perfection and verification data; confirm with the business, and whether a gate should block stage advancement.
+- **MOO-3** Onboarding of market traders and IDF / PO-finance companies: the PRD gives no onboarding steps beyond submitted, KYC verified, approved; confirm the KYC checklist, approver role and whether approval needs the Operations workflow (four-eyes).
