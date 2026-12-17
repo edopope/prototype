@@ -6,12 +6,13 @@
  * BACKEND SEAM: replace the store writes with API mutations; keep the hook/event calls server-side.
  */
 import { useDb } from "@/lib/data/store";
-import type { Application } from "@/lib/data/types";
+import type { Application, Facility } from "@/lib/data/types";
 import { date } from "@/lib/format";
 import { publish } from "@/lib/platform/events";
 import { runHooks } from "@/lib/platform/hooks";
 import { notify } from "@/lib/platform/notifications";
 import { submitOperation } from "@/lib/platform/operations";
+import { getRule } from "@/lib/platform/rules";
 import { currentActor } from "@/lib/platform/scope";
 import { auditAs, demoNowIso } from "../credit-admin/common";
 import { useCreditAdminStore } from "../credit-admin/store";
@@ -81,6 +82,41 @@ export async function submitForSignoff(letter: OfferLetter, info: Omit<LetterSig
   return { ok: true, message: res.applied ? "Issued — the workflow has no approval steps configured." : `Sent to Legal for sign-off (${res.instance.id}).` };
 }
 
+/** Create the facility record for an accepted application (once). Status "Pending disbursement" until the Checker authorises the drawdown. */
+function ensureFacilityForApplication(app: Application, actor: ReturnType<typeof currentActor>) {
+  const db = useDb.getState();
+  if (db.facilities.some((f) => f.applicationId === app.id)) return;
+  const obligor = db.obligors.find((o) => o.id === app.obligorId);
+  const at = demoNowIso();
+  const next = Math.max(20000, ...db.facilities.map((f) => Number(f.id.replace(/D/g, "")) || 0)) + 1;
+  const facility: Facility = {
+    id: `FAC-${next}`,
+    obligorId: app.obligorId,
+    applicationId: app.id,
+    product: app.product,
+    approvedAmount: app.amount,
+    outstanding: 0,
+    currency: "NGN",
+    ratePct: getRule<number>("offer-letters.defaultRatePct"),
+    tenorMonths: app.tenorMonths,
+    startDate: at,
+    maturityDate: new Date(new Date(at).setMonth(new Date(at).getMonth() + app.tenorMonths)).toISOString(),
+    dpd: 0,
+    cbnClass: "Performing",
+    stage: 1,
+    collateralIds: app.collateralIds,
+    status: "Pending disbursement",
+    branch: obligor?.branch ?? "",
+  };
+  db.upsert("facilities", facility);
+  for (const cid of app.collateralIds) {
+    const c = db.collateral.find((x) => x.id === cid);
+    if (c) db.update("collateral", cid, { facilityIds: [...c.facilityIds, facility.id] });
+  }
+  auditAs(actor, "Facility created on offer acceptance", "Facility", facility.id, undefined, `Pending disbursement · ${app.id}`);
+  publish("offer-letters.facility.created", { module: MODULE, subject: { type: "Facility", id: facility.id, title: obligor?.name, href: `/credit-admin/facility/?id=${facility.id}` }, payload: { applicationId: app.id, amount: app.amount, product: app.product } });
+}
+
 /** Record the customer's acceptance; clears the "Signed acceptance" CP and moves the application to Conditions. */
 export async function recordAcceptance(letter: OfferLetter, app: Application, acceptedAt: string, info: { obligorName: string; rmUserId?: string }): Promise<ActionResult> {
   const actor = currentActor();
@@ -96,6 +132,8 @@ export async function recordAcceptance(letter: OfferLetter, app: Application, ac
     useDb.getState().update("applications", app.id, { stage: "Conditions", updatedAt: demoNowIso() });
     auditAs(actor, "Moved application to Conditions", "Application", app.id, "Offer", "Conditions");
   }
+  // E8 fix: an accepted offer creates the facility (Pending disbursement) so Credit Administration can release it and the Maker can prepare the drawdown.
+  ensureFacilityForApplication(app, actor);
   publish("offer-letters.letter.accepted", { module: MODULE, subject: { type: "OfferLetter", id: letter.id, title: letter.ref, href: letterHref(letter.id) }, payload: { applicationId: app.id, acceptedAt } });
   notify({
     templateId: "offer-letters.acceptance-recorded",
