@@ -127,3 +127,17 @@ none should be treated as a product decision until confirmed. Agents: append new
 | ERM1 | §6.10 / §4.3 | Approval route for Risk Appetite Statement limit changes. | CRO review, then Board approval. |
 | ERM2 | §6.10 | Who approves risk acceptance (Tolerate). | CRO, or MD when the CRO requested it. |
 | AI1 | §6.12 | Whether an AI output sign-off needs a second person. | The accountable role's sign-off is final (`ai.output.sign-off` has no steps by default; tenants may add one). Scheduled AI reports need Head of Risk / CRO approval (data distribution). |
+
+## MCC / BCC secretariat (committee module, review of 15 Dec 2026: MCC-1..4, BCC-1, E6)
+
+Assumptions made in the prototype; each needs a decision before production.
+
+1. **MCC / BCC routing ceiling.** Credits above `committee.mccThresholdNgn` go to the BCC, others to the MCC. The default (NGN 10bn) reuses the illustrative tier-7 limit in `roles.ts`; the real ceiling is tenant configuration.
+2. **Queue scope.** The queue lists applications at stage "Approval". Whether committee approval is a stage after all tiers sign, or a parallel step for some credit types, is not fixed in the PRD.
+3. **Circulation closing rule.** A circulation closes when every member has responded; outcome is "Not approved" on any decline, "Approved with conditions" if any conditional approval, else "Approved". Quorum, majority, and whether it must feed the application's approval step are open.
+4. **Member identity.** The response link carries a one-member token (demo). Production needs signed, expiring, single-use tokens and identity checks per the Operations workflow and four-eyes rules.
+5. **External e-mail.** Notices and circulation links to non-platform members are written to the notification outbox ("Queued (demo — not sent)"); real delivery goes through the notification service.
+6. **Minutes OCR.** The reader is a mock: it proposes lines that contain a cue word (rule `committee.conditionCues`). A real OCR / extraction provider is not chosen.
+7. **Secretariat authority.** Secretariat roles have `committee: edit` and view of origination and credit analysis; they hold no approval tier and cannot vote. MCC and BCC member roles have `committee: view`. System Admin has view only.
+8. **Condition tracker.** Shared by both committees; filtered to the user's committee for secretariat roles. A condition needs a due date or a repeat. Conditions do not yet block disbursement or feed the offer letter.
+9. **Not built.** Voting at the meeting, quorum recording, attendance, dissent adjudication and Operations-workflow routing of the committee decision itself.
