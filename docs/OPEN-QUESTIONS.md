@@ -140,3 +140,7 @@ none should be treated as a product decision until confirmed. Agents: append new
 - LR-3: confirm "outstanding collateral". Built: lendable value (market value after haircut) held against live exposure; items securing several facilities are shared equally.
 - CCO-5: confirm whether the CCO or the CRO owns the credit administration / disbursement reporting line. Rule `portfolio.reporting.creditAdminOwner` (default CCO) decides which dashboard shows the tile.
 - CCO-7: the Annual plan page already shows planned vs actual sector share and amount; confirm no further plan-vs-actual measures (for example yield) are needed.
+
+
+- CAD-3: Who may log deferrals and waivers is rule credit-admin.waiverLogRoles (default credit-admin officer, legal officer, System Admin); confirm whether logging needs a second-person approval in the Operations workflow. Expiring-soon reuses credit-admin.waiverReminderDays.
+- PA-1: Rerouting an application (rule origination.rerouteRoles, default IT Support) is implemented as an action in src/modules/origination/reroute.ts; the screen entry point for the platform administrator, who has no origination access, is still to be decided.

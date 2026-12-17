@@ -45,6 +45,27 @@ export type WaiverRequest = {
   operationId?: string;
 };
 
+/** A deferral or waiver logged by Credit Administration / Legal against an open condition (review CAD-3). */
+export type LoggedWaiver = {
+  id: string;
+  kind: "Waiver" | "Deferral";
+  facilityId: string;
+  cpKey: string;
+  conditionId: string;
+  conditionTitle: string;
+  approvalRef?: string;
+  agreedAtApproval: boolean;
+  expiryDate?: string;
+  reason: string;
+  loggedById: string;
+  loggedByName: string;
+  loggedAt: string;
+  clearedAt?: string;
+  clearedByName?: string;
+  declinedAt?: string;
+  declinedByName?: string;
+};
+
 export type CrmsSearch = {
   id: string;
   obligorId: string;
@@ -66,6 +87,7 @@ type CreditAdminStore = {
   cp: Record<string, Record<string, CpState>>;
   released: Record<string, { byName: string; at: string }>;
   waivers: Record<string, WaiverRequest>;
+  logged: Record<string, LoggedWaiver>;
   crmsSearches: Record<string, CrmsSearch>;
   crmsBatches: Record<string, CrmsBatch>;
   crmsResolved: Record<string, { byName: string; at: string }>;
@@ -73,6 +95,7 @@ type CreditAdminStore = {
   setCp: (key: string, conditionId: string, state: CpState) => void;
   release: (facilityId: string, byName: string, at: string) => void;
   saveWaiver: (w: WaiverRequest) => void;
+  saveLogged: (w: LoggedWaiver) => void;
   saveSearch: (s: CrmsSearch) => void;
   saveBatch: (b: CrmsBatch) => void;
   resolveCrms: (facilityId: string, byName: string, at: string) => void;
@@ -80,7 +103,7 @@ type CreditAdminStore = {
   reset: () => void;
 };
 
-const empty = { cp: {}, released: {}, waivers: {}, crmsSearches: {}, crmsBatches: {}, crmsResolved: {}, files: {} };
+const empty = { cp: {}, released: {}, waivers: {}, logged: {}, crmsSearches: {}, crmsBatches: {}, crmsResolved: {}, files: {} };
 
 export const useCreditAdminStore = create<CreditAdminStore>()(
   persist(
@@ -88,6 +111,7 @@ export const useCreditAdminStore = create<CreditAdminStore>()(
       ...empty,
       setCp: (key, conditionId, state) => set((s) => ({ cp: { ...s.cp, [key]: { ...s.cp[key], [conditionId]: state } } })),
       release: (facilityId, byName, at) => set((s) => ({ released: { ...s.released, [facilityId]: { byName, at } } })),
+      saveLogged: (w) => set((s) => ({ logged: { ...s.logged, [w.id]: w } })),
       saveWaiver: (w) => set((s) => ({ waivers: { ...s.waivers, [w.id]: w } })),
       saveSearch: (x) => set((s) => ({ crmsSearches: { ...s.crmsSearches, [x.id]: x } })),
       saveBatch: (b) => set((s) => ({ crmsBatches: { ...s.crmsBatches, [b.id]: b } })),
@@ -99,7 +123,7 @@ export const useCreditAdminStore = create<CreditAdminStore>()(
       name: "credigit.ser.credit-admin",
       version: 1,
       storage: createJSONStorage(() => localStorage),
-      partialize: ({ cp, released, waivers, crmsSearches, crmsBatches, crmsResolved, files }) => ({ cp, released, waivers, crmsSearches, crmsBatches, crmsResolved, files }),
+      partialize: ({ cp, released, waivers, logged, crmsSearches, crmsBatches, crmsResolved, files }) => ({ cp, released, waivers, logged, crmsSearches, crmsBatches, crmsResolved, files }),
     },
   ),
 );

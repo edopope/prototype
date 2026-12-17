@@ -351,7 +351,7 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Legal sufficiency sign-off",
-    modules: { ...common, collateral: "edit", "offer-letters": "edit" },
+    modules: { ...common, collateral: "edit", "offer-letters": "edit", "credit-admin": "view" },
     nav: { hide: ["operations"], labels: { collateral: "Legal" }, hidePages: ["/collateral/verification", "/collateral/shares"] },
   },
   {
@@ -387,7 +387,7 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Configuration, not credit, authority",
-    modules: { ...common, ...aiConsole, admin: "edit", audit: "view", connectors: "edit", settings: "edit", operations: "edit" },
+    modules: { ...common, ...aiConsole, admin: "edit", audit: "view", connectors: "edit", settings: "edit", operations: "edit", "credit-admin": "view" },
   },
   {
     id: "it-support",

@@ -150,7 +150,7 @@ export function CrmsDeskPage() {
         </Grid>
 
         <Alert tone="info" title="Simulated CRMS connector">
-          In production the CRMS desk calls the CBN CRMS through the Credit Bureau + CRMS connector (§5). In this prototype responses are simulated and labelled as such. Batch submissions are recorded as Operations requests (approval steps are optional per tenant).
+          In production the CRMS desk calls the CBN CRMS through the Credit Bureau + CRMS connector (§5). In this prototype responses are simulated and labelled as such. The CBN monthly returns template is set at implementation time and is not editable by Credit Administration; Credit Administration sees the resulting monthly returns and the CRMS items processed bank-wide. Batch submissions are recorded as Operations requests (approval steps are optional per tenant).
         </Alert>
         {result ? (
           <Alert tone={result.ok ? "success" : "danger"} title={result.ok ? "Done" : "Not done"} action={<Button size="small" variant="text" onClick={() => setResult(null)}>Dismiss</Button>}>
