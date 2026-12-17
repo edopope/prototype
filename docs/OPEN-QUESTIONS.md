@@ -129,3 +129,5 @@ none should be treated as a product decision until confirmed. Agents: append new
 | AI1 | §6.12 | Whether an AI output sign-off needs a second person. | The accountable role's sign-off is final (`ai.output.sign-off` has no steps by default; tenants may add one). Scheduled AI reports need Head of Risk / CRO approval (data distribution). |
 | LBL1 | §6 | Past-due threshold for covenant tests (10 or 30 days discussed); demo default 10, set by rule `monitoring.covenant.dueSoonDays`. | Rule-driven; bank decides. |
 | LBL2 | §6 | Whether CAD keeps an Obligors tab; kept only if it is a search. | Not changed yet. |
+
+| COL3 | §6.5, §6.7.3 | Minimum collateral coverage (haircut-adjusted perfected collateral over facility amount) per credit request, and whether it varies by product. | Rule `collateral.coverage.minCoverPct`, demo default 100%; coverage counts perfected collateral only (CBN 12.13(a)(1)). Revaluation overdue flag on the register uses valuation date plus `collateral.revaluation.cycleMonths`. |

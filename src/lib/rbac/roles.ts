@@ -184,7 +184,7 @@ export const roles: Role[] = [
     limitNgn: null,
     authority: "Perfection and registration authority",
     modules: { ...common, collateral: "edit" },
-    nav: { hide: ["operations"], labels: { collateral: "Collateral management" }, hidePages: ["/collateral/legal", "/collateral/verification"] },
+    nav: { hide: ["operations"], labels: { collateral: "Collateral" }, hidePages: ["/collateral/legal", "/collateral/verification"] },
   },
   {
     id: "predictive-analytics-officer",

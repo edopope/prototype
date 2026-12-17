@@ -157,15 +157,15 @@ export const navigation: NavGroup[] = [
       },
       {
         module: "collateral",
-        label: "Collateral & legal",
+        label: "Collateral",
         href: "/collateral",
         icon: ShieldCheck,
         phase: 1,
         prd: "§6.5, §5.7",
         pages: [
           { label: "Collateral register", href: "/collateral" },
-          { label: "Legal review", href: "/collateral/legal" },
-          { label: "Valuation verification", href: "/collateral/verification" },
+          { label: "Insurance", href: "/collateral/insurance" },
+          { label: "Coverage", href: "/collateral/coverage" },
           { label: "Share-backed (SEC/CSCS)", href: "/collateral/shares", phase: 2 },
         ],
       },

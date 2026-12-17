@@ -1,7 +1,11 @@
 "use client";
 
-import { VerificationPage } from "@/modules/collateral/pages/verification-page";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
+/** COL-2: valuation verification moved out of Collateral to Middle office. */
 export default function Page() {
-  return <VerificationPage />;
+  const router = useRouter();
+  useEffect(() => router.replace("/middle-office/verification"), [router]);
+  return null;
 }
