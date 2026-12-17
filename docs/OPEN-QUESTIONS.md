@@ -127,3 +127,11 @@ none should be treated as a product decision until confirmed. Agents: append new
 | ERM1 | §6.10 / §4.3 | Approval route for Risk Appetite Statement limit changes. | CRO review, then Board approval. |
 | ERM2 | §6.10 | Who approves risk acceptance (Tolerate). | CRO, or MD when the CRO requested it. |
 | AI1 | §6.12 | Whether an AI output sign-off needs a second person. | The accountable role's sign-off is final (`ai.output.sign-off` has no steps by default; tenants may add one). Scheduled AI reports need Head of Risk / CRO approval (data distribution). |
+
+## Scoped Portfolio & MIS, weighted averages, collateral assessment (review 15 Dec 2026)
+
+- GH-3: confirm the group head layout with Credigit. Built: all branches of the group, a "View by BDM" table, no bank-wide distribution. The org hierarchy (directorate, group, branch) is a demo default in rule `portfolio.scope.hierarchy`.
+- BDM-3 / CCO-6: confirm the definition of "weighted-average rate of return". Built: interest rate weighted by outstanding, plus the annual fee-income rule on approved amounts, over funded balance. Weighted risk rating is the existing WARR basis.
+- LR-3: confirm "outstanding collateral". Built: lendable value (market value after haircut) held against live exposure; items securing several facilities are shared equally.
+- CCO-5: confirm whether the CCO or the CRO owns the credit administration / disbursement reporting line. Rule `portfolio.reporting.creditAdminOwner` (default CCO) decides which dashboard shows the tile.
+- CCO-7: the Annual plan page already shows planned vs actual sector share and amount; confirm no further plan-vs-actual measures (for example yield) are needed.
