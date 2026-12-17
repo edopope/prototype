@@ -27,7 +27,8 @@ export type ModuleKey =
   | "admin"
   | "audit"
   | "settings"
-  | "operations";
+  | "operations"
+  | "committee";
 
 export type Access = "view" | "edit";
 
@@ -54,6 +55,8 @@ export type RoleId =
   | "md"
   | "mcc"
   | "bcc"
+  | "mcc-secretariat"
+  | "bcc-secretariat"
   | "board"
   | "legal-officer"
   | "disbursement-maker"
@@ -333,6 +336,30 @@ export const roles: Role[] = [
     nav: { hide: ["operations"], labels: { origination: "BCC workflow" }, hidePages: ["/origination/new", "/origination?scope=created"] },
   },
   {
+    id: "mcc-secretariat",
+    name: "Management Credit Committee Secretariat",
+    short: "MCC Sec",
+    group: "Credit approval",
+    description: "Runs the MCC secretariat: schedules meetings, sequences the agenda, collates memo packs, sends notices, runs approval by circulation, files minutes and tracks approval conditions. Cannot vote or approve.",
+    tier: null,
+    limitNgn: null,
+    authority: "Secretariat only — no voting or approval authority",
+    modules: { ...common, committee: "edit", origination: "view", "credit-analysis": "view" },
+    nav: { hide: ["operations", "origination", "credit-analysis", "settings"], labels: { committee: "MCC workflow" } },
+  },
+  {
+    id: "bcc-secretariat",
+    name: "Board Credit Committee Secretariat",
+    short: "BCC Sec",
+    group: "Credit approval",
+    description: "Runs the BCC secretariat: schedules meetings, sequences the agenda, collates memo packs, sends notices, runs approval by circulation, files minutes and tracks approval conditions. Cannot vote or approve.",
+    tier: null,
+    limitNgn: null,
+    authority: "Secretariat only — no voting or approval authority",
+    modules: { ...common, committee: "edit", origination: "view", "credit-analysis": "view" },
+    nav: { hide: ["operations", "origination", "credit-analysis", "settings"], labels: { committee: "BCC workflow" } },
+  },
+  {
     id: "board",
     name: "Full Board",
     short: "Board",
@@ -389,7 +416,7 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Configuration, not credit, authority",
-    modules: { ...common, ...aiConsole, admin: "edit", audit: "view", connectors: "edit", settings: "edit", operations: "edit", "credit-admin": "view", "middle-office": "edit" },
+    modules: { ...common, ...aiConsole, committee: "view", admin: "edit", audit: "view", connectors: "edit", settings: "edit", operations: "edit", "credit-admin": "view", "middle-office": "edit" },
   },
   {
     id: "it-support",
