@@ -127,3 +127,6 @@ none should be treated as a product decision until confirmed. Agents: append new
 | ERM1 | §6.10 / §4.3 | Approval route for Risk Appetite Statement limit changes. | CRO review, then Board approval. |
 | ERM2 | §6.10 | Who approves risk acceptance (Tolerate). | CRO, or MD when the CRO requested it. |
 | AI1 | §6.12 | Whether an AI output sign-off needs a second person. | The accountable role's sign-off is final (`ai.output.sign-off` has no steps by default; tenants may add one). Scheduled AI reports need Head of Risk / CRO approval (data distribution). |
+
+- CAD-3: Who may log deferrals and waivers is rule credit-admin.waiverLogRoles (default credit-admin officer, legal officer, System Admin); confirm whether logging needs a second-person approval in the Operations workflow. Expiring-soon reuses credit-admin.waiverReminderDays.
+- PA-1: Rerouting an application (rule origination.rerouteRoles, default IT Support) is implemented as an action in src/modules/origination/reroute.ts; the screen entry point for the platform administrator, who has no origination access, is still to be decided.

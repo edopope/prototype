@@ -30,7 +30,7 @@ import {
   type DataTableColumn,
 } from "@credigit/web-ui";
 import { ModulePage } from "@/components/module-page";
-import { useApplications } from "@/lib/data/hooks";
+import { useApplications, useSectors, useUsers } from "@/lib/data/hooks";
 import { date, money, moneyShort, number, pct } from "@/lib/format";
 import { cbnClassTones, facilityStatusTones } from "../common";
 import { useFacilityRows, type FacilityRow } from "../logic";
@@ -39,6 +39,8 @@ import { facilityClasses, facilityClassOf, inProcessStages } from "../register";
 export function FacilityRegisterPage() {
   const rows = useFacilityRows();
   const apps = useApplications();
+  const sectors = useSectors();
+  const users = useUsers();
 
   const kpis = useMemo(() => {
     const book = rows.filter((r) => r.facility.status !== "Closed" && r.facility.status !== "Written off");
@@ -91,6 +93,8 @@ export function FacilityRegisterPage() {
     { id: "obligor", header: "Obligor", accessor: (r) => r.obligor?.name ?? "", hidden: true },
     { id: "product", header: "Product", accessor: (r) => r.facility.product, sortable: true },
     { id: "class", header: "Class", accessor: (r) => facilityClassOf[r.facility.product], hidden: true },
+    { id: "sector", header: "Sector", accessor: (r) => sectors.find((s) => s.id === r.obligor?.sectorId)?.name ?? "", hidden: true },
+    { id: "officer", header: "Relationship officer", accessor: (r) => users.find((u) => u.id === r.obligor?.relationshipManagerId)?.name ?? "", hidden: true },
     { id: "approved", header: "Approved", accessor: (r) => r.facility.approvedAmount, numeric: true, sortable: true, cell: (r) => moneyShort(r.facility.approvedAmount, r.facility.currency), csv: (r) => r.facility.approvedAmount },
     { id: "outstanding", header: "Outstanding", accessor: (r) => r.facility.outstanding, numeric: true, sortable: true, cell: (r) => moneyShort(r.facility.outstanding, r.facility.currency), csv: (r) => r.facility.outstanding },
     {
@@ -221,6 +225,8 @@ export function FacilityRegisterPage() {
             { id: "status", label: "Status" },
             { id: "product", label: "Product" },
             { id: "class", label: "Class" },
+            { id: "sector", label: "Sector" },
+            { id: "officer", label: "Officer" },
             { id: "branch", label: "Branch" },
             { id: "cbnClass", label: "CBN class" },
           ]}
