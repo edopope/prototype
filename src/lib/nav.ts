@@ -8,6 +8,7 @@ import {
   BriefcaseBusiness,
   Building2,
   Cable,
+  FileBarChart2,
   FileSignature,
   Gauge,
   Inbox,
@@ -41,6 +42,8 @@ export type NavItem = {
   prd?: string;
   /** Sub-pages shown as tabs on the module pages. */
   pages?: NavPage[];
+  /** Business-rule key of a role list: when set, only the roles in that rule see this entry (needs module access too). */
+  roleRule?: string;
 };
 
 export type NavGroup = { label: string; items: NavItem[] };
@@ -191,6 +194,16 @@ export const navigation: NavGroup[] = [
           { label: "Annual plan", href: "/portfolio/annual-plan", phase: 2 },
           { label: "Regulatory reports", href: "/portfolio/reports" },
         ],
+      },
+      {
+        // Real-time system-generated reports (review X5, CCO-6): shown to the roles of rule `portfolio.reports.entryRoles`.
+        module: "portfolio",
+        label: "Reports",
+        href: "/portfolio/reports",
+        icon: FileBarChart2,
+        phase: 1,
+        prd: "§6.6",
+        roleRule: "portfolio.reports.entryRoles",
       },
       {
         module: "ifrs9",

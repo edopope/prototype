@@ -1,34 +1,56 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
-import { useApplications, useDbActions, useFacilities, useObligors, useSectors } from "@/lib/data/hooks";
+import { useApplications, useDbActions, useFacilities, useObligors, useSectors, useUsers } from "@/lib/data/hooks";
 import { useRole, useSession } from "@/lib/auth/session";
 import { useRulesStore } from "@/lib/platform/rules";
+import { resolvePortfolioScope, scopeSpine, type PortfolioScope } from "./scope";
+import type { Application, Facility, Obligor, Sector } from "@/lib/data/types";
 import { portfolioHistory } from "./data";
 import { raiseLimitAlert, type LimitAlert } from "./platform";
 import { usePortfolioStore } from "./store";
 import { pct, moneyShort } from "@/lib/format";
 import { computeWarr, largeExposures, limitStatus, obligorExposures, param, pipelineTotals, portfolioTotals, sectorExposures, warrRows } from "./selectors";
 
-/** Memoised portfolio model over the shared spine — one place so every page shows the same figures. */
+/** The signed-in user's Portfolio & MIS scope (own branch, group, directorate or whole bank); business rules decide. */
+export function usePortfolioScope(): PortfolioScope {
+  const user = useSession((s) => s.user);
+  const roleId = useSession((s) => s.roleId);
+  const users = useUsers();
+  const rules = useRulesStore((s) => s.values);
+  return useMemo(() => {
+    const row = users.find((u) => u.id === user?.id) ?? users.find((u) => u.email.toLowerCase() === user?.email.toLowerCase());
+    return resolvePortfolioScope(roleId ?? undefined, row?.branch);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [users, user, roleId, rules]);
+}
+
+/** Memoised portfolio model over the shared spine, narrowed to the signed-in user's scope. */
 export function usePortfolioModel() {
-  const facilities = useFacilities();
-  const obligors = useObligors();
+  const allFacilities = useFacilities();
+  const allObligors = useObligors();
   const sectors = useSectors();
-  const applications = useApplications();
+  const allApplications = useApplications();
+  const scope = usePortfolioScope();
   // Selectors read business rules at call time — recompute when any rule changes.
   const rules = useRulesStore((s) => s.values);
   return useMemo(() => {
-    const totals = portfolioTotals(facilities);
-    const exposures = obligorExposures(facilities, obligors, sectors);
-    const sectorRows = sectorExposures(facilities, obligors, sectors);
-    const large = largeExposures(exposures);
-    const pipeline = pipelineTotals(applications);
-    const rows = warrRows(facilities, obligors);
-    const warr = computeWarr(rows);
-    const history = portfolioHistory(facilities, obligors, pipeline.value);
-    return { facilities, obligors, sectors, applications, totals, exposures, sectorRows, large, pipeline, rows, warr, history, rules };
-  }, [facilities, obligors, sectors, applications, rules]);
+    const { facilities, obligors, applications } = scopeSpine(scope, allFacilities, allObligors, allApplications);
+    return { ...buildPortfolioModel(facilities, obligors, sectors, applications), rules, scope };
+  }, [allFacilities, allObligors, sectors, allApplications, rules, scope]);
+}
+
+/** The portfolio model (pure; selectors read business rules at call time). */
+export function buildPortfolioModel(facilities: Facility[], obligors: Obligor[], sectors: Sector[], applications: Application[]) {
+  const totals = portfolioTotals(facilities);
+  const exposures = obligorExposures(facilities, obligors, sectors);
+  const sectorRows = sectorExposures(facilities, obligors, sectors);
+  const large = largeExposures(exposures);
+  const pipeline = pipelineTotals(applications);
+  const rows = warrRows(facilities, obligors);
+  const warr = computeWarr(rows);
+  const history = portfolioHistory(facilities, obligors, pipeline.value);
+  return { facilities, obligors, sectors, applications, totals, exposures, sectorRows, large, pipeline, rows, warr, history };
 }
 
 /** Current actor for audit-log entries. */
@@ -74,7 +96,8 @@ export function limitAlerts(m: Pick<ReturnType<typeof usePortfolioModel>, "secto
 export function useLimitMonitor(m: ReturnType<typeof usePortfolioModel>) {
   const user = useSession((s) => s.user);
   useEffect(() => {
-    if (!user) return;
+    // Limits are bank-wide statutory figures: a scoped view must never raise (or clear) a limit alert.
+    if (!user || m.scope.level !== "bank") return;
     const known = usePortfolioStore.getState().limitStates;
     for (const a of limitAlerts(m)) {
       const prev = known[a.id];
