@@ -193,9 +193,9 @@ export function BenchmarksPage() {
     >
       <Stack gap="large">
         <div className="flex flex-wrap items-center gap-3">
-          <PhaseBadge phase={2} label="Phase 2 — full external-data enrichment" />
+          <PhaseBadge phase={1} label="Phase 1 — Credigit peer analysis" />
           <Text variant="small" tone="muted">
-            Designed for Phase 2; runs on demo data in this prototype.
+            Phase 1 reads the own book of the tenant and the NGX corpus; full external-data enrichment comes later. Runs on demo data in this prototype.
           </Text>
         </div>
 

@@ -31,7 +31,8 @@ import { isBreach, limitGate, recommendationLabel, recommendationLabelTones, rec
 import { inGroup, PARAMS_HREF, TENANT_PARAM_NOTE } from "../params";
 import { getRule } from "@/lib/platform/rules";
 import { usePendingFor } from "@/lib/platform/operations";
-import { adoptRecommendation, recordChange, recordLimitGate, requestLimitException, SUBJECT } from "../actions";
+import { libraryClauses } from "../library";
+import { addLibraryCondition, adoptRecommendation, recordChange, recordLimitGate, requestLimitException, SUBJECT } from "../actions";
 import { PendingOperation } from "./operation-status";
 import type { Application } from "@/lib/data/types";
 import { useObligors, useSectors } from "@/lib/data/hooks";
@@ -228,6 +229,9 @@ function CovenantCard({ c }: { c: AppCtx }) {
   const { toast } = useToast();
   const custom = app.covenants.filter((t) => !clauses.some((k) => k.text === t));
   const groups = ["§7.1 Conditions precedent", "§7.3 General covenants"] as const;
+  const canAdd = c.canEdit && inGroup("recommenders", c.roleId) && app.stage === "Analysis";
+  const addable = libraryClauses().filter((k) => !app.covenants.includes(k.text) && !clauses.some((x) => x.id === k.id));
+  const [pick, setPick] = useState("");
   return (
     <Card>
       <CardHeader>
@@ -287,6 +291,29 @@ function CovenantCard({ c }: { c: AppCtx }) {
             </Stack>
           ))}
         </Grid>
+        {canAdd ? (
+          <Stack gap="small" className="mt-6">
+            <Text variant="eyebrow">Add a condition from the library</Text>
+            <Stack direction="horizontal" gap="small" align="end" wrap>
+              <Field label="Library clause" htmlFor="cov-add">
+                <Select id="cov-add" value={pick} onChange={(e) => setPick(e.target.value)} options={[{ value: "", label: addable.length ? "Choose a clause…" : "Every library clause is already tagged" }, ...addable.map((k) => ({ value: k.id, label: `${k.library.slice(0, 4)} ${k.category} — ${k.text.slice(0, 70)}` }))]} />
+              </Field>
+              <Button
+                variant="secondary"
+                disabled={!pick}
+                onClick={async () => {
+                  const k = addable.find((x) => x.id === pick);
+                  if (!k) return;
+                  const res = await addLibraryCondition(app.id, k);
+                  if (res.ok) setPick("");
+                  toast(res.ok ? { title: "Condition added", description: k.category, tone: "success" } : { title: "Not added", description: res.reason, tone: "danger" });
+                }}
+              >
+                Add condition
+              </Button>
+            </Stack>
+          </Stack>
+        ) : null}
         {custom.length ? (
           <Stack gap="small" className="mt-6">
             <Text variant="eyebrow">Other conditions on file</Text>

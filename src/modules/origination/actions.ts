@@ -506,3 +506,35 @@ export function seedCreditOperations() {
   useOperationsStore.setState((s) => ({ instances: [...s.instances, ...created] }));
   created.forEach(syncFromOperation);
 }
+
+// ---------------------------------------------------------------- credit proposal memo (CPM) and library conditions
+
+/** Roles of the committee secretariat that receive the CPM e-mail (tenant business rule `origination.cpm.recipients`). */
+export const cpmRecipientRoles = () => getRule<string[]>("origination.cpm.recipients") as RoleId[];
+
+/** Queue the CPM e-mail for the MCC / BCC secretariat through the notifications platform (audited, evented). */
+export async function emailCpm(appId: string, summary: string): Promise<ActionResult> {
+  const app = findApp(appId);
+  if (!app) return notFound;
+  const actor = currentActor();
+  const to = cpmRecipientRoles();
+  return guarded("cpm.email", { app, actor, to }, ({ to: roles }) => {
+    audit(actor, app, "E-mailed credit proposal memo", undefined, roles.map((r) => roleById[r]?.short ?? r).join(", "));
+    publish("origination.cpm.emailed", { module: "origination", subject: appSubject(app, "memo"), payload: { recipients: roles } });
+    notify({ templateId: "origination.cpm-emailed", toRoles: roles, href: appHref(app.id, "memo"), data: vars(app, { sentBy: actor.name, summary }) });
+  });
+}
+
+/** Add a condition from the library to the request (analysis stage only). */
+export async function addLibraryCondition(appId: string, clause: { id: string; text: string }): Promise<ActionResult> {
+  const app = findApp(appId);
+  if (!app) return notFound;
+  if (app.stage !== "Analysis") return { ok: false, reason: "Conditions can only be added at the analysis stage." };
+  if (app.covenants.includes(clause.text)) return { ok: false, reason: "That condition is already on the request." };
+  const actor = currentActor();
+  return guarded("covenant.add", { app, actor, clause }, ({ clause: c }) => {
+    update(app, { covenants: [...app.covenants, c.text] });
+    audit(actor, app, "Added condition from the library", `${app.covenants.length} clauses`, `${app.covenants.length + 1} clauses: ${c.id}`);
+    publish("origination.covenant.added", { module: "origination", subject: appSubject(app, "recommendation"), payload: { clauseId: c.id } });
+  });
+}

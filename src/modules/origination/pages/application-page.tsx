@@ -17,6 +17,7 @@ import { FinancialsTab } from "../application/financials-tab";
 import { RarTab } from "../application/rar-tab";
 import { DocumentsTab, useOcrCompletion } from "../application/documents-tab";
 import { CollateralTab } from "../application/collateral-tab";
+import { CreditMemoTab } from "../application/cpm-view";
 import { RecommendationTab } from "../application/recommendation-tab";
 import { ApprovalsTab } from "../application/approvals-tab";
 import { ActivityTab, CommentsTab } from "../application/discussion-tabs";
@@ -96,6 +97,7 @@ function ApplicationRecord() {
           { id: "documents", label: "Documents", badge: String(c.docs.length), content: <DocumentsTab c={c} /> },
           { id: "collateral", label: "Collateral", badge: String(c.collateral.length), content: <CollateralTab c={c} /> },
           { id: "recommendation", label: "Recommendation & covenants", content: <RecommendationTab c={c} /> },
+          { id: "memo", label: "Credit memo", content: <CreditMemoTab c={c} /> },
           { id: "approvals", label: "Approvals", content: <ApprovalsTab c={c} /> },
           { id: "comments", label: "Comments", badge: c.comments.length ? String(c.comments.length) : undefined, content: <CommentsTab c={c} /> },
           { id: "activity", label: "Activity", content: <ActivityTab c={c} /> },
