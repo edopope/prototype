@@ -139,6 +139,13 @@ registerOperation<ReleasePayload>({
     const at = demoNowIso();
     useCreditAdminStore.getState().release(p.facilityId, actor.name, at);
     auditAs(actor, "Released file for disbursement", "Facility", p.facilityId, "Conditions cleared — awaiting release", `Released to Domestic Operations (${instance.id})`);
+    // E8 fix: release hands the application to Domestic Operations (stage Disbursement).
+    const db = useDb.getState();
+    const releasedApp = db.applications.find((a) => a.id === db.facilities.find((f) => f.id === p.facilityId)?.applicationId);
+    if (releasedApp && releasedApp.stage === "Conditions") {
+      db.update("applications", releasedApp.id, { stage: "Disbursement", updatedAt: at });
+      auditAs(actor, "Moved application to Disbursement", "Application", releasedApp.id, "Conditions", "Disbursement");
+    }
     publish("credit-admin.facility.released", { module: MODULE, subject: { type: "Facility", id: p.facilityId, title: p.obligorName, href: facilityHref(p.facilityId) }, payload: { operationId: instance.id } });
     const rm = rmOf(p.facilityId);
     notify({

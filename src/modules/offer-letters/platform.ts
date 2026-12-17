@@ -26,6 +26,7 @@ const MODULE = "offer-letters";
 
 // ---------------------------------------------------------------- business rules
 defineRules([
+  { key: "offer-letters.defaultRatePct", label: "Facility rate booked on acceptance", description: "Interest rate (% p.a.) stored on the facility record created when the customer accepts the offer, until pricing is captured on the application.", module: MODULE, category: "Acceptance", type: "number", unit: "%", default: 24.5, min: 0, max: 100, source: "Tenant parameter (demo value) — matches the seeded facilities" },
   { key: "offer-letters.validityDaysDefault", label: "Acceptance validity (default)", description: "Days an issued offer stays open for acceptance under seal before it lapses.", module: MODULE, category: "Acceptance", type: "duration", durationUnit: "days", default: 7, min: 1, max: 90, source: "PRD §7.3 Acceptance Validity (commonly 7 days)" },
   { key: "offer-letters.validityDaysMin", label: "Acceptance validity — minimum", description: "Shortest validity Legal may set on a letter.", module: MODULE, category: "Acceptance", type: "duration", durationUnit: "days", default: 1, min: 1, max: 30, source: DEMO },
   { key: "offer-letters.validityDaysMax", label: "Acceptance validity — maximum", description: "Longest validity Legal may set on a letter.", module: MODULE, category: "Acceptance", type: "duration", durationUnit: "days", default: 90, min: 1, max: 365, source: DEMO },
@@ -314,6 +315,7 @@ defineTemplates([
 
 // ---------------------------------------------------------------- events & hooks
 defineEvents([
+  { name: "offer-letters.facility.created", module: MODULE, description: "The facility record was created when the customer's acceptance was recorded (Pending disbursement)." },
   { name: "offer-letters.letter.edited", module: MODULE, description: "A letter's clauses, wording or validity changed (version history entry)." },
   { name: "offer-letters.letter.submitted", module: MODULE, description: "A letter was sent to Legal for sign-off & issue (Operations request created)." },
   { name: "offer-letters.letter.issued", module: MODULE, description: "Legal signed off and the letter was issued." },
