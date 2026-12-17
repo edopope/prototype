@@ -459,10 +459,10 @@ function transaction(s: Spec) {
       const rules = { warnPct: getRule<number>("middle-office.exposure.warnPct"), breachPct: getRule<number>("middle-office.exposure.breachPct"), staleDays: getRule<number>("middle-office.exposure.staleDays") };
       const gate = () => {
         const v = useCollateralStore.getState().verifications;
-        const exposure = exposureRow(app(ctx.appId), db().facilities, limitNgn, useMiddleOfficeStamp(), rules, DEMO_NOW);
+        const exposure = exposureRow(app(ctx.appId), db().facilities, limitNgn, moStamp(), rules, DEMO_NOW);
         return gateFor(itemsOf(app(ctx.appId), db().collateral, (id) => v[id]?.status ?? "Pending"), exposure.state);
       };
-      const useMiddleOfficeStamp = () => useMiddleOfficeStore.getState().stamps[ctx.appId] ?? null;
+      const moStamp = () => useMiddleOfficeStore.getState().stamps[ctx.appId] ?? null;
       // Legal verifies the uploaded documents (wrong role first: the account officer has no legal access).
       signInAs("account-officer");
       expectRefused(await reviewDocument(ctx.docIds[0]!, "Verified"), /cannot act on legal/);
