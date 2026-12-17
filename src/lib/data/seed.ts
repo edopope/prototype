@@ -111,13 +111,16 @@ export type SeedData = {
   audit: AuditEvent[];
 };
 
+/** Committee secretariat roles get their demo users at the end, with no random draws, so earlier seed data is unchanged. */
+const secretariatRoles = new Set<RoleId>(["mcc-secretariat", "bcc-secretariat"]);
+
 export function createSeed(): SeedData {
   const f = makeFaker();
   const pick = <T,>(arr: readonly T[]) => f.helpers.arrayElement(arr);
   const weighted = <T,>(items: Array<{ value: T; weight: number }>) => f.helpers.weightedArrayElement(items);
 
   // ---------------- Users: at least one per role ----------------
-  const users: User[] = roles.map((role, i) => {
+  const users: User[] = roles.filter((r) => !secretariatRoles.has(r.id)).map((role, i) => {
     const first = f.person.firstName();
     const last = f.person.lastName();
     return {
@@ -559,6 +562,10 @@ export function createSeed(): SeedData {
   for (const o of obligors) o.classifications = obligorCrms(o);
   for (const a of applications) a.classifications = facilityCrms(a, obligors.find((o) => o.id === a.obligorId)!);
 
+  for (const role of roles.filter((r) => secretariatRoles.has(r.id))) {
+    const committee = role.id === "mcc-secretariat" ? "MCC" : "BCC";
+    users.push({ id: `USR-${String(users.length + 1).padStart(3, "0")}`, name: `${committee} Secretariat Officer`, email: `${committee.toLowerCase()}.secretariat@harbourline.example`, roleId: role.id, branch: branches[0]!, status: "Active", mfa: true, lastLogin: iso(subDays(DEMO_NOW, 1)) });
+  }
   return { tenant, users, sectors, obligors, facilities, applications, collateral, documents, tasks, notifications, audit };
 }
 

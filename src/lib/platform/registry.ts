@@ -10,6 +10,7 @@ import "@/modules/credit-analysis/platform";
 import "@/modules/offer-letters/platform";
 import "@/modules/credit-admin/platform";
 import "@/modules/disbursement/platform";
+import "@/modules/committee/platform";
 import "@/modules/monitoring/platform";
 import "@/modules/collateral/platform";
 import "@/modules/connectors/platform";
