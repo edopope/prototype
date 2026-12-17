@@ -22,7 +22,8 @@ test.describe("AI query console", () => {
     await expect(answerTable).toBeVisible();
     expect(await answerTable.getByRole("row").count()).toBeGreaterThan(1);
     await expect(page.locator("svg[role='img'], [role='img'] svg, figure svg").first()).toBeVisible();
-    await expect(page.getByRole("figure").filter({ hasText: "SEC-MFG" }).locator("code")).toBeVisible();
+    // The generated SQL / copy-code block is intentionally no longer shown in the console.
+    await expect(page.locator("figure code")).toHaveCount(0);
 
     // Query log
     await switchRole(page, "cro", "/ai/log/");
