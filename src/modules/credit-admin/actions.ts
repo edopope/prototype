@@ -17,7 +17,8 @@ import { currentActor } from "@/lib/platform/scope";
 import { auditAs, demoNowIso } from "./common";
 import { daysToExpiry, waiverStatus, type FacilityRow } from "./logic";
 import type { CrmsBatchPayload, ReleasePayload, WaiverPayload } from "./platform";
-import { useCreditAdminStore, type CrmsBatch, type CrmsSearch, type WaiverRequest } from "./store";
+import { trackingState } from "./tracking";
+import { useCreditAdminStore, type CrmsBatch, type CrmsSearch, type LoggedWaiver, type WaiverRequest } from "./store";
 
 export type ActionResult = { ok: true; message: string } | { ok: false; reason: string };
 
@@ -176,4 +177,81 @@ export async function setCreditFileItem(obligorId: string, itemId: string, befor
   publish("credit-admin.credit-file.updated", { module: MODULE, subject: { type: "CreditFile", id: obligorId, href: `/credit-admin/credit-files/` }, payload: { itemId, before, after: status } });
   await runHooks("credit-admin.credit-file.update.after", { obligorId, itemId, status });
   return { ok: true, message: `${itemId} updated.` };
+}
+
+// ---------------------------------------------------------------- logged deferrals and waivers (review CAD-3)
+
+const loggedHref = (w: Pick<LoggedWaiver, "facilityId">) => `/credit-admin/waivers/?facility=${w.facilityId}`;
+
+function notifyLogged(w: LoggedWaiver, outcome: string, by: string) {
+  notify({
+    templateId: "credit-admin.waiver-logged",
+    toUserIds: [w.loggedById],
+    toRoles: ["credit-admin-officer"],
+    href: loggedHref(w),
+    data: { kind: w.kind, id: w.id, outcome, facility: w.facilityId, condition: `${w.conditionId} — ${w.conditionTitle}`, by, ref: w.approvalRef ?? "—", expiry: w.expiryDate ? date(w.expiryDate) : "—" },
+  });
+}
+
+function mayLog(roleId: string): boolean {
+  return getRule<string[]>("credit-admin.waiverLogRoles").includes(roleId);
+}
+
+/** Log a deferral or waiver against an open condition. In force once agreed at approval or an approval reference is given. */
+export async function logWaiver(input: Omit<LoggedWaiver, "id" | "loggedById" | "loggedByName" | "loggedAt">): Promise<ActionResult> {
+  const actor = currentActor();
+  if (!mayLog(actor.roleId)) return { ok: false, reason: "Your role cannot log deferrals or waivers." };
+  const hook = await runHooks("credit-admin.waiver.log.before", { input, actor });
+  if (!hook.ok) return blocked(hook);
+  const w: LoggedWaiver = { ...hook.ctx.input, id: newId("WVL"), loggedById: actor.id, loggedByName: actor.name, loggedAt: demoNowIso() };
+  const store = useCreditAdminStore.getState();
+  store.saveLogged(w);
+  const inForce = w.agreedAtApproval || Boolean(w.approvalRef?.trim());
+  if (inForce) store.setCp(w.cpKey, w.conditionId, { status: w.kind === "Waiver" ? "waived" : "deferred", byName: actor.name, at: w.loggedAt, note: `Logged ${w.id}` });
+  auditAs(actor, `Logged ${w.kind.toLowerCase()}`, "Waiver", w.id, undefined, `${w.conditionId} on ${w.facilityId}${w.approvalRef ? ` (${w.approvalRef})` : ""}`);
+  publish("credit-admin.waiver.logged", { module: MODULE, subject: { type: "Waiver", id: w.id, title: `${w.kind} ${w.id}`, href: loggedHref(w) }, payload: { facilityId: w.facilityId, conditionId: w.conditionId, kind: w.kind, approvalRef: w.approvalRef, expiryDate: w.expiryDate, inForce } });
+  notifyLogged(w, "logged", actor.name);
+  await runHooks("credit-admin.waiver.log.after", { entry: w });
+  return { ok: true, message: `${w.kind} ${w.id} logged${inForce ? " and in force" : " — pending an approval reference"}.` };
+}
+
+/** Clear an in-force deferral or waiver: the condition is regularised. */
+export function clearLogged(w: LoggedWaiver): ActionResult {
+  const actor = currentActor();
+  if (!mayLog(actor.roleId)) return { ok: false, reason: "Your role cannot clear deferrals or waivers." };
+  const at = demoNowIso();
+  const store = useCreditAdminStore.getState();
+  store.saveLogged({ ...w, clearedAt: at, clearedByName: actor.name });
+  store.setCp(w.cpKey, w.conditionId, { status: "met", byName: actor.name, at, note: `Cleared ${w.id}` });
+  auditAs(actor, `Cleared ${w.kind.toLowerCase()}`, "Waiver", w.id, "In force", "Cleared");
+  publish("credit-admin.waiver.cleared", { module: MODULE, subject: { type: "Waiver", id: w.id, title: `${w.kind} ${w.id}`, href: loggedHref(w) }, payload: { facilityId: w.facilityId, conditionId: w.conditionId } });
+  notifyLogged(w, "cleared", actor.name);
+  return { ok: true, message: `${w.id} cleared.` };
+}
+
+/** Decline an entry that is still pending an approval reference. */
+export function declineLogged(w: LoggedWaiver): ActionResult {
+  const actor = currentActor();
+  if (!mayLog(actor.roleId)) return { ok: false, reason: "Your role cannot decline deferrals or waivers." };
+  useCreditAdminStore.getState().saveLogged({ ...w, declinedAt: demoNowIso(), declinedByName: actor.name });
+  auditAs(actor, `Declined ${w.kind.toLowerCase()}`, "Waiver", w.id, "Pending", "Declined");
+  publish("credit-admin.waiver.log-declined", { module: MODULE, subject: { type: "Waiver", id: w.id, title: `${w.kind} ${w.id}`, href: loggedHref(w) }, payload: { facilityId: w.facilityId, conditionId: w.conditionId } });
+  notifyLogged(w, "declined", actor.name);
+  return { ok: true, message: `${w.id} declined.` };
+}
+
+/** Expiry sweep against the demo clock: an in-force entry past its date flips the condition to breached (not pending-covered). */
+export function sweepExpiredLogged(now: Date, soonDays: number): number {
+  const store = useCreditAdminStore.getState();
+  let n = 0;
+  for (const w of Object.values(store.logged)) {
+    if (trackingState(w, now, soonDays) !== "Expired") continue;
+    const cp = store.cp[w.cpKey]?.[w.conditionId];
+    if (!cp || cp.status === "breached" || cp.note !== `Logged ${w.id}`) continue;
+    store.setCp(w.cpKey, w.conditionId, { ...cp, status: "breached", at: demoNowIso(), note: `Expired ${w.id}` });
+    auditAs({ id: "system", name: "System (expiry sweep)", roleId: "system-admin", tenantId: "-" }, `${w.kind} expired`, "Waiver", w.id, "In force", "Expired");
+    publish("credit-admin.waiver.expired", { module: MODULE, subject: { type: "Waiver", id: w.id, href: loggedHref(w) }, payload: { facilityId: w.facilityId, conditionId: w.conditionId } });
+    n++;
+  }
+  return n;
 }

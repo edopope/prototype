@@ -41,6 +41,7 @@ import { roleById, type RoleId } from "@/lib/rbac/roles";
 import { closeWaiver, sendExpiryReminders, submitWaiver, type ActionResult } from "../actions";
 import { addDaysIso, daysBetween, demoNowIso } from "../common";
 import { canApproveAtTier, daysToExpiry, isWithinTolerance, toleranceNote, useFacilityRows, useWaivers, waiverStatus } from "../logic";
+import { LoggedWaivers } from "./logged-waivers";
 import { PendingOperationNotice } from "../operations-ui";
 import type { WaiverKind, WaiverRequest } from "../store";
 import { waiverKindTones, waiverStatusTones } from "../view";
@@ -91,6 +92,8 @@ function Waivers() {
   const reminderDays = useRule<number>("credit-admin.waiverReminderDays");
   const canEdit = useCan("credit-admin", "edit");
   const isRequester = canEdit && requesterRoles.includes(actor.roleId);
+  const logRoles = useRule<RoleId[]>("credit-admin.waiverLogRoles");
+  const canLog = logRoles.includes(actor.roleId);
   const [newOpen, setNewOpen] = useState(params.get("new") === "1" && isRequester);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [scope, setScope] = useState<Scope>("all");
@@ -203,6 +206,7 @@ function Waivers() {
       }
     >
       <Stack gap="large">
+        <LoggedWaivers canLog={canLog} />
         <Grid columns={{ base: 1, sm: 2, xl: 4 }} gap="medium">
           <StatCard label="Pending approval" value={String(kpi.pending)} icon={<Hourglass aria-hidden />} tone="info" hint="Routed to the approving tier" />
           <StatCard label="Active waivers & deferrals" value={String(kpi.active)} icon={<Gavel aria-hidden />} hint="Approved and not yet lapsed" />
