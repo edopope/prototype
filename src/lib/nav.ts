@@ -142,7 +142,7 @@ export const navigation: NavGroup[] = [
       { module: "disbursement", label: "Disbursement", href: "/disbursement", icon: Banknote, phase: 1, prd: "§4.1, §4.2" },
       {
         module: "monitoring",
-        label: "Loan review & monitoring",
+        label: "Active Facility Management",
         href: "/monitoring",
         icon: Bell,
         phase: 1,

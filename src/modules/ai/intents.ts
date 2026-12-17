@@ -59,7 +59,7 @@ export type QueryData = {
 export const modelVersion = () => getRule<string>(aiKeys.modelVersion);
 
 export const suggestedQuestions: { q: string; scope: QueryScope }[] = [
-  { q: "Show resignation trend over the past 4 years and plot it against customer complaints", scope: "full" },
+  { q: "Top ten obligors by exposure in a sector", scope: "full" },
   { q: "Top 10 obligors by exposure in Manufacturing", scope: "full" },
   { q: "NPL ratio by branch", scope: "full" },
   { q: "Which facilities are past due or on the watchlist?", scope: "full" },
@@ -281,7 +281,7 @@ function pastDue(d: QueryData): Answer {
     title: "Facilities past due or on the watchlist",
     narrative: [
       `${list.length} facilities totalling ${moneyShort(list.reduce((s, f) => s + f.outstanding, 0))} are past due or belong to watchlisted obligors; ${list.filter((f) => f.dpd >= 90).length} are 90+ days past due.`,
-      "Covenant test results are owned by Loan Review & Monitoring (§6.4) — open the Covenants page for covenant-level breaches.",
+      "Covenant test results are owned by Active Facility Management (§6.4) — open the Covenants page for covenant-level breaches.",
     ],
     chart: { kind: "bar", data: buckets.map((b) => ({ label: b.label, value: list.filter(b.test).reduce((s, f) => s + f.outstanding, 0) })), format: "money", label: "Exposure by days-past-due bucket" },
     table: { columns: ["Facility", "Obligor", "Product", "DPD", "CBN class", "Outstanding"], numeric: [false, false, false, true, false, true], rows: list.map((f) => [f.id, obl.get(f.obligorId)?.name ?? f.obligorId, f.product, f.dpd, f.cbnClass, moneyShort(f.outstanding)]) },

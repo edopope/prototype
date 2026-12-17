@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Platform registrations for the Loan review & monitoring module (PRD §6.4): business rules, operation types
+ * Platform registrations for the Active Facility Management module (PRD §6.4): business rules, operation types
  * (Operations workflow), notification templates, events and hook points. See docs/FRONTEND-CONVENTIONS.md → Platform services.
  *
  * This file must not statically import the module store/service (they read these rules while seeding) — operation
@@ -112,7 +112,7 @@ defineRules([
   { key: "monitoring.nature.default", label: "Nature of business — other sectors", description: "Inflow profile for sectors without a specific classification.", module: M, category: "Nature-of-Business profile", type: "enum", options: natureOptions, default: "Steady / Regular", source: `PRD §6.4.3 — ${DEMO}` },
 
   // Covenants, APGs, TODs (PRD §6.4.2, §6.4.3)
-  { key: "monitoring.covenant.dueSoonDays", label: "Covenant test due window", description: "Covenant tests falling due within this many days are shown as due.", module: M, category: "Covenants", type: "duration", durationUnit: "days", default: 30, min: 1, max: 180, source: DEMO },
+  { key: "monitoring.covenant.dueSoonDays", label: "Covenant past-due window", description: "Covenant tests past due within this many days are shown as Past due.", module: M, category: "Covenants", type: "duration", durationUnit: "days", default: 10, min: 1, max: 180, source: DEMO },
   { key: "monitoring.periodic.nextDueDays", label: "Periodic financials cycle", description: "Days until the next periodic financials are due after a submission is analysed.", module: M, category: "Periodic analysis", type: "duration", durationUnit: "days", default: 92, min: 1, max: 400, source: `PRD §6.4.5 — ${DEMO}` },
   { key: "monitoring.apg.expiryWarningDays", label: "APG expiry warning", description: "Advance payment guarantees expiring within this many days are flagged.", module: M, category: "Guarantees & overdrafts", type: "duration", durationUnit: "days", default: 30, min: 1, max: 180, source: DEMO },
   { key: "monitoring.tod.regularisationDays", label: "TOD regularisation window", description: "Days within which a temporary overdraft / excess must be regularised.", module: M, category: "Guarantees & overdrafts", type: "duration", durationUnit: "days", default: 30, min: 1, max: 89, source: DEMO },

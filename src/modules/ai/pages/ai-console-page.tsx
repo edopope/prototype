@@ -14,9 +14,7 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
-  CodeSnippet,
-  DataTable,
+  CardTitle,  DataTable,
   DonutChart,
   EmptyState,
   Field,
@@ -351,7 +349,6 @@ function AnswerCard({ answer, record, onSave }: { answer: Answer; record: QueryR
             density="compact"
           />
         )}
-        <CodeSnippet label="Resolved structured query" language="sql" code={answer.structuredQuery} copyable />
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Text variant="caption" tone="subtle">Data touched: {answer.touched}</Text>
           <Button size="small" variant="tertiary" iconBefore={<CalendarClock aria-hidden />} onClick={onSave}>Save as scheduled report</Button>

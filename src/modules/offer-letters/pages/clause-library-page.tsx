@@ -92,7 +92,6 @@ export function ClauseLibraryPage() {
     { id: "library", header: "Library", accessor: (c) => libraryMeta[c.library].short, sortable: true, hidden: lib !== "all" },
     { id: "category", header: "Category", accessor: "category", sortable: true },
     { id: "loanTypes", header: "Applicable loan types", accessor: "loanTypes", cell: (c) => <span className="text-sm">{c.loanTypes}</span> },
-    { id: "version", header: "Version", accessor: "version", numeric: true, align: "end", cell: (c) => <span className="font-mono">v{c.version}</span> },
     { id: "used", header: "In letters", accessor: (c) => usage.get(c.id) ?? 0, numeric: true, align: "end", sortable: true },
     { id: "status", header: "Status", accessor: "status", sortable: true, cell: (c) => <StatusBadge status={c.status} tones={clauseStatusTones} /> },
     { id: "approvedAt", header: "Approved", accessor: (c) => c.approvedAt ?? "", sortable: true, cell: (c) => (c.approvedAt ? <span className="font-mono text-xs whitespace-nowrap">{date(c.approvedAt)}</span> : "—") },
@@ -149,7 +148,7 @@ export function ClauseLibraryPage() {
           mobileCard={(c) => (
             <Stack gap="xsmall">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs">{c.id} · v{c.version}</span>
+                <span className="font-mono text-xs">{c.id}</span>
                 <StatusBadge status={c.status} tones={clauseStatusTones} />
               </div>
               <span className="font-medium text-fg">{c.title}</span>
@@ -233,7 +232,6 @@ function ClauseDrawer({ clause, usage, canEdit, onClose }: { clause: Clause; usa
           columns={2}
           items={[
             { label: "Status", status: clause.status, statusTones: clauseStatusTones },
-            { label: "Version", value: `v${clause.version}`, mono: true },
             { label: "Category", value: clause.category },
             { label: "Applicable loan types", value: clause.loanTypes },
             { label: "Auto-tagging (§6.1.5)", value: describeRule(clause.rule), span: 2 },
@@ -287,7 +285,7 @@ function ClauseText({ clause }: { clause: Clause }) {
   return (
     <Stack gap="medium">
       <Stack gap="small">
-        <Text variant="eyebrow">{clause.approvedAt ? `Approved text in use (v${clause.version})` : "Clause text"}</Text>
+        <Text variant="eyebrow">{clause.approvedAt ? `Approved text in use` : "Clause text"}</Text>
         <p className="squircle rounded-2xl bg-surface-sunken p-4 text-sm leading-6 text-fg">{clause.text}</p>
       </Stack>
       {clause.proposedText ? (
