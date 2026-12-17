@@ -36,7 +36,7 @@ type Row = CollateralView & { obligorName: string; applicationId?: string; stepO
 
 const searchTones = { Clean: "success", "Encumbrance found": "danger", Requested: "info", "Not requested": "neutral" } as const;
 
-export function LegalReviewPage() {
+export function LegalReviewPage({ module = "collateral" }: { module?: "collateral" | "legal" } = {}) {
   const view = useCollateralView();
   const applications = useApplications();
   const { obligor } = useLookups();
@@ -197,7 +197,7 @@ export function LegalReviewPage() {
   ];
 
   return (
-    <ModulePage module="collateral" description="Legal workflow — collateral search at origination (in parallel with BDM review), genuineness of security documents, vaulting and legal sufficiency sign-off (PRD §6.5).">
+    <ModulePage module={module} description="Legal workflow — collateral search at origination (in parallel with BDM review), genuineness of security documents, vaulting and legal sufficiency sign-off (PRD §6.5).">
       <Stack gap="large">
         {message && (
           <Alert tone={message.tone} title={message.tone === "danger" ? "Not completed" : "Submitted"}>

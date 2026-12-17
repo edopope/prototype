@@ -172,6 +172,27 @@ export const navigation: NavGroup[] = [
     ],
   },
   {
+    label: "Legal",
+    items: [
+      {
+        module: "legal",
+        label: "Legal",
+        href: "/legal",
+        icon: ShieldCheck,
+        phase: 1,
+        prd: "§6.5",
+        pages: [
+          { label: "Security review", href: "/legal" },
+          { label: "Document review", href: "/legal/documents" },
+          { label: "Collateral documents", href: "/legal/collateral-documents" },
+          { label: "Search & property documents", href: "/legal/search" },
+          { label: "Expired valuation reports", href: "/legal/valuations" },
+          { label: "Deferrals & waivers", href: "/legal/waivers" },
+        ],
+      },
+    ],
+  },
+  {
     label: "Portfolio & risk",
     items: [
       {
