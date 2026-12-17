@@ -31,6 +31,7 @@ import { walletPositionMeta, type WalletData } from "../data";
 import { copBands, postureRule, type Assessment, type axisHistory } from "../logic";
 import { cardinalPoints } from "../parameters";
 import { postureOrder } from "../shared";
+import { RatingBreakdownCard } from "../rating-card";
 
 type Props = {
   a: Assessment;
@@ -107,6 +108,7 @@ export function OverviewTab({ a, history, peers, wallet, onOpenTab }: Props) {
 
   return (
     <Stack gap="large">
+      <RatingBreakdownCard scores={a.scores} />
       <Grid columns={{ base: 1, lg: 3 }} gap="large">
         <Card>
           <CardHeader>

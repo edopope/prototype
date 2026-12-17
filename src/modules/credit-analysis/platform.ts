@@ -25,6 +25,7 @@ import { lifeCycleStages, ngxMappingRuleKey, ngxSectors, NO_NGX_PROXY, sectorMap
 import { assess, type ParamOverride } from "./logic";
 import { scoringBandDefaults, scoringRuleKey } from "./parameters";
 import { useCreditAnalysis } from "./store";
+import "./rating"; // rating-breakdown business rules
 
 export const MODULE = "credit-analysis";
 const DEMO = "Tenant parameter (demo value)";

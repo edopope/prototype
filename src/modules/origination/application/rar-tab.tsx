@@ -6,13 +6,16 @@ import { Alert, Button, Card, CardContent, CardDescription, CardHeader, CardTitl
 import { date } from "@/lib/format";
 import { postureTone, rarMidpoint } from "@/lib/rar";
 import { copBand } from "../logic";
+import { RatingBreakdownCard } from "@/modules/credit-analysis/rating-card";
 import type { AppCtx } from "./context";
+import { transactionFacts } from "./cpm-view";
 
 export function RarTab({ c }: { c: AppCtx }) {
   const { obligor, engine } = c;
   const p = engine.position;
   const band = copBand(c.app.copRatio);
   return (
+    <Stack gap="large">
     <Grid columns={{ base: 1, lg: 2 }} gap="large">
       <Card>
         <CardHeader>
@@ -67,5 +70,7 @@ export function RarTab({ c }: { c: AppCtx }) {
         </div>
       </Stack>
     </Grid>
+    <RatingBreakdownCard scores={obligor.rar} facts={transactionFacts(c)} />
+    </Stack>
   );
 }

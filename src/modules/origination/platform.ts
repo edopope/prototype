@@ -75,6 +75,7 @@ defineRules([
   rule({ key: "origination.engine.conditionsGradeAtOrAbove", label: "Conditions at risk grade", description: "Internal risk grade at or above which the engine adds conditions.", category: "Recommendation engine", type: "number", default: 6, min: 1, max: 10, source: DEMO }),
   rule({ key: "origination.engine.minCoverPct", label: "Minimum security cover", description: "Security cover (%) below which the engine adds conditions.", category: "Recommendation engine", type: "percent", default: 100, min: 0, max: 500, source: DEMO }),
   rule({ key: "origination.override.minReasonLength", label: "Override reason — minimum length", description: "Characters required when overriding the system recommendation.", category: "Recommendation engine", type: "number", default: 10, min: 1, max: 500, source: DEMO }),
+  rule({ key: "origination.cpm.recipients", label: "Roles that receive the e-mailed CPM", description: "Committee secretariat roles notified when the credit proposal memo is e-mailed.", category: "Role mappings", type: "roles", default: ["mcc", "bcc"], source: DEMO }),
   // SLAs
   rule({ key: "origination.sla.standardDays", label: "SLA — Standard credit", description: "Calendar days from initiation to final approval (Standard chart-flow).", category: "SLA", type: "duration", durationUnit: "days", default: 10, min: 1, max: 120, source: DEMO }),
   rule({ key: "origination.sla.fastTrackDays", label: "SLA — Fast-Track credit", description: "Calendar days from initiation to final approval (Fast-Track chart-flow).", category: "SLA", type: "duration", durationUnit: "days", default: 3, min: 1, max: 60, source: DEMO }),
@@ -190,6 +191,7 @@ defineTemplates([
   tpl({ id: "origination.documents-verified", name: "Documents verified", trigger: "origination.document.verified", subject: "Documents verified on {{appId}}", inApp: "{{verifiedBy}} verified {{count}} document(s) on {{appId}}.", tone: "success", body: `<p><strong>{{verifiedBy}}</strong> verified {{count}} extracted document(s).</p>${facts}`, variables: [...appVars, { name: "count", description: "Documents verified", example: "3" }, { name: "verifiedBy", description: "Verifier", example: "Ngozi Eze" }] }),
   tpl({ id: "origination.released-to-offer", name: "Released to offer letter", trigger: "origination.application.released-to-offer", subject: "Offer letter ready: {{appId}} — {{obligor}}", inApp: "{{appId}} was released to offer-letter generation by {{releasedBy}}.", tone: "success", body: `<p>The approved request was released to offer-letter generation by {{releasedBy}}.</p>${facts}<p>Present the offer letter to the customer and collect acceptance documents.</p>`, variables: [...appVars, { name: "releasedBy", description: "Who released it", example: "Ngozi Eze" }] }),
   tpl({ id: "origination.comment-mention", name: "Mentioned in a comment", trigger: "origination.comment.added", subject: "{{author}} mentioned you on {{appId}}", inApp: "{{author}} mentioned you on {{appId}}: “{{excerpt}}”", tone: "info", body: `<p><strong>{{author}}</strong> mentioned you in the discussion of a credit request.</p>${facts}<p>“{{excerpt}}”</p>`, variables: [...appVars, { name: "author", description: "Comment author", example: "Ngozi Eze" }, { name: "excerpt", description: "Comment excerpt", example: "@Tunde please obtain the latest management accounts." }] }),
+  tpl({ id: "origination.cpm-emailed", name: "Credit proposal memo for committee", trigger: "origination.cpm.emailed", subject: "Credit proposal memo {{appId}} — {{obligor}}", inApp: "{{sentBy}} sent the credit proposal memo for {{appId}} ({{amount}}).", tone: "info", body: `<p><strong>{{sentBy}}</strong> sent the credit proposal memo for committee review.</p>${facts}<p>{{summary}}</p><p>Open the request and use Print / Save as PDF on the Credit memo tab for the full memo.</p>`, variables: [...appVars, { name: "sentBy", description: "Sender", example: "Ngozi Eze" }, { name: "summary", description: "One-line CPM summary", example: "CPM-APP-2026037: Adamawa Agro Processors Ltd — Term loan." }] }),
   tpl({ id: "origination.application-withdrawn", name: "Application withdrawn", trigger: "origination.application.withdrawn", subject: "Withdrawn: {{appId}} — {{obligor}}", inApp: "{{withdrawnBy}} withdrew {{appId}}.", tone: "info", body: `<p><strong>{{withdrawnBy}}</strong> withdrew the request. It is retained for audit.</p>${facts}<p>Reason: {{reason}}</p>`, variables: [...appVars, { name: "withdrawnBy", description: "Who withdrew it", example: "Tunde Bakare" }, { name: "reason", description: "Reason", example: "Customer withdrew the request." }] }),
 ]);
 
@@ -220,6 +222,8 @@ defineEvents([
   ev("origination.bureau.pulled", "Bureau and CRMS reports were pulled."),
   ev("origination.cop.explained", "The analyst documented a customer explanation for a Low COP Ratio."),
   ev("origination.memo.signed-off", "The AI-drafted credit memo was signed off."),
+  ev("origination.covenant.added", "A condition or covenant was added from the library by the analyst.", { clauseId: "cov-setoff" }),
+  ev("origination.cpm.emailed", "The credit proposal memo was e-mailed to the MCC / BCC secretariat.", { recipients: ["mcc", "bcc"] }),
   ev("origination.comment.added", "A comment was added to a request."),
   ev("origination.document.uploaded", "A document or a new version was uploaded.", { kind: "Management accounts", version: 2 }),
   ev("origination.document.verified", "Extracted documents were verified."),
@@ -237,6 +241,8 @@ defineHookPoints([
   ...hp("approval.submit", "a request is submitted into the credit-approval workflow (ctx.operationType may be changed)"),
   ...hp("application.release", "a request is released to the offer letter"),
   ...hp("application.withdraw", "a request is withdrawn"),
+  ...hp("covenant.add", "a library condition is added to a request"),
+  ...hp("cpm.email", "the credit proposal memo is e-mailed to the MCC / BCC secretariat"),
   ...hp("limit-gate.check", "the portfolio-limit gate result is recorded"),
   ...hp("limit-exception.request", "a limit exception is requested"),
   ...hp("recommendation.adopt", "a recommendation is adopted or an override requested"),

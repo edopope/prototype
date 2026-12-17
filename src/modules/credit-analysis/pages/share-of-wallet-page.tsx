@@ -154,9 +154,9 @@ function ShareOfWalletView() {
     >
       <Stack gap="large">
         <div className="flex flex-wrap items-center gap-3">
-          <PhaseBadge phase={2} label="Phase 2 — Share of Business Wallet" />
+          <PhaseBadge phase={1} label="Phase 1 — Credigit reading of the wallet" />
           <Text variant="small" tone="muted">
-            Needs automated other-bank statement aggregation (§5.3); runs on demo data in this prototype.
+            Credigit's own reading from the statements on file; automated other-bank aggregation (§5.3) comes later. Runs on demo data in this prototype.
           </Text>
         </div>
         <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap="medium">

@@ -128,9 +128,9 @@ export function SectorCorpusPage() {
     >
       <Stack gap="large">
         <div className="flex flex-wrap items-center gap-3">
-          <PhaseBadge phase={2} label="Phase 2 — forward-looking sector projections" />
+          <PhaseBadge phase={1} label="Phase 1 — NGX corpus (Credigit's reading)" />
           <Text variant="small" tone="muted">
-            Corpus-backed benchmarking is designed for Phase 2; runs on a demo corpus in this prototype.
+            Forward-looking sector projections come in a later phase. Runs on a demo corpus in this prototype.
           </Text>
         </div>
         <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap="medium">
