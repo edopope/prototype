@@ -228,7 +228,7 @@ function LetterRecord({ letter }: { letter: OfferLetter }) {
           facts={[
             { label: "Amount", value: money(app.amount, facility?.currency), mono: true },
             { label: "Application", value: app.id, mono: true },
-            { label: "House template", value: `${template.name} v${letter.templateVersion}` },
+            { label: "House template", value: template.name },
             { label: "Validity", value: `${letter.validityDays} days` },
             { label: status === "Expired" ? "Lapsed" : "Issued", value: letter.issuedAt ? date(status === "Expired" ? expiresAt(letter)! : letter.issuedAt) : "Not issued", mono: true },
             { label: "Accepted", value: letter.acceptedAt ? date(letter.acceptedAt) : "—", mono: true },

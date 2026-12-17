@@ -211,7 +211,7 @@ function SectionsEditor({
       <DescriptionList
         columns={2}
         items={[
-          { label: "Template", value: `${template.name} v${template.version}` },
+          { label: "Template", value: template.name },
           { label: "Status", status: template.status, statusTones: templateTones },
           { label: "Approved by", value: template.approvedAt ? `${template.approvedByName} · ${date(template.approvedAt)}` : "Not yet approved" },
           { label: "Sections", value: `${template.sections.filter((s) => s.enabled).length} of ${template.sections.length} enabled` },
