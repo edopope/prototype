@@ -127,3 +127,10 @@ none should be treated as a product decision until confirmed. Agents: append new
 | ERM1 | §6.10 / §4.3 | Approval route for Risk Appetite Statement limit changes. | CRO review, then Board approval. |
 | ERM2 | §6.10 | Who approves risk acceptance (Tolerate). | CRO, or MD when the CRO requested it. |
 | AI1 | §6.12 | Whether an AI output sign-off needs a second person. | The accountable role's sign-off is final (`ai.output.sign-off` has no steps by default; tenants may add one). Scheduled AI reports need Head of Risk / CRO approval (data distribution). |
+
+## Legal module and disbursement batch (review 15 Dec 2026)
+
+- LEG-1: Which document kinds count as "executed" for the hard-copy check at the disbursement gate? Demo rule `legal.executedDocumentKinds` = Offer letter, Board resolution, Title document; confirm with Legal.
+- DM-1: Should the checker batch "Approve all" also cover items above the step-up threshold? Demo leaves them for individual review (one-time code each).
+- DM-1: "Awaiting CBA posting" is shown for authorised items without a CBA reference; the demo posts the reference at authorisation, so the stage is normally brief. Confirm the real posting confirmation signal (CBA connector).
+- DC-1: Hard-copy check is not yet wired as a blocking condition on the disbursement gate; `gateBlocked` selector exists in `src/modules/legal/logic.ts`.

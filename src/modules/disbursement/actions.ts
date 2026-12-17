@@ -10,7 +10,11 @@ import { publish } from "@/lib/platform/events";
 import { runHooks } from "@/lib/platform/hooks";
 import { cancelOperation, decideOperation, submitOperation } from "@/lib/platform/operations";
 import { currentActor } from "@/lib/platform/scope";
+import { useDb } from "@/lib/data/store";
+import { useOperationsStore } from "@/lib/platform/operations";
+import { getRule } from "@/lib/platform/rules";
 import { auditAs } from "../credit-admin/common";
+import { planBatchApproval, type BatchPlan } from "./queue";
 import { recordStepUp, type AuthorisePayload } from "./platform";
 import { useDisbursementStore, type Disbursement } from "./store";
 
@@ -59,4 +63,34 @@ export async function decideDisbursement(operationId: string, decision: "approve
 export async function withdrawDisbursement(operationId: string, reason: string): Promise<ActionResult> {
   const r = await cancelOperation(operationId, reason);
   return r.ok ? { ok: true, message: "Request withdrawn." } : { ok: false, reason: r.reason };
+}
+
+/**
+ * Checker batch "Approve all": every eligible maker-processed item is decided one by one through the Operations workflow
+ * (so permission, four-eyes, segregation of duties and the step-up hook all still apply). Own preparations are excluded.
+ */
+export async function approveAllDisbursements(requests: Disbursement[]): Promise<{ approved: number; failed: { id: string; reason: string }[]; plan: BatchPlan }> {
+  const actor = currentActor();
+  const instances = useOperationsStore.getState().instances;
+  const db = useDb.getState();
+  const plan = planBatchApproval({
+    requests,
+    actorId: actor.id,
+    stepUpThreshold: getRule<number>("approvals.stepUpThresholdNgn"),
+    applicationOf: (facilityId) => {
+      const appId = db.facilities.find((f) => f.id === facilityId)?.applicationId;
+      return appId ? db.applications.find((a) => a.id === appId) : undefined;
+    },
+    operationIdOf: (r) => r.operationId ?? instances.find((i) => i.operationType === "disbursement.authorise" && i.subject.id === r.id && ["Pending", "In progress"].includes(i.status))?.id,
+  });
+  let approved = 0;
+  const failed: { id: string; reason: string }[] = [];
+  for (const { request, operationId } of plan.eligible) {
+    const r = await decideDisbursement(operationId, "approve", "Batch approval", false);
+    if (r.ok) approved++;
+    else failed.push({ id: request.id, reason: r.reason });
+  }
+  auditAs(actor, "Batch-approved disbursements", "Disbursement", "BATCH", undefined, `${approved} approved, ${plan.excluded.length} excluded, ${failed.length} failed`);
+  publish("disbursement.batch.approved", { module: "disbursement", subject: { type: "Disbursement", id: "BATCH" }, payload: { approved, excluded: plan.excluded.map((e) => ({ id: e.request.id, reason: e.reason })), failed } });
+  return { approved, failed, plan };
 }
