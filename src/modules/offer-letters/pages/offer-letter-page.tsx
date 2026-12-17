@@ -767,7 +767,7 @@ function SignOffModal({
           columns={2}
           items={[
             { label: "Letter", value: letter.ref, mono: true },
-            { label: "House template", value: `${c.template.name} v${letter.templateVersion}` },
+            { label: "House template", value: c.template.name },
             { label: "Library clauses", value: String(letter.clauseIds.length) },
             { label: "Bespoke / edited", value: `${letter.customClauses.length} bespoke · ${Object.keys(letter.clauseEdits).length} edited` },
           ]}
