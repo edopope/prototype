@@ -8,7 +8,10 @@ import { currentSteps } from "@/lib/workflow";
 import { DEMO_NOW } from "@/lib/data/seed";
 import type { Application, ApprovalStep, CbnClass, Facility, Obligor, Sector, Task } from "@/lib/data/types";
 import type { RoleId } from "@/lib/rbac/roles";
-import { useApplications, useFacilities, useObligors, useSectors, useTasks } from "@/lib/data/hooks";
+import { useApplications, useCollateral, useFacilities, useObligors, useSectors, useTasks } from "@/lib/data/hooks";
+import { buildCovenants } from "@/modules/monitoring/data";
+import { useMonitoring } from "@/modules/monitoring/store";
+import { monitoringInput, type MonitoringInput } from "./figures";
 import { getRule, useRulesStore } from "@/lib/platform/rules";
 
 export const DAY = 24 * 60 * 60 * 1000;
@@ -103,6 +106,20 @@ export function usePortfolioSnapshot() {
   const sectors = useSectors();
   const nearLimitPct = useRulesStore((s) => s.values["workspace.nearLimitPct"]);
   return useMemo(() => portfolioSnapshot(facilities, obligors, sectors, typeof nearLimitPct === "number" ? nearLimitPct : undefined), [facilities, obligors, sectors, nearLimitPct]);
+}
+
+/** Loan review flash points (LR-1), computed from the facility book, covenant register, exceptions and collateral. */
+export function useMonitoringFlashPoints(): MonitoringInput {
+  const facilities = useFacilities();
+  const obligors = useObligors();
+  const collateral = useCollateral();
+  const exceptions = useMonitoring((s) => s.exceptions);
+  const notes = useMonitoring((s) => s.notes);
+  const tests = useMonitoring((s) => s.covenantTests);
+  return useMemo(() => {
+    const covenants = buildCovenants(facilities, new Map(obligors.map((o) => [o.id, o])));
+    return monitoringInput({ facilities, covenants, exceptions, notes, tests, collateral, nowMs, realNowMs: Date.now() });
+  }, [facilities, obligors, collateral, exceptions, notes, tests]);
 }
 
 export const classTone: Record<CbnClass, "success" | "warning" | "accent" | "danger" | "neutral"> = {
