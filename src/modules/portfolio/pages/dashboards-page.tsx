@@ -19,15 +19,21 @@ import {
   type DataTableColumn,
 } from "@credigit/web-ui";
 import { ModulePage } from "@/components/module-page";
-import { roleById } from "@/lib/rbac/roles";
+import { roleById, type RoleId } from "@/lib/rbac/roles";
+import { useSession } from "@/lib/auth/session";
+import { useCollateral, useUsers } from "@/lib/data/hooks";
+import { getRule } from "@/lib/platform/rules";
 import type { Application } from "@/lib/data/types";
 import { dateTime, money, moneyShort, number, pct } from "@/lib/format";
 import { DEMO_NOW } from "@/lib/data/seed";
 import { KpiCard } from "../components/calc-note";
 import { Panel } from "../components/panel";
+import { COLLATERAL_DIMENSIONS, collateralReview, type CollateralDimension } from "../collateral-review";
+import { PORTFOLIO_RULES } from "../rule-keys";
+import { weightedReturn } from "../scope";
 import { reconciliation, type ReconLine } from "../data";
 import { useLimitMonitor, usePortfolioModel } from "../hooks";
-import { bookBy, inPipeline, usePortfolioParams, productGroup, sum, TENOR_BANDS, tenorBand, CBN_CLASSES } from "../selectors";
+import { bookBy, inPipeline, liveFacilities, onBalance, usePortfolioParams, productGroup, sum, TENOR_BANDS, tenorBand, CBN_CLASSES } from "../selectors";
 
 /** Processing-stage label (§6.6.1): approval-stage applications are shown at the tier awaiting decision. */
 function processingStage(a: Application): string {
@@ -59,6 +65,21 @@ export function PortfolioDashboardsPage() {
   const [trend, setTrend] = useState<"book" | "npl" | "stage">("book");
   const obligorById = useMemo(() => new Map(obligors.map((o) => [o.id, o])), [obligors]);
   const sectorById = useMemo(() => new Map(sectors.map((s) => [s.id, s])), [sectors]);
+  const [collateralBy, setCollateralBy] = useState<CollateralDimension>("Whole portfolio");
+  const roleId = useSession((s) => s.roleId) as RoleId | null;
+  const users = useUsers();
+  const collateral = useCollateral();
+  const scope = m.scope;
+  const showWeighted = !!roleId && getRule<RoleId[]>(PORTFOLIO_RULES.weightedMetricRoles).includes(roleId);
+  const showCollateral = !!roleId && getRule<RoleId[]>(PORTFOLIO_RULES.collateralReviewRoles).includes(roleId);
+  const ret = useMemo(() => weightedReturn(liveFacilities(facilities), p.feeIncomePct.value, onBalance), [facilities, p.feeIncomePct.value]);
+  const collateralRows = useMemo(() => collateralReview(collateralBy, facilities, obligors, sectors, collateral), [collateralBy, facilities, obligors, sectors, collateral]);
+  const minCoverage = getRule<number>(PORTFOLIO_RULES.collateralReviewMinCoveragePct);
+  // Group head: the book by BDM (the BDM of each branch in the group).
+  const byBdm = useMemo(() => {
+    const bdmOf = (branch: string) => users.find((u) => u.roleId === "bdm" && u.branch === branch && u.status === "Active")?.name ?? "No BDM assigned";
+    return bookBy(facilities, (f) => bdmOf(f.branch));
+  }, [facilities, users]);
   const recon = useMemo(() => reconciliation(facilities), [facilities]);
   const breaks = recon.filter((r) => r.difference !== 0);
 
@@ -84,6 +105,15 @@ export function PortfolioDashboardsPage() {
       }
     >
       <Stack gap="large">
+        {scope.level !== "bank" ? (
+          <Alert tone="info" title={`Your view: ${scope.label}`}>
+            {scope.level === "branch"
+              ? "Figures cover your own branch and portfolio only. Bank-wide and regional distributions are not shown."
+              : scope.level === "group"
+                ? `Figures aggregate the ${scope.branches?.length ?? 0} branches of your group, with a view by BDM.`
+                : `Figures cover the accounts of your directorate (${scope.branches?.length ?? 0} branches) only.`}
+          </Alert>
+        ) : null}
         <Alert
           tone={breaks.length ? "warning" : "success"}
           title={breaks.length ? `CBA reconciliation: ${breaks.length} break under review` : "Reconciled to the CBA"}
@@ -177,6 +207,39 @@ export function PortfolioDashboardsPage() {
               ],
             }}
           />
+          <KpiCard
+            label="Past-due obligations"
+            value={moneyShort(totals.pastDueValue)}
+            hint={`${number(totals.pastDueCount)} facilities ≥ 1 day past due`}
+            tone="accent"
+            calc={{
+              metric: "past-due obligations",
+              formula: "Count and value of facilities with principal/interest overdue ≥ 1 day",
+              source: "CBA facility ledger due-date and last-payment fields; 90/180/360-day thresholds from the Rules & Parameters Engine (CBN 12.1(b)–(e)).",
+              prd: "§8",
+            }}
+          />
+          {showWeighted ? (
+            <KpiCard
+              label="Weighted-average risk rating"
+              value={warr.warr.toFixed(2)}
+              hint="Exposure-weighted internal grade, 1 best to 10 worst"
+              calc={{ metric: "weighted-average risk rating", formula: "Σ (exposure × grade score) / Σ rated exposure", source: "Same basis as WARR over the facilities in your view.", prd: "§6.6.9" }}
+            />
+          ) : null}
+          {showWeighted ? (
+            <KpiCard
+              label="Weighted-average rate of return"
+              value={pct(ret.weightedTotalReturnPct, 2)}
+              hint={`Interest only ${pct(ret.weightedRatePct, 2)} · funded book ${moneyShort(ret.fundedBase)}`}
+              calc={{
+                metric: "weighted-average rate of return",
+                formula: "Σ (outstanding × rate + approved × annual fee-income rate) / Σ funded outstanding",
+                source: "Facility interest rates from the facility ledger; the fee-income rate is the portfolio.feeIncomePct business rule.",
+                prd: "§6.6",
+              }}
+            />
+          ) : null}
           <KpiCard
             label="Past-due obligations"
             value={moneyShort(totals.pastDueValue)}
@@ -306,10 +369,55 @@ export function PortfolioDashboardsPage() {
           />
         </Panel>
 
-        <Grid columns={{ base: 1, lg: 2 }} gap="medium">
-          <Panel title="Distribution by branch / region" description="Book value by booking branch (CBA branch code).">
-            <BarChart label="Book by branch" orientation="horizontal" data={byBranch.map((b) => ({ label: b.label, value: b.value, caption: pct(b.share, 0) }))} valueFormatter={moneyShort} tone="info" />
+        {showCollateral ? (
+          <Panel
+            title="Collateral assessment"
+            description="Coverage, last valuation date, items not yet perfected and outstanding collateral. Lendable value is market value after haircut."
+            actions={<SegmentedControl label="Collateral assessment by" size="small" value={collateralBy} onChange={setCollateralBy} options={COLLATERAL_DIMENSIONS.map((d) => ({ value: d, label: d }))} />}
+          >
+            <DataTable
+              label="Collateral assessment"
+              data={collateralRows}
+              getRowId={(r) => r.key}
+              paginate={false}
+              exportFilename="collateral-assessment.csv"
+              columns={[
+                { id: "key", header: collateralBy === "Whole portfolio" ? "Scope" : collateralBy, accessor: "key", sortable: true },
+                { id: "exposure", header: "Exposure", accessor: "exposure", numeric: true, sortable: true, cell: (r) => moneyShort(r.exposure) },
+                { id: "held", header: "Outstanding collateral (lendable)", accessor: "held", numeric: true, sortable: true, cell: (r) => moneyShort(r.held) },
+                { id: "coverage", header: "Coverage", accessor: "coveragePct", numeric: true, sortable: true, cell: (r) => <StatusBadge status={r.coveragePct >= minCoverage ? "Covered" : "Below minimum"} label={pct(r.coveragePct, 0)} tones={{ Covered: "success", "Below minimum": "warning" }} /> },
+                { id: "last", header: "Last valuation", accessor: "lastValuation", cell: (r) => (r.lastValuation ? dateTime(r.lastValuation) : "—") },
+                { id: "np", header: "Not yet perfected", accessor: "notPerfected", numeric: true, sortable: true, cell: (r) => `${r.notPerfected} (${moneyShort(r.notPerfectedValue)})` },
+                { id: "reval", header: "Revaluation overdue", accessor: "revaluationOverdue", numeric: true, sortable: true },
+              ] as DataTableColumn<(typeof collateralRows)[number]>[]}
+            />
           </Panel>
+        ) : null}
+
+        {scope.level === "group" ? (
+          <Panel title="View by BDM" description="Book of each BDM in your group (the BDM of the booking branch).">
+            <DataTable
+              label="Book by BDM"
+              data={byBdm}
+              getRowId={(r) => r.key}
+              paginate={false}
+              columns={[
+                { id: "label", header: "BDM", accessor: "label", sortable: true },
+                { id: "count", header: "Facilities", accessor: "count", numeric: true, sortable: true },
+                { id: "value", header: "Value", accessor: "value", numeric: true, sortable: true, cell: (r) => moneyShort(r.value) },
+                { id: "share", header: "% of group", accessor: "share", numeric: true, sortable: true, cell: (r) => pct(r.share) },
+                { id: "npl", header: "NPL ratio", accessor: "nplRatio", numeric: true, sortable: true, cell: (r) => pct(r.nplRatio, 2) },
+              ] as DataTableColumn<(typeof byBdm)[number]>[]}
+            />
+          </Panel>
+        ) : null}
+
+        <Grid columns={{ base: 1, lg: 2 }} gap="medium">
+          {scope.level !== "branch" ? (
+            <Panel title={scope.level === "bank" ? "Distribution by branch / region" : "Distribution by branch"} description="Book value by booking branch (CBA branch code).">
+              <BarChart label="Book by branch" orientation="horizontal" data={byBranch.map((b) => ({ label: b.label, value: b.value, caption: pct(b.share, 0) }))} valueFormatter={moneyShort} tone="info" />
+            </Panel>
+          ) : null}
           <Panel
             title="Reconciliation to CBA"
             description="Spine vs core banking general ledger, by product ledger (simulated connector)."

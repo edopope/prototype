@@ -44,6 +44,15 @@ export const PORTFOLIO_RULES = {
   eclSubstandardPct: "portfolio.eclProxy.substandardPct",
   eclDoubtfulPct: "portfolio.eclProxy.doubtfulPct",
   eclLostPct: "portfolio.eclProxy.lostPct",
+  scopeHierarchy: "portfolio.scope.hierarchy",
+  scopeBranchRoles: "portfolio.scope.branchRoles",
+  scopeGroupRoles: "portfolio.scope.groupRoles",
+  scopeDirectorateRoles: "portfolio.scope.directorateRoles",
+  weightedMetricRoles: "portfolio.weightedMetrics.roles",
+  collateralReviewMinCoveragePct: "portfolio.collateralReview.minCoveragePct",
+  collateralReviewRoles: "portfolio.collateralReview.roles",
+  reportsEntryRoles: "portfolio.reports.entryRoles",
+  creditAdminOwner: "portfolio.reporting.creditAdminOwner",
 } as const;
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");

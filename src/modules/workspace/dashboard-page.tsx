@@ -49,6 +49,7 @@ import {
   type AppNotification,
   type DataTableColumn,
 } from "@credigit/web-ui";
+import { getRule } from "@/lib/platform/rules";
 import { ModulePage } from "@/components/module-page";
 import { useRole, useSession } from "@/lib/auth/session";
 import { canAccess, roleById, type Role } from "@/lib/rbac/roles";
@@ -183,8 +184,15 @@ export function DashboardPage() {
           { id: "offers", label: "Offers to present", value: myApps.filter((a) => a.stage === "Offer").length, hint: "Approved — present offer letter", icon: ic(BadgeCheck), tone: "success", href: "/offer-letters" },
         ];
       }
-      case "approver":
-        return role.id === "cro" || role.id === "md" ? [awaitingKpi, limitKpi, npl, breaches] : [awaitingKpi, limitKpi, decidedKpi, npl];
+      case "approver": {
+        const base = role.id === "cro" || role.id === "md" ? [awaitingKpi, limitKpi, npl, breaches] : [awaitingKpi, limitKpi, decidedKpi, npl];
+        // CCO-5: the credit administration / disbursement reporting line sits with the role named by a business rule (CCO or CRO).
+        if ((role.id === "cco" || role.id === "cro") && getRule<string>("portfolio.reporting.creditAdminOwner") === role.id) {
+          const line: Kpi = { id: "credit-admin-line", label: "Credit admin & disbursement", value: apps.filter((a) => a.stage === "Conditions" || a.stage === "Disbursement").length, hint: "At conditions or disbursement — your reporting line", icon: ic(Banknote), tone: "accent", href: "/disbursement" };
+          return [...base.slice(0, 3), line];
+        }
+        return base;
+      }
       case "risk":
         return role.id === "credit-analyst" ? [awaitingKpi, npl, watch, stages] : [tasksKpi, npl, stages, breaches];
       case "ops":

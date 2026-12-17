@@ -18,6 +18,7 @@ import {
   type CommandItem,
   type SideNavGroup,
 } from "@credigit/web-ui";
+import { getRule } from "@/lib/platform/rules";
 import { allNavItems, navigation, navItemFor } from "@/lib/nav";
 import { roles, canAccess, navLabel, navPages, navVisible } from "@/lib/rbac/roles";
 import { useRole, useSession } from "@/lib/auth/session";
@@ -30,6 +31,11 @@ import { inGroup } from "@/modules/origination/params";
 import { demoAccessEnabled, demoResetOnSignIn } from "./auth-guard";
 
 /** Normalise "/origination/" → "/origination". */
+/** A nav entry tied to a role-list business rule shows only to the roles in that rule. */
+function roleRuleAllows(ruleKey: string | undefined, roleId: string | undefined): boolean {
+  return !ruleKey || (!!roleId && (getRule<string[]>(ruleKey) ?? []).includes(roleId));
+}
+
 export function cleanPath(path: string) {
   return path.length > 1 ? path.replace(/\/$/, "") : path;
 }
@@ -72,7 +78,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
         .map((g) => ({
           label: g.label,
           items: g.items
-            .filter((i) => navVisible(role, i.module))
+            .filter((i) => navVisible(role, i.module) && roleRuleAllows(i.roleRule, role?.id))
             .map((i) => ({ href: i.href, label: navLabel(role, i.module, i.label), icon: <i.icon aria-hidden className="size-4" />, badge: i.phase && i.phase > 1 ? `P${i.phase}` : undefined })),
         }))
         .filter((g) => g.items.length > 0),
@@ -91,7 +97,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
 
   const commands: CommandItem[] = useMemo(() => {
     const pages: CommandItem[] = allNavItems
-      .filter((i) => navVisible(role, i.module))
+      .filter((i) => navVisible(role, i.module) && roleRuleAllows(i.roleRule, role?.id))
       .flatMap((i) => [
         { id: `page:${i.href}`, label: navLabel(role, i.module, i.label), group: "pages", href: i.href, icon: <i.icon aria-hidden className="size-4" />, keywords: [i.prd ?? ""] },
         ...(navPages(role, i.pages) ?? []).filter((p) => p.href !== i.href).map((p) => ({ id: `page:${p.href}`, label: `${navLabel(role, i.module, i.label)} › ${p.label}`, group: "pages", href: p.href })),
