@@ -50,7 +50,9 @@ import type { RoleId } from "@/lib/rbac/roles";
 import { demoNowIso } from "../../credit-admin/common";
 import { isCleared, useFacilityRows, type FacilityRow } from "../../credit-admin/logic";
 import { PendingOperationNotice } from "../../credit-admin/operations-ui";
-import { decideDisbursement, prepareDisbursement, withdrawDisbursement } from "../actions";
+import { approveAllDisbursements, decideDisbursement, prepareDisbursement, withdrawDisbursement } from "../actions";
+import { queueStage, stageDefinitions, type QueueStage } from "../queue";
+import { contingentProducts } from "../../credit-admin/common";
 import {
   accountFor,
   checkerRoles,
@@ -156,12 +158,34 @@ export function DisbursementPage() {
     },
   ];
 
+  // Maker's queue shows only obligor, facility type, amount and tenor (plus the action).
+  const makerOnly = isMaker && !isChecker;
+  const shownQueueColumns: DataTableColumn<QueueRow>[] = makerOnly
+    ? [
+        { id: "obligor", header: "Obligor", accessor: (q) => q.row.obligor?.name ?? q.row.facility.obligorId, sortable: true },
+        { id: "product", header: "Facility type", accessor: (q) => q.row.facility.product, sortable: true },
+        { id: "undisbursed", header: "Amount", accessor: (q) => q.row.undisbursed, cell: (q) => moneyShort(q.row.undisbursed, q.row.facility.currency), numeric: true, sortable: true },
+        { id: "tenor", header: "Tenor", accessor: (q) => q.row.facility.tenorMonths, cell: (q) => `${q.row.facility.tenorMonths} months`, numeric: true, sortable: true },
+        queueColumns.find((c) => c.id === "action")!,
+      ]
+    : queueColumns;
+  const stageOf = (d: Disbursement): QueueStage | undefined => queueStage(d, rows.find((r) => r.facility.id === d.facilityId)?.facility.product, contingentProducts);
+  const [batchMessage, setBatchMessage] = useState<{ tone: "success" | "warning"; text: string } | null>(null);
+  const approveAll = async () => {
+    const r = await approveAllDisbursements(awaiting);
+    const bits = [`${r.approved} approved`];
+    if (r.plan.excluded.length) bits.push(`${r.plan.excluded.length} left for individual review (${[...new Set(r.plan.excluded.map((e) => e.reason))].join(", ")})`);
+    if (r.failed.length) bits.push(`${r.failed.length} failed: ${r.failed.map((f) => `${f.id} — ${f.reason}`).join("; ")}`);
+    setBatchMessage({ tone: r.failed.length ? "warning" : "success", text: bits.join(" · ") });
+  };
+
   const historyColumns: DataTableColumn<Disbursement>[] = [
     { id: "id", header: "Request", accessor: "id", cell: (d) => <span className="font-mono">{d.id}</span>, sortable: true },
     { id: "facility", header: "Facility", accessor: "facilityId", cell: (d) => <TextLink as={Link} href={`/credit-admin/facility/?id=${d.facilityId}`} className="font-mono">{d.facilityId}</TextLink> },
     { id: "obligor", header: "Obligor", accessor: (d) => obligorName(d.obligorId), sortable: true },
     { id: "amount", header: "Amount", accessor: "amount", cell: (d) => money(d.amount, d.currency), numeric: true, sortable: true },
     { id: "status", header: "Status", accessor: "status", cell: (d) => <StatusBadge status={d.status} tones={disbursementTones} /> },
+    { id: "stage", header: "Stage", accessor: (d) => stageOf(d) ?? "—" },
     { id: "maker", header: "Maker", accessor: "makerName" },
     { id: "checker", header: "Checker", accessor: (d) => d.checkerName ?? "—" },
     { id: "stepUp", header: "Step-up", accessor: (d) => (d.stepUpVerified ? "Verified" : d.amount > stepUpThreshold ? "Required" : "Not required"), cell: (d) => (d.stepUpVerified ? <Badge tone="success">Verified</Badge> : d.amount > stepUpThreshold ? <Badge tone="info" variant="outline">Required</Badge> : <Text variant="small" tone="subtle">Not required</Text>) },
@@ -212,7 +236,7 @@ export function DisbursementPage() {
                 <Stack gap="large">
                   <DataTable
                     label="Facilities pending disbursement"
-                    columns={queueColumns}
+                    columns={shownQueueColumns}
                     data={queue}
                     getRowId={(q) => q.row.facility.id}
                     onRowClick={(q) => setOpenId(q.row.facility.id)}
@@ -271,17 +295,53 @@ export function DisbursementPage() {
               label: "Awaiting authorisation",
               badge: String(awaiting.length),
               content: (
+                <Stack gap="medium">
+                  {isChecker && (
+                    <Stack direction="horizontal" gap="small">
+                      <Button onClick={approveAll} disabled={awaiting.length === 0}>
+                        Approve all
+                      </Button>
+                      <Text variant="small" tone="muted">
+                        Decides each maker-processed item through the Operations workflow. Your own preparations and high-value items needing step-up stay for individual review.
+                      </Text>
+                    </Stack>
+                  )}
+                  {batchMessage && (
+                    <Alert tone={batchMessage.tone} title="Batch approval">
+                      {batchMessage.text}
+                    </Alert>
+                  )}
+                  <DataTable
+                    label="Disbursements awaiting authorisation"
+                    columns={historyColumns.filter((c) => !["checker", "cba", "decided"].includes(c.id))}
+                    data={awaiting}
+                    getRowId={(d) => d.id}
+                    onRowClick={(d) => setOpenId(d.facilityId)}
+                    emptyState={<EmptyState icon={<ShieldCheck aria-hidden />} title="Nothing to authorise" description="Requests prepared by a Disbursement Maker appear here for a different Checker to authorise." />}
+                    mobileCard={requestCard}
+                  />
+                </Stack>
+              ),
+            },
+            {
+              id: "stages",
+              label: "Stages",
+              content: (
                 <DataTable
-                  label="Disbursements awaiting authorisation"
-                  columns={historyColumns.filter((c) => !["checker", "cba", "decided"].includes(c.id))}
-                  data={awaiting}
-                  getRowId={(d) => d.id}
-                  onRowClick={(d) => setOpenId(d.facilityId)}
-                  emptyState={<EmptyState icon={<ShieldCheck aria-hidden />} title="Nothing to authorise" description="Requests prepared by a Disbursement Maker appear here for a different Checker to authorise." />}
-                  mobileCard={requestCard}
+                  label="Queue stages"
+                  columns={[
+                    { id: "stage", header: "Stage", accessor: (s: { stage: QueueStage; count: number }) => s.stage, cell: (s: { stage: QueueStage; count: number }) => <span className="font-medium text-fg">{s.stage}</span> },
+                    { id: "count", header: "Items", accessor: (s: { stage: QueueStage; count: number }) => s.count, numeric: true },
+                    { id: "def", header: "Meaning", accessor: (s: { stage: QueueStage; count: number }) => stageDefinitions[s.stage] },
+                  ]}
+                  data={(Object.keys(stageDefinitions) as QueueStage[]).map((stage) => ({ stage, count: requests.filter((r) => stageOf(r) === stage).length }))}
+                  getRowId={(s) => s.stage}
                 />
               ),
             },
+            ...(makerOnly
+              ? []
+              : [
             {
               id: "mine",
               label: "My work",
@@ -299,6 +359,7 @@ export function DisbursementPage() {
                 />
               ),
             },
+              ]),
             {
               id: "history",
               label: "History",

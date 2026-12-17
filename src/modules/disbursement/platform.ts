@@ -161,6 +161,7 @@ defineEvents([
   { name: "disbursement.request.returned", module: MODULE, description: "A Checker returned a disbursement to the Maker." },
   { name: "disbursement.request.rejected", module: MODULE, description: "A Checker rejected a disbursement." },
   { name: "disbursement.request.withdrawn", module: MODULE, description: "The Maker withdrew a disbursement awaiting authorisation." },
+  { name: "disbursement.batch.approved", module: MODULE, description: "A Checker batch-approved maker-processed disbursements (each item decided through the Operations workflow)." },
   { name: "disbursement.facility.activated", module: MODULE, description: "A facility became Active on its first disbursement." },
 ]);
 

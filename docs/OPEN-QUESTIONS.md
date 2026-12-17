@@ -144,3 +144,11 @@ none should be treated as a product decision until confirmed. Agents: append new
 
 - CAD-3: Who may log deferrals and waivers is rule credit-admin.waiverLogRoles (default credit-admin officer, legal officer, System Admin); confirm whether logging needs a second-person approval in the Operations workflow. Expiring-soon reuses credit-admin.waiverReminderDays.
 - PA-1: Rerouting an application (rule origination.rerouteRoles, default IT Support) is implemented as an action in src/modules/origination/reroute.ts; the screen entry point for the platform administrator, who has no origination access, is still to be decided.
+
+
+## Legal module and disbursement batch (review 15 Dec 2026)
+
+- LEG-1: Which document kinds count as "executed" for the hard-copy check at the disbursement gate? Demo rule `legal.executedDocumentKinds` = Offer letter, Board resolution, Title document; confirm with Legal.
+- DM-1: Should the checker batch "Approve all" also cover items above the step-up threshold? Demo leaves them for individual review (one-time code each).
+- DM-1: "Awaiting CBA posting" is shown for authorised items without a CBA reference; the demo posts the reference at authorisation, so the stage is normally brief. Confirm the real posting confirmation signal (CBA connector).
+- DC-1: Hard-copy check is not yet wired as a blocking condition on the disbursement gate; `gateBlocked` selector exists in `src/modules/legal/logic.ts`.

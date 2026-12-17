@@ -14,6 +14,7 @@ export type ModuleKey =
   | "disbursement"
   | "monitoring"
   | "collateral"
+  | "legal"
   | "portfolio"
   | "executive"
   | "ifrs9"
@@ -147,7 +148,7 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Condition-compliance authority only",
-    modules: { ...common, "credit-admin": "edit", disbursement: "view", origination: "view" },
+    modules: { ...common, "credit-admin": "edit", disbursement: "view", origination: "view", legal: "view" },
     nav: { hide: ["operations"], labels: { origination: "Loan workflow" }, hidePages: ["/origination/new", "/origination?scope=created"] },
   },
   {
@@ -351,8 +352,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Legal sufficiency sign-off",
-    modules: { ...common, collateral: "edit", "offer-letters": "edit", "credit-admin": "view" },
-    nav: { hide: ["operations"], labels: { collateral: "Legal" }, hidePages: ["/collateral/verification", "/collateral/shares"] },
+    modules: { ...common, collateral: "edit", legal: "edit", "offer-letters": "edit", "credit-admin": "view" },
+    nav: { hide: ["operations", "collateral"] },
   },
   {
     id: "disbursement-maker",
