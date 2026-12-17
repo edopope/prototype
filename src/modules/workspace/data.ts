@@ -108,6 +108,8 @@ export function usePortfolioSnapshot() {
   return useMemo(() => portfolioSnapshot(facilities, obligors, sectors, typeof nearLimitPct === "number" ? nearLimitPct : undefined), [facilities, obligors, sectors, nearLimitPct]);
 }
 
+const wallClock = () => Date.now();
+
 /** Loan review flash points (LR-1), computed from the facility book, covenant register, exceptions and collateral. */
 export function useMonitoringFlashPoints(): MonitoringInput {
   const facilities = useFacilities();
@@ -118,7 +120,7 @@ export function useMonitoringFlashPoints(): MonitoringInput {
   const tests = useMonitoring((s) => s.covenantTests);
   return useMemo(() => {
     const covenants = buildCovenants(facilities, new Map(obligors.map((o) => [o.id, o])));
-    return monitoringInput({ facilities, covenants, exceptions, notes, tests, collateral, nowMs, realNowMs: Date.now() });
+    return monitoringInput({ facilities, covenants, exceptions, notes, tests, collateral, nowMs, realNowMs: wallClock() });
   }, [facilities, obligors, collateral, exceptions, notes, tests]);
 }
 

@@ -27,7 +27,6 @@ import {
   ActivityFeed,
   AiInsightCard,
   Badge,
-  BarChart,
   Button,
   Card,
   CardContent,
@@ -64,15 +63,13 @@ import { runHooks } from "@/lib/platform/hooks";
 import { currentStep, stepDueAt, useMyApprovalQueue, useMyRequests, type OperationInstance } from "@/lib/platform/operations";
 import { useRule, useRulesStore } from "@/lib/platform/rules";
 import { useScope } from "@/lib/platform/scope";
-import { classTone, isDueSoon, isOverdue, nowMs, DAY, useApprovalsAwaiting, useMonitoringFlashPoints, usePortfolioSnapshot, useRoleTasks, useWorkspaceStore } from "./data";
+import { classTone, isOverdue, nowMs, DAY, useApprovalsAwaiting, useMonitoringFlashPoints, usePortfolioSnapshot, useRoleTasks, useWorkspaceStore } from "./data";
 import { applicationFigures, applicationTiles, COUNTS_ARE_LIVE, monitoringTiles, openRequestCount, OPEN_APPLICATIONS_HELP, SLA_HELP, SLA_UPSTREAM_HELP, SLA_WITH_ME_HELP, SOL_HELP, stageGroups, type ApplicationFigures, type DashboardKind, type FigureTile } from "./figures";
 import { useAuditLog } from "./use-audit-log";
 
 type Kpi = { id: string; label: string; value: ReactNode; hint?: ReactNode; icon: ReactNode; tone?: "brand" | "accent" | "success" | "warning" | "danger" | "info" | "neutral"; href: string };
 
 const ic = (I: typeof Inbox) => <I aria-hidden className="size-5" />;
-
-const preApproval: Application["stage"][] = ["Draft", "Documents", "Analysis", "Recommendation", "Approval", "Offer", "Conditions", "Disbursement"];
 
 function audience(role: Role): DashboardKind {
   if (role.group === "Administration") return "admin";
@@ -127,7 +124,6 @@ export function DashboardPage() {
     [apps, obligors, user.id],
   );
   const ownRole = kind === "front" || role.id === "bdm";
-  const pipeline = (ownRole ? myApps : apps).filter((a) => preApproval.includes(a.stage));
   const figures = useMemo(
     () =>
       applicationFigures({

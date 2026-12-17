@@ -127,3 +127,7 @@ none should be treated as a product decision until confirmed. Agents: append new
 | ERM1 | §6.10 / §4.3 | Approval route for Risk Appetite Statement limit changes. | CRO review, then Board approval. |
 | ERM2 | §6.10 | Who approves risk acceptance (Tolerate). | CRO, or MD when the CRO requested it. |
 | AI1 | §6.12 | Whether an AI output sign-off needs a second person. | The accountable role's sign-off is final (`ai.output.sign-off` has no steps by default; tenants may add one). Scheduled AI reports need Head of Risk / CRO approval (data distribution). |
+| DASH-T5-1 | Tier5 CCO-3 | What does "limit parties" mean on the risk-function views (obligors, related parties, group of connected borrowers)? | Not shown as a label until clarified; the SOL tile counts open applications over the single obligor limit. |
+| DASH-T5-2 | Tier5 LR-2 | What does "overdue evidence" count (covenant evidence past its test date, exception curing evidence, or both)? | Not on the dashboard; past-due covenants stay on the covenant tracker. |
+| DASH-T5-3 | Tier5 CA-5 | What is the "analysis record"? | Treated as the credit analyst's recorded 360 RAR analysis that ends the Analysis stage; defined in the stage help text. |
+| DASH-T5-4 | Tier5 AO-1 | Who owns a past-SLA application: "with me" or "pending upstream"? | Rules workspace.ownedStages.<role>: Account Officer Draft and Documents; BDM adds Recommendation; any application awaiting the user counts as with me. |
