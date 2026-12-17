@@ -117,7 +117,7 @@ export const roles: Role[] = [
     limitNgn: null,
     authority: "Initiates only — no approval limit",
     modules: { ...common, origination: "edit", "credit-analysis": "view", "offer-letters": "view", monitoring: "view", "middle-office": "view" },
-    nav: { hide: ["operations"], hidePages: ["/middle-office/verification", "/middle-office/exposure", "/middle-office/onboarding"], labels: { monitoring: "Active facility management" } },
+    nav: { hide: ["operations"], hidePages: ["/middle-office/verification", "/middle-office/exposure", "/middle-office/onboarding"], labels: { monitoring: "Active facility management", "middle-office": "Application gates" } },
   },
   {
     id: "bdm",
@@ -129,7 +129,7 @@ export const roles: Role[] = [
     limitNgn: 50_000_000,
     authority: "First-line recommendation limit (tier 1)",
     modules: { ...common, origination: "edit", "credit-analysis": "view", "offer-letters": "view", monitoring: "view", portfolio: "view", "middle-office": "view" },
-    nav: { hide: ["operations"], hidePages: ["/middle-office/verification", "/middle-office/exposure", "/middle-office/onboarding"], labels: { monitoring: "Active facility management" } },
+    nav: { hide: ["operations"], hidePages: ["/middle-office/verification", "/middle-office/exposure", "/middle-office/onboarding"], labels: { monitoring: "Active facility management", "middle-office": "Application gates" } },
   },
   {
     id: "credit-analyst",
@@ -189,7 +189,7 @@ export const roles: Role[] = [
     limitNgn: null,
     authority: "Perfection and registration authority",
     modules: { ...common, collateral: "edit", "middle-office": "view" },
-    nav: { hide: ["operations"], labels: { collateral: "Collateral" }, hidePages: ["/middle-office/verification", "/middle-office/exposure", "/middle-office/onboarding", "/collateral/legal", "/collateral/verification"] },
+    nav: { hide: ["operations"], labels: { collateral: "Collateral", "middle-office": "Application gates" }, hidePages: ["/middle-office/verification", "/middle-office/exposure", "/middle-office/onboarding", "/collateral/legal", "/collateral/verification"] },
   },
   {
     id: "predictive-analytics-officer",

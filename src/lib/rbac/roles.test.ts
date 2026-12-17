@@ -53,6 +53,9 @@ describe("role menus follow the role", () => {
     // Middle office is its own module; the collateral menu is hidden from it so the menu has one entry of that name.
     expect(menu("middle-office-officer")).toContain("middle-office");
     expect(menu("middle-office-officer")).not.toContain("collateral");
+    // Front office sees only where their application sits, not the middle office function (review AO-2 / AO-3).
+    for (const id of ["account-officer", "bdm", "collateral-officer"] as const) expect(navLabel(roleById[id], "middle-office", "Middle office"), id).toBe("Application gates");
+    expect(navLabel(roleById["middle-office-officer"], "middle-office", "Middle office")).toBe("Middle office");
     expect(tabs("cro", "collateral")).not.toContain("/collateral/legal");
   });
 
