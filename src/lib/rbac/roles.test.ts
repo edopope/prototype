@@ -50,7 +50,9 @@ describe("role menus follow the role", () => {
     // COL-2: legal review and valuation verification moved out of the Collateral module menu.
     expect(tabs("collateral-officer", "collateral")).toEqual(expect.arrayContaining(["/collateral", "/collateral/insurance", "/collateral/coverage", "/collateral/shares"]));
     expect(tabs("legal-officer", "collateral")).not.toContain("/collateral/verification");
-    expect(navLabel(roleById["middle-office-officer"], "collateral", "Collateral")).toBe("Middle office");
+    // Middle office is its own module; the collateral menu is hidden from it so the menu has one entry of that name.
+    expect(menu("middle-office-officer")).toContain("middle-office");
+    expect(menu("middle-office-officer")).not.toContain("collateral");
     expect(tabs("cro", "collateral")).not.toContain("/collateral/legal");
   });
 

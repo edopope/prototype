@@ -177,7 +177,7 @@ export const roles: Role[] = [
     limitNgn: null,
     authority: "Independent price and valuation verification",
     modules: { ...common, collateral: "edit", "middle-office": "edit", portfolio: "view" },
-    nav: { hide: ["operations"], labels: { collateral: "Middle office" }, hidePages: ["/collateral/legal", "/collateral/shares"] },
+    nav: { hide: ["operations", "collateral"] },
   },
   {
     id: "collateral-officer",
