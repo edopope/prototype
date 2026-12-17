@@ -15,6 +15,7 @@ export type ModuleKey =
   | "monitoring"
   | "collateral"
   | "legal"
+  | "middle-office"
   | "portfolio"
   | "executive"
   | "ifrs9"
@@ -112,8 +113,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Initiates only — no approval limit",
-    modules: { ...common, origination: "edit", "credit-analysis": "view", "offer-letters": "view", monitoring: "view" },
-    nav: { hide: ["operations"], labels: { monitoring: "Active facility management" } },
+    modules: { ...common, origination: "edit", "credit-analysis": "view", "offer-letters": "view", monitoring: "view", "middle-office": "view" },
+    nav: { hide: ["operations"], hidePages: ["/middle-office/verification", "/middle-office/exposure", "/middle-office/onboarding"], labels: { monitoring: "Active facility management" } },
   },
   {
     id: "bdm",
@@ -124,8 +125,8 @@ export const roles: Role[] = [
     tier: 1,
     limitNgn: 50_000_000,
     authority: "First-line recommendation limit (tier 1)",
-    modules: { ...common, origination: "edit", "credit-analysis": "view", "offer-letters": "view", monitoring: "view", portfolio: "view" },
-    nav: { hide: ["operations"], labels: { monitoring: "Active facility management" } },
+    modules: { ...common, origination: "edit", "credit-analysis": "view", "offer-letters": "view", monitoring: "view", portfolio: "view", "middle-office": "view" },
+    nav: { hide: ["operations"], hidePages: ["/middle-office/verification", "/middle-office/exposure", "/middle-office/onboarding"], labels: { monitoring: "Active facility management" } },
   },
   {
     id: "credit-analyst",
@@ -172,7 +173,7 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Independent price and valuation verification",
-    modules: { ...common, collateral: "edit", portfolio: "view" },
+    modules: { ...common, collateral: "edit", "middle-office": "edit", portfolio: "view" },
     nav: { hide: ["operations"], labels: { collateral: "Middle office" }, hidePages: ["/collateral/legal", "/collateral/shares"] },
   },
   {
@@ -184,8 +185,8 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Perfection and registration authority",
-    modules: { ...common, collateral: "edit" },
-    nav: { hide: ["operations"], labels: { collateral: "Collateral" }, hidePages: ["/collateral/legal", "/collateral/verification"] },
+    modules: { ...common, collateral: "edit", "middle-office": "view" },
+    nav: { hide: ["operations"], labels: { collateral: "Collateral" }, hidePages: ["/middle-office/verification", "/middle-office/exposure", "/middle-office/onboarding", "/collateral/legal", "/collateral/verification"] },
   },
   {
     id: "predictive-analytics-officer",
@@ -388,7 +389,7 @@ export const roles: Role[] = [
     tier: null,
     limitNgn: null,
     authority: "Configuration, not credit, authority",
-    modules: { ...common, ...aiConsole, admin: "edit", audit: "view", connectors: "edit", settings: "edit", operations: "edit", "credit-admin": "view" },
+    modules: { ...common, ...aiConsole, admin: "edit", audit: "view", connectors: "edit", settings: "edit", operations: "edit", "credit-admin": "view", "middle-office": "edit" },
   },
   {
     id: "it-support",

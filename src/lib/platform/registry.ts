@@ -13,6 +13,8 @@ import "@/modules/disbursement/platform";
 import "@/modules/monitoring/platform";
 import "@/modules/collateral/platform";
 import "@/modules/legal/platform";
+
+import "@/modules/middle-office/platform";
 import "@/modules/connectors/platform";
 import "@/modules/portfolio/platform";
 import "@/modules/executive/platform";

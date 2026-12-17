@@ -152,3 +152,10 @@ none should be treated as a product decision until confirmed. Agents: append new
 - DM-1: Should the checker batch "Approve all" also cover items above the step-up threshold? Demo leaves them for individual review (one-time code each).
 - DM-1: "Awaiting CBA posting" is shown for authorised items without a CBA reference; the demo posts the reference at authorisation, so the stage is normally brief. Confirm the real posting confirmation signal (CBA connector).
 - DC-1: Hard-copy check is not yet wired as a blocking condition on the disbursement gate; `gateBlocked` selector exists in `src/modules/legal/logic.ts`.
+
+
+## Middle office (review MOO-1, AO-2)
+
+- **MOO-1** Exposure and limit utilisation verification: the PRD (§4.1) names it but gives no thresholds. Demo values: warning 90%, breach 100% of the single-obligor limit (shareholders funds x origination.singleObligorPct), stale after 30 days (rules `middle-office.exposure.*`). Confirm the limit basis (single-obligor only, or sector and group too).
+- **MOO-2** CMO / MOO gate definitions and the "Sits with" precedence (Legal, then Collateral management, then Middle office, then Analyst) are derived from perfection and verification data; confirm with the business, and whether a gate should block stage advancement.
+- **MOO-3** Onboarding of market traders and IDF / PO-finance companies: the PRD gives no onboarding steps beyond submitted, KYC verified, approved; confirm the KYC checklist, approver role and whether approval needs the Operations workflow (four-eyes).
