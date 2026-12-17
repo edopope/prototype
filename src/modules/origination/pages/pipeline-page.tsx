@@ -91,11 +91,11 @@ function Pipeline() {
   const rulesVersion = useRulesVersion();
   const [view, setView] = useState<"board" | "table">("board");
   const [search, setSearch] = useState("");
-  const [stage, setStage] = useState(ALL);
+  const [stage, setStage] = useState(params.get("stage") ?? ALL);
   const [flow, setFlow] = useState(ALL);
   const [product, setProduct] = useState(ALL);
   const [branch, setBranch] = useState(ALL);
-  const [sla, setSla] = useState(ALL);
+  const [sla, setSla] = useState(params.get("sla") ?? ALL);
 
   const rows: Row[] = useMemo(
     () =>

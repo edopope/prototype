@@ -27,7 +27,6 @@ import {
   ActivityFeed,
   AiInsightCard,
   Badge,
-  BarChart,
   Button,
   Card,
   CardContent,
@@ -56,7 +55,7 @@ import { canAccess, roleById, type Role } from "@/lib/rbac/roles";
 import { useApplications, useAudit, useDbActions, useLookups, useNotifications, useObligors, useTenant, useUsers } from "@/lib/data/hooks";
 import { inGroup } from "@/modules/origination/params";
 import { DEMO_DATA_VERSION, DEMO_NOW } from "@/lib/data/seed";
-import type { Application, ApprovalStep } from "@/lib/data/types";
+import type { Application, ApplicationStage, ApprovalStep } from "@/lib/data/types";
 import { chartFlow } from "@/lib/workflow";
 import { ago, date, moneyShort, pct } from "@/lib/format";
 import { flowTierOf, useOpenAdminOperations, useRoleLimit } from "@/modules/admin/store";
@@ -65,18 +64,19 @@ import { runHooks } from "@/lib/platform/hooks";
 import { currentStep, stepDueAt, useMyApprovalQueue, useMyRequests, type OperationInstance } from "@/lib/platform/operations";
 import { useRule, useRulesStore } from "@/lib/platform/rules";
 import { useScope } from "@/lib/platform/scope";
-import { classTone, isDueSoon, isOverdue, nowMs, DAY, useApprovalsAwaiting, usePortfolioSnapshot, useRoleTasks, useWorkspaceStore } from "./data";
+import { classTone, isOverdue, nowMs, DAY, useApprovalsAwaiting, useMonitoringFlashPoints, usePortfolioSnapshot, useRoleTasks, useWorkspaceStore } from "./data";
+import { applicationFigures, applicationTiles, COUNTS_ARE_LIVE, monitoringTiles, openRequestCount, OPEN_APPLICATIONS_HELP, SLA_HELP, SLA_UPSTREAM_HELP, SLA_WITH_ME_HELP, SOL_HELP, stageGroups, type ApplicationFigures, type DashboardKind, type FigureTile } from "./figures";
 import { useAuditLog } from "./use-audit-log";
 
 type Kpi = { id: string; label: string; value: ReactNode; hint?: ReactNode; icon: ReactNode; tone?: "brand" | "accent" | "success" | "warning" | "danger" | "info" | "neutral"; href: string };
 
 const ic = (I: typeof Inbox) => <I aria-hidden className="size-5" />;
 
-const preApproval: Application["stage"][] = ["Draft", "Documents", "Analysis", "Recommendation", "Approval", "Offer", "Conditions", "Disbursement"];
-
-function audience(role: Role): "admin" | "front" | "approver" | "risk" | "ops" {
+function audience(role: Role): DashboardKind {
   if (role.group === "Administration") return "admin";
   if (role.id === "account-officer") return "front";
+  if (role.id === "credit-admin-officer") return "credit-admin";
+  if (role.id === "loan-review-officer") return "monitoring";
   if (role.group === "Credit approval" || role.id === "bdm") return "approver";
   if (role.group === "Operations & legal") return "ops";
   return "risk";
@@ -100,8 +100,15 @@ export function DashboardPage() {
   const { actor } = useScope();
   // Credit approvals already listed from the chart-flow aren't repeated as Operations items.
   const opsQueue = useMyApprovalQueue(actor).filter((i) => !awaiting.some((a) => a.app.id === i.subject.id));
+  const noRequestRoles = useRule<string[]>("workspace.noRequestRoles");
+  const ownedStagesAo = useRule<ApplicationStage[]>("workspace.ownedStages.account-officer");
+  const ownedStagesBdm = useRule<ApplicationStage[]>("workspace.ownedStages.bdm");
+  const ownedStagesCad = useRule<ApplicationStage[]>("workspace.ownedStages.credit-admin-officer");
+  const slaDueSoonDays = useRule<number>("workspace.slaDueSoonDays");
+  const monitoring = useMonitoringFlashPoints();
   const myRequests = useMyRequests(actor.id);
-  const myOpenRequests = myRequests.filter((i) => i.status === "Pending" || i.status === "In progress");
+  // Pending and In progress are one "open requests" figure; makers do not initiate requests, so they have none.
+  const myOpenRequests = noRequestRoles.includes(role.id) ? [] : myRequests.filter((i) => openRequestCount([i]) > 0);
   const adminOpen = useOpenAdminOperations();
   const nplAlertPct = useRule<number>("workspace.nplAlertPct");
   const nearLimitPct = useRule<number>("workspace.nearLimitPct");
@@ -117,7 +124,18 @@ export function DashboardPage() {
     () => apps.filter((a) => a.createdById === user.id || obligors.find((o) => o.id === a.obligorId)?.relationshipManagerId === user.id),
     [apps, obligors, user.id],
   );
-  const pipeline = (kind === "front" ? myApps : apps).filter((a) => preApproval.includes(a.stage));
+  const ownRole = kind === "front" || role.id === "bdm";
+  const figures = useMemo(
+    () =>
+      applicationFigures({
+        apps: ownRole ? myApps : apps,
+        nowMs,
+        dueSoonDays: slaDueSoonDays,
+        ownedStages: role.id === "bdm" ? ownedStagesBdm : role.id === "credit-admin-officer" ? ownedStagesCad : ownedStagesAo,
+        awaitingIds: new Set(awaiting.map((x) => x.app.id)),
+      }),
+    [ownRole, myApps, apps, slaDueSoonDays, role.id, ownedStagesBdm, ownedStagesCad, ownedStagesAo, awaiting],
+  );
   const openTasks = tasks.filter((t) => t.status === "Open");
   const awaitingValue = awaiting.reduce((s, x) => s + x.app.amount, 0);
   const awaitingOverdue = awaiting.filter((x) => isOverdue(x.app.slaDueAt)).length;
@@ -174,18 +192,35 @@ export function DashboardPage() {
       href: "/portfolio/limits",
     };
     const watch: Kpi = { id: "watch", label: "Watchlist obligors", value: snap.watchlistObligors, hint: `of ${obligors.length} obligors`, icon: ic(GaugeIcon), tone: "warning", href: "/monitoring" };
+    const fromTile = (t: FigureTile): Kpi => ({
+      id: t.id,
+      label: t.label,
+      value: t.value,
+      hint: t.hint,
+      tone: t.tone,
+      href: t.href,
+      icon: ic(t.id === "open" ? BriefcaseBusiness : t.id.startsWith("sla") || t.id === "due-soon" ? Timer : t.id === "awaiting" ? Inbox : t.id === "reviewed" ? BadgeCheck : t.id === "past-due" || t.id === "exceptions" ? ShieldAlert : t.id === "covenant" || t.id === "turnover" ? AlertTriangle : ClipboardList),
+    });
+    const sol: Kpi = {
+      id: "sol",
+      label: "SOL referrals",
+      value: apps.filter((a) => stageGroups[a.stage] === "open" && a.limitGate === "Breach — single obligor").length,
+      hint: "Open applications over the single obligor limit (SOL)",
+      icon: ic(Landmark),
+      tone: "warning",
+      href: "/portfolio/limits",
+    };
     switch (kind) {
-      case "front": {
-        const dueSoon = pipeline.filter((a) => isDueSoon(a.slaDueAt) || isOverdue(a.slaDueAt)).length;
-        return [
-          { id: "pipe", label: "My pipeline", value: pipeline.length, hint: `${moneyShort(pipeline.reduce((s, a) => s + a.amount, 0))} requested`, icon: ic(BriefcaseBusiness), tone: "accent", href: "/origination" },
-          { id: "docs", label: "Awaiting documents", value: pipeline.filter((a) => a.stage === "Draft" || a.stage === "Documents").length, hint: "Draft or document collection", icon: ic(ClipboardList), tone: "info", href: "/origination" },
-          { id: "sla", label: "SLA due ≤ 48h", value: dueSoon, hint: "Includes past-SLA", icon: ic(Timer), tone: dueSoon ? "warning" : "success", href: "/origination" },
-          { id: "offers", label: "Offers to present", value: myApps.filter((a) => a.stage === "Offer").length, hint: "Approved — present offer letter", icon: ic(BadgeCheck), tone: "success", href: "/offer-letters" },
-        ];
-      }
+      case "front":
+        // One Open applications tile, SLA breaches in two layers, no duplicate counts (AO-1).
+        return applicationTiles(figures, { kind: "front", awaiting: awaiting.length, awaitingOverdue, scope: "created" }).map(fromTile);
+      case "credit-admin":
+        return applicationTiles(figures, { kind: "credit-admin", awaiting: awaiting.length + opsQueue.length, awaitingOverdue, scope: "all" }).map(fromTile);
+      case "monitoring":
+        return monitoringTiles(monitoring).map(fromTile);
       case "approver": {
-        const base = role.id === "cro" || role.id === "md" ? [awaitingKpi, limitKpi, npl, breaches] : [awaitingKpi, limitKpi, decidedKpi, npl];
+        if (role.id === "bdm") return applicationTiles(figures, { kind: "approver", awaiting: awaiting.length, awaitingOverdue, scope: "created" }).map(fromTile);
+        const base = role.id === "cro" || role.id === "md" ? [awaitingKpi, limitKpi, npl, breaches, sol] : [awaitingKpi, limitKpi, decidedKpi, npl];
         // CCO-5: the credit administration / disbursement reporting line sits with the role named by a business rule (CCO or CRO).
         if ((role.id === "cco" || role.id === "cro") && getRule<string>("portfolio.reporting.creditAdminOwner") === role.id) {
           const line: Kpi = { id: "credit-admin-line", label: "Credit admin & disbursement", value: apps.filter((a) => a.stage === "Conditions" || a.stage === "Disbursement").length, hint: "At conditions or disbursement — your reporting line", icon: ic(Banknote), tone: "accent", href: "/disbursement" };
@@ -194,7 +229,7 @@ export function DashboardPage() {
         return base;
       }
       case "risk":
-        return role.id === "credit-analyst" ? [awaitingKpi, npl, watch, stages] : [tasksKpi, npl, stages, breaches];
+        return role.id === "credit-analyst" ? [awaitingKpi, npl, watch, stages] : [tasksKpi, npl, stages, breaches, sol];
       case "ops":
         return [
           tasksKpi,
@@ -284,13 +319,14 @@ export function DashboardPage() {
           ))}
         </Grid>
 
-        {opsQueue.length || myOpenRequests.length ? <OperationsCard queue={opsQueue} requests={myOpenRequests} /> : null}
+        {kind !== "monitoring" && (opsQueue.length || myOpenRequests.length) ? <OperationsCard queue={opsQueue} requests={myOpenRequests} /> : null}
 
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
           <Stack gap="large" className="min-w-0">
-            {role.tier !== null || awaiting.length ? <ApprovalsCard awaiting={awaiting} limit={myLimit} /> : null}
-            {kind === "admin" && openTasks.length === 0 ? <ConfigGlance /> : <TasksPreview tasks={openTasks} approvals={awaiting.length + opsQueue.length} />}
-            {canPortfolio ? <PortfolioSnapshotCard /> : kind === "front" ? <PipelineCard apps={myApps} /> : null}
+            {kind !== "monitoring" && (role.tier !== null || awaiting.length) ? <ApprovalsCard awaiting={awaiting} limit={myLimit} /> : null}
+            {kind === "monitoring" ? <FlashPointsNote /> : kind === "admin" && openTasks.length === 0 ? <ConfigGlance /> : <TasksPreview tasks={openTasks} approvals={awaiting.length + opsQueue.length} />}
+            {kind !== "admin" && kind !== "monitoring" && kind !== "ops" ? <StageSummaryCard figures={figures} scope={ownRole ? "created" : "all"} /> : null}
+            {kind !== "monitoring" && canPortfolio ? <PortfolioSnapshotCard /> : null}
             <Card>
               <CardHeader>
                 <CardTitle>Quick actions</CardTitle>
@@ -540,22 +576,59 @@ function PortfolioSnapshotCard() {
   );
 }
 
-function PipelineCard({ apps }: { apps: Application[] }) {
-  const stages: Application["stage"][] = ["Draft", "Documents", "Analysis", "Recommendation", "Approval", "Offer", "Conditions", "Disbursement"];
+function StageSummaryCard({ figures, scope }: { figures: ApplicationFigures; scope: "created" | "all" }) {
+  const base = scope === "created" ? "/origination?scope=created&" : "/origination?";
+  const open = figures.stages.filter((s) => s.group === "open");
+  const rest = figures.stages.filter((s) => s.group !== "open");
+  const item = (s: ApplicationFigures["stages"][number]) => ({ label: s.stage, value: s.count, href: `${base}stage=${s.stage}`, meta: s.definition });
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-3">
-        <CardTitle>My pipeline by stage</CardTitle>
-        <TextLink href="/origination" as={Link}>
+        <div>
+          <CardTitle>Pipeline by stage</CardTitle>
+          <Text variant="small" tone="muted">
+            {OPEN_APPLICATIONS_HELP} {COUNTS_ARE_LIVE}
+          </Text>
+        </div>
+        <TextLink href={scope === "created" ? "/origination?scope=created" : "/origination"} as={Link}>
           Applications
         </TextLink>
       </CardHeader>
       <CardContent>
-        {apps.length === 0 ? (
+        {figures.total === 0 ? (
           <EmptyState icon={<BriefcaseBusiness aria-hidden />} title="No applications yet" description="Start a credit application to build your pipeline." />
         ) : (
-          <BarChart data={stages.map((s) => ({ label: s, value: apps.filter((a) => a.stage === s).length }))} label="My applications by stage" height={220} />
+          <Stack gap="large">
+            <div>
+              <Text variant="eyebrow" tone="muted" className="mb-3 block">
+                Open applications · {figures.open}
+              </Text>
+              <MiniBarList items={open.map(item)} valueFormatter={(v) => String(v)} linkComponent={Link} label="Open applications by stage" />
+            </div>
+            <div>
+              <Text variant="eyebrow" tone="muted" className="mb-3 block">
+                After approval and closed · {figures.postApproval + figures.closed}
+              </Text>
+              <MiniBarList items={rest.map(item)} valueFormatter={(v) => String(v)} linkComponent={Link} label="Post-approval and closed applications by stage" />
+            </div>
+            <Text variant="caption" tone="subtle">
+              {SLA_HELP} {SLA_WITH_ME_HELP} {SLA_UPSTREAM_HELP} {SOL_HELP}
+            </Text>
+          </Stack>
         )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function FlashPointsNote() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Monitoring flash points</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Text tone="muted">Each tile counts accounts (facilities) and opens the list behind it. Exceptions and escalations count open exceptions; past-due uses the days-past-due thresholds in Rules and parameters.</Text>
       </CardContent>
     </Card>
   );

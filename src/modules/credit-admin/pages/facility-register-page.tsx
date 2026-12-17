@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo } from "react";
+import { Suspense, useMemo } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Banknote, BookOpenCheck, Gauge as GaugeIcon, Hourglass, Landmark } from "lucide-react";
 import {
   Badge,
@@ -36,8 +37,26 @@ import { cbnClassTones, facilityStatusTones } from "../common";
 import { useFacilityRows, type FacilityRow } from "../logic";
 import { facilityClasses, facilityClassOf, inProcessStages } from "../register";
 
+/** Tiles link to filtered registers: ?view=live (book), pending (pending disbursement) or released (pending and released by Credit Admin). */
+const registerViews = {
+  live: { label: "Live facilities", keep: (r: FacilityRow) => r.facility.status !== "Closed" && r.facility.status !== "Written off" },
+  pending: { label: "Pending disbursement", keep: (r: FacilityRow) => r.facility.status === "Pending disbursement" },
+  released: { label: "Pending disbursement, released by Credit Admin", keep: (r: FacilityRow) => r.facility.status === "Pending disbursement" && Boolean(r.released) },
+} as const;
+
 export function FacilityRegisterPage() {
+  return (
+    <Suspense fallback={null}>
+      <FacilityRegister />
+    </Suspense>
+  );
+}
+
+function FacilityRegister() {
   const rows = useFacilityRows();
+  const viewKey = useSearchParams().get("view");
+  const view = viewKey && viewKey in registerViews ? registerViews[viewKey as keyof typeof registerViews] : null;
+  const tableRows = useMemo(() => (view ? rows.filter(view.keep) : rows), [rows, view]);
   const apps = useApplications();
   const sectors = useSectors();
   const users = useUsers();
@@ -133,23 +152,33 @@ export function FacilityRegisterPage() {
     <ModulePage module="credit-admin" description="The definitive register of the facility book — approved vs outstanding, conditions precedent and release for disbursement.">
       <Stack gap="large">
         <Grid columns={{ base: 1, sm: 2, xl: 4 }} gap="medium">
-          <StatCard
-            label="Total approved loans"
-            value={moneyShort(kpis.approved)}
-            icon={<Landmark aria-hidden />}
-            hint={<Tooltip content="Σ approved facility amounts across Advances, Loans, Leases, Overdrafts, Term Loans and Contingent Liabilities. Source: Origination approval record reconciled to the CBA facility master.">{<span className="underline decoration-dotted">{number(kpis.count)} live facilities</span>}</Tooltip>}
-          />
-          <StatCard
-            label="Outstanding amount"
-            value={moneyShort(kpis.outstanding)}
-            icon={<Banknote aria-hidden />}
-            tone="accent"
-            hint={<Tooltip content="Current principal + accrued/unpaid interest per facility. Source: CBA facility ledger, refreshed daily via the CBA connector (§5.1).">{<span className="underline decoration-dotted">Principal + interest in arrears</span>}</Tooltip>}
-          />
-          <StatCard label="Utilisation" value={pct(kpis.utilisation)} icon={<GaugeIcon aria-hidden />} tone="info" hint={`Outstanding ÷ approved · undisbursed ${moneyShort(kpis.undisbursed)}`}>
-            <ProgressBar value={kpis.utilisation / 100} size="small" ariaLabel="Book utilisation" />
-          </StatCard>
-          <StatCard label="Pending disbursement" value={number(kpis.pendingCount)} icon={<Hourglass aria-hidden />} tone="warning" hint={`${moneyShort(kpis.pendingValue)} · ${kpis.pendingReleased} released by Credit Admin`} />
+          <Link href="/credit-admin/?view=live" className="squircle block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+            <StatCard
+              className="h-full transition hover:shadow-md"
+              label="Total approved loans"
+              value={moneyShort(kpis.approved)}
+              icon={<Landmark aria-hidden />}
+              hint={<Tooltip content="Σ approved facility amounts across Advances, Loans, Leases, Overdrafts, Term Loans and Contingent Liabilities. Source: Origination approval record reconciled to the CBA facility master.">{<span className="underline decoration-dotted">{number(kpis.count)} live facilities</span>}</Tooltip>}
+            />
+          </Link>
+          <Link href="/credit-admin/?view=live" className="squircle block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+            <StatCard
+              className="h-full transition hover:shadow-md"
+              label="Outstanding amount"
+              value={moneyShort(kpis.outstanding)}
+              icon={<Banknote aria-hidden />}
+              tone="accent"
+              hint={<Tooltip content="Current principal + accrued/unpaid interest per facility. Source: CBA facility ledger, refreshed daily via the CBA connector (§5.1).">{<span className="underline decoration-dotted">Principal + interest in arrears</span>}</Tooltip>}
+            />
+          </Link>
+          <Link href="/credit-admin/?view=live" className="squircle block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+            <StatCard className="h-full transition hover:shadow-md" label="Utilisation" value={pct(kpis.utilisation)} icon={<GaugeIcon aria-hidden />} tone="info" hint={`Outstanding ÷ approved · undisbursed ${moneyShort(kpis.undisbursed)}`}>
+              <ProgressBar value={kpis.utilisation / 100} size="small" ariaLabel="Book utilisation" />
+            </StatCard>
+          </Link>
+          <Link href="/credit-admin/?view=pending" className="squircle block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+            <StatCard className="h-full transition hover:shadow-md" label="Pending disbursement" value={number(kpis.pendingCount)} icon={<Hourglass aria-hidden />} tone="warning" hint={`${moneyShort(kpis.pendingValue)} · ${kpis.pendingReleased} released by Credit Admin`} />
+          </Link>
         </Grid>
 
         <Grid columns={{ base: 1, lg: 2 }} gap="medium">
@@ -211,11 +240,16 @@ export function FacilityRegisterPage() {
           </Card>
         </Grid>
 
+        {view ? (
+          <Text variant="small" tone="muted">
+            Showing: {view.label} ({tableRows.length}). <Link href="/credit-admin/" className="font-semibold text-link">Show all facilities</Link>
+          </Text>
+        ) : null}
         <DataTable
           label="Facility register"
           caption="Facility register"
           columns={columns}
-          data={rows}
+          data={tableRows}
           getRowId={(r) => r.facility.id}
           getRowHref={(r) => `/credit-admin/facility/?id=${r.facility.id}`}
           linkComponent={Link}
