@@ -63,8 +63,8 @@ test.describe("360 RAR analysis", () => {
       await expect(page.getByText(new RegExp(`^${next.toFixed(1)} / 10`)).first()).toBeVisible();
     }
 
-    // Audit trail records the applied adjustment (CRO has audit access).
-    await switchRole(page, "cro", "/audit/");
+    // Audit trail records the applied adjustment (the System Admin reads the audit log; the CRO no longer holds it by default).
+    await switchRole(page, "system-admin", "/audit/");
     await page.getByRole("combobox", { name: "Action" }).selectOption("Applied approved 360 RAR enrichment adjustments");
     await expect(page.getByText("Applied approved 360 RAR enrichment adjustments").filter({ visible: true }).first()).toBeVisible(); // table row (desktop) or card (mobile)
     errs.assertClean();

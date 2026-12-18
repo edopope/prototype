@@ -30,7 +30,7 @@ test.describe("AI query console", () => {
     await expect(page.getByRole("table", { name: "Query log" }).getByRole("row").filter({ hasText: question })).toContainText("answered");
 
     // Immutable audit trail entry
-    await switchRole(page, "cro", "/audit/");
+    await switchRole(page, "system-admin", "/audit/");
     await expect(page.getByRole("row").or(page.getByRole("listitem")).filter({ hasText: "AI query answered" }).filter({ hasText: question }).first()).toBeVisible();
     errs.assertClean();
   });

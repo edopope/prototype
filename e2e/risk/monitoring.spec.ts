@@ -111,7 +111,7 @@ test.describe("Loan monitoring", () => {
     const row = table.getByRole("row").filter({ has: page.getByRole("button", { name: `Actions for ${covId}` }) });
     await expect(row.getByText("Compliant")).toBeVisible();
 
-    await switchRole(page, "cro", "/audit/");
+    await switchRole(page, "system-admin", "/audit/");
     await page.getByRole("combobox", { name: "Action" }).selectOption("Recorded covenant test");
     await expect(page.getByText("Recorded covenant test").filter({ visible: true }).first()).toBeVisible(); // table row (desktop) or card (mobile)
     errs.assertClean();
@@ -164,7 +164,7 @@ test.describe("Loan monitoring", () => {
   });
 
   test("view-only role sees no monitoring actions", async ({ page }) => {
-    await signInAs(page, "credit-analyst", "/monitoring/exceptions/");
+    await signInAs(page, "account-officer", "/monitoring/exceptions/");
     const board = page.getByRole("list", { name: "Exception workflow" });
     await expect(board).toBeVisible();
     await expect(board.getByRole("button", { name: /^Move / })).toHaveCount(0);
